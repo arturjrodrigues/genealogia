@@ -586,12 +586,7 @@ b[data-pessoa]:hover{text-decoration:underline;text-underline-offset:3px}
  <div class="pr-foot">Os graus de parentesco seguem as gerações da árvore. As contagens de primos são agregadas. O mapa mostra apenas locais históricos.</div>
 </div>
 <script id="pr-publico" type="application/json">{
-  "contagens": {
-    "I24": [
-      15,
-      1
-    ]
-  },
+  "contagens": {"I24": [15, 1]},
   "assentos": [
     {
       "id": "C1",
@@ -710,14 +705,15 @@ document.addEventListener('DOMContentLoaded',()=>{
    const topo=add(raiz,'div','','pr-banner');
    const totais=extra.contagens[ref];
    add(topo,'small','Primos de '+pessoa(ref).split(' ')[0]);
-   add(topo,'h3',totais?totais[0]+totais[1]+' primos direitos identificados':'Pesquisa em curso');
-   add(topo,'div',totais?'Contagem da pesquisa familiar. As fichas individuais dos primos permanecem privadas.':'Falta completar a lista de primos. Podes explorar os descendentes conhecidos dos avós.');
+   const total=totais?.reduce((s,n)=>s+(n??0),0);
+   add(topo,'h3',total?total+(total===1?' primo direito identificado':' primos direitos identificados'):'Pesquisa em curso');
+   add(topo,'div',totais?'Contagem atualizada com a árvore. Os registos privados dos primos não são publicados.':'Falta completar a lista de primos. Podes explorar os descendentes conhecidos dos avós.');
    const grid=add(raiz,'div','','pr-grid');
    pais(ref).forEach((id,i)=>{
      const k=P[id].familia;
      if(!k)return;
      const n=totais?.[i];
-     const box=quadro(grid,i?'Ramo materno':'Ramo paterno',n===undefined?'Avós de '+pessoa(ref).split(' ')[0]:n+(n===1?' primo direito':' primos direitos'),!!i);
+     const box=quadro(grid,i?'Ramo materno':'Ramo paterno',n==null?'Pesquisa em curso':n+(n===1?' primo direito':' primos direitos'),!!i);
      add(box,'p',fam(k));
      btn(box,'Ver descendência pública',()=>{familia=k;modo='casal';desenhar()},'pr-nome');
    });
