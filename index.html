@@ -441,6 +441,49 @@ main>.center{margin-bottom:0}
 #perfil .precaucao{padding:7px 10px;background:#f5e8d8;border-left:3px solid #a35c2c;margin:0 0 10px;color:#76421b}
 @media(max-width:550px){#perfil{padding:10px 13px 15px}#perfil .fato{grid-template-columns:82px 1fr;gap:6px}#ascendencia .modos button{padding:5px 9px;font-size:11.5px}#ascendencia #asc-bio{max-height:17dvh}}
 @media(max-height:520px){#ascendencia #perfil{overflow:visible}}
+/* A edição pública tem uma escala própria na vista compacta a partir de 800 px. */
+@media screen{
+  .interativa:not(.compacta) #inicio{
+    --titulo:clamp(24px,3.2vw,29px);
+    --seccao:19px;
+    --casal:16px;
+    --filhos:15px;
+    --nome:14px;
+    --texto:12px;
+    --detalhe:11.5px;
+  }
+  @media(max-width:680px){
+    .interativa:not(.compacta) #inicio{--casal:15px}
+    #inicio .branch .bridge .wed{white-space:normal;width:max-content;max-width:45vw;text-wrap:balance}
+  }
+  @media(min-width:800px){
+    .interativa:not(.compacta) #inicio{
+      --titulo:34px;
+      --seccao:22px;
+      --casal:19px;
+      --filhos:16px;
+      --nome:16px;
+      --texto:14px;
+      --detalhe:13px;
+    }
+  }
+  .interativa:not(.compacta) #inicio header h1{font-size:var(--titulo)}
+  .interativa #inicio header small{font-size:10px;letter-spacing:.09em;line-height:1.3}
+  .interativa #inicio :is(#modos a,header>button){font-size:12px;padding:6px 11px}
+  .interativa:not(.compacta) #inicio :is(nav,footer,#regressar){font-size:12px}
+  .interativa:not(.compacta) #inicio :is(.center,.note,.evidence,article,details,.marriage,section p){font-size:var(--texto)}
+  .interativa:not(.compacta) #inicio section h2{font-size:var(--seccao)}
+  #inicio section h3{font-size:16px}
+  #inicio .person small{font-size:10px}
+  .interativa:not(.compacta) #inicio :is(.person,section .parentes) b{font-size:var(--nome)}
+  .interativa:not(.compacta) #inicio>.tree .parent b{font-size:16px}
+  .interativa:not(.compacta) #inicio>.tree .couple b{font-size:var(--casal)}
+  .interativa:not(.compacta) #inicio>.tree .child b{font-size:var(--filhos)}
+  .interativa:not(.compacta) #inicio .place{font-size:var(--detalhe)}
+  #inicio :is(.bridge .wed,.bridge .wed span,.bridge .wed time){font-size:11.5px}
+  #inicio>.tree .bridge[data-family="F12"] .wed time{font-size:13px}
+}
+
 </style>
 <main id="inicio">
 <style>
