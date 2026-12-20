@@ -303,7 +303,7 @@ main>.center{margin-bottom:0}
 #outiz h3{margin:5px 0 8px}#outiz p{margin:0 0 16px}#outiz .note{max-width:100ch}#outiz .archives{align-items:start}#outiz article:last-child{border-color:var(--gold)}
 @media print{#outiz p{margin-bottom:11px}#outiz article,#outiz .note{font-size:14.5px}#outiz .archives{padding-top:16px}#antonio .tree .person b{font-size:18px}}
 /* Fichas individuais nas duas vistas */
-@media print{.atalhos-ficha,#ascendencia,#ascendencia::backdrop{display:none!important}}
+@media print{.fm-casal,.atalhos-ficha,#ascendencia,#ascendencia::backdrop{display:none!important}}
 @media screen{
   .atalhos-ficha{display:inline-flex;vertical-align:middle;gap:4px;margin-left:5px;white-space:nowrap}
   .atalhos-ficha button{display:inline-flex;align-items:center;justify-content:center;gap:3px;
@@ -318,7 +318,63 @@ main>.center{margin-bottom:0}
   .atalhos-ficha button:is(:hover,:focus-visible){background:#215d52;color:white;border-color:#e8c999}
   .atalhos-ficha .ver-desc:is(:hover,:focus-visible){background:#804318;color:white;border-color:#e8c999}
   #ascendencia[data-vista="desc"] #asc-filtros button[aria-pressed=true]{background:#804318;border-color:#804318}
-  @media(max-width:380px){#ascendencia #modos-ficha{display:grid;grid-template-columns:repeat(2,1fr)}}
+  .atalhos-ficha .ver-mapa{color:#295980;background:#edf5fa;border-color:#acc5d7}
+  :is(.uniao,.root,.couple,.direct) .atalhos-ficha .ver-mapa{color:#d5efff;border-color:#9bbdd3}
+  .atalhos-ficha .ver-mapa:is(:hover,:focus-visible){background:#295980;color:white}
+  .atalhos-ficha{max-width:100%;flex-wrap:wrap}
+  #explorar .evento{flex-wrap:wrap}
+  #explorar .enlace>a{color:inherit;text-decoration:none}
+  #explorar .fm-casal,.fm-pares button{font:600 11.5px/1.3 system-ui;border-radius:20px;padding:4px 10px;color:#17594f;background:#edf3ee;border:1px solid #aac4b8}
+  #explorar .enlace .fm-casal{display:block;margin:5px auto 0}
+  #explorar .enlace .fm-casal,.fm-pares button{background:#ffffff0b;color:#ffdfaa;border-color:#cfb897}
+  #explorar .fm-casal:hover,.fm-pares button:hover{background:#ffefd4;color:#623515}
+  .fm-pares:not(:empty){display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px;font-size:12px}
+  .fm-pares span{margin-right:auto;color:#f4e3bf}
+  #ascendencia[data-vista=mapa] #asc-bio{display:none}
+  #ascendencia[data-vista=mapa]{width:min(865px,95vw)}
+  .fm-resumo{display:grid;grid-template-columns:repeat(3,1fr);margin:3px 0 12px;gap:8px 0}
+  .fm-resumo:has(>div:nth-child(4)){grid-template-columns:repeat(6,1fr)}
+  .fm-resumo>div{text-align:center;font-size:12px;color:#475c56;line-height:1.35}
+  .fm-resumo>div+div{border-left:1px solid #d6d3c4}
+  .fm-resumo strong{display:block;color:#15493e;font:600 25px/1.2 Georgia}
+  .fm-barra{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-bottom:10px}
+  .fm-barra button,.fm-barra select{color:#23443c;border:1px solid #b5c3b9;background:#fffefa;padding:6px 10px;border-radius:18px;font:600 12px system-ui}
+  .fm-barra button[style]:before{display:inline-block;content:'';border-radius:50%;width:9px;height:9px;margin-right:5px;background:var(--ramo);box-shadow:0 0 0 1px #fff9}
+  .fm-barra button[aria-pressed=true]{color:white;background:var(--ramo,#193f39);border-color:transparent}
+  .fm-barra button:hover,.fm-barra select:hover{border-color:#17594f}
+  .fm-barra select{margin-left:auto;border-radius:6px;cursor:pointer}
+  .fm-grelha{display:grid;grid-template-columns:minmax(0,1fr) 32%;height:clamp(265px,42dvh,410px);border:1px solid #c8d0c0;border-radius:10px;overflow:hidden;background:#fffefa}
+  .fm-grelha .fm-folha{background:#d6e8ed;min-height:0;isolation:isolate}
+  #perfil .fm-folha .leaflet-control-zoom a{display:block;padding:0;text-decoration:none;font:bold 20px/30px system-ui;background:#fffefa;color:#15493e}
+  .fm-folha .fm-marca{display:grid;place-items:center;border:2px solid white;color:white;text-shadow:0 1px 2px #1238;border-radius:50%;font:700 12px system-ui;box-shadow:0 1px 5px #14322f66}
+  .fm-painel{min-height:0;overflow:auto;overscroll-behavior:contain}
+  .fm-painel .fm-legenda,.fm-painel .fm-regresso{position:sticky;top:0;width:100%;background:#e8efe7;color:#235548;border:none;text-align:left;border-radius:0;padding:9px 12px;font:650 12px system-ui}
+  .fm-painel .fm-local{display:flex;align-items:center;gap:9px;text-align:left;border:0;border-bottom:1px solid #ebe8de;border-radius:0;padding:8px 12px;width:100%;background:transparent;font:600 13px system-ui;color:#1b423b}
+  .fm-local span{display:grid;place-items:center;width:25px;height:25px;flex:none;border-radius:50%;color:white;font-size:12px}
+  .fm-local small{display:block;font:400 11px system-ui;color:#51665e;letter-spacing:normal;text-transform:none}
+  .fm-painel .fm-local:hover,.fm-painel .fm-regresso:hover{background:#f8eedc}
+  #perfil .fm-painel h3{margin:10px 12px;font-size:19px}
+  .fm-detalhe{padding:7px 12px;border-top:1px solid #e4e0d4;color:#6b4828;font-size:12px}
+  .fm-detalhe button,.fm-detalhe span{color:#18554b;display:block;font:600 13px/1.4 system-ui;background:none;border:none;padding:2px 0;text-align:left}
+  .fm-detalhe button:hover{text-decoration:underline}
+  .fm-nota,.fm-vazio{font-size:12px;color:#4d625b;line-height:1.45;margin-top:10px}
+  .fm-vazio{padding:24px;text-align:center;background:#e8efe7;border-radius:8px;font-size:14px}
+  @media(max-width:700px){
+    #ascendencia[data-vista=mapa] #asc-nome{font-size:21px}
+    .fm-grelha{grid-template-columns:1fr;grid-template-rows:clamp(220px,32dvh,320px) 174px;height:auto}
+    .fm-resumo:has(>div:nth-child(4)){grid-template-columns:repeat(3,1fr)}
+    .fm-resumo>div:nth-child(4){border:none}
+    .fm-resumo>div{font-size:11px}
+    .fm-resumo strong{font-size:21px}
+    .fm-barra button,.fm-barra select{font-size:11px;padding:6px 8px}
+    .fm-barra select{margin:0}
+    .atalhos-ficha{margin:3px 0 1px;gap:3px}
+    .atalhos-ficha button{padding:3px 4px;min-width:34px}
+  }
+  @media(max-height:540px){#ascendencia[open]{display:block}#ascendencia #perfil,#ascendencia #asc-lista{overflow:visible}}
+  .fm-folha .fm-grupo{outline:2px solid #264d4599;outline-offset:1px}
+  .fm-folha .fm-rotulo{font:650 11px/16px system-ui;white-space:nowrap;color:#214139;text-align:center;text-shadow:0 0 3px white,0 1px 3px white,1px 0 2px white,-1px 0 2px white;pointer-events:none}
+  #explorar .uniao .atalhos-ficha{display:flex;width:fit-content;margin:4px auto;justify-content:center}
   #explorar .extras b{display:inline;font:inherit}
   #explorar .extras ul{padding-left:12px}
   #explorar .extras li{margin:4px 0}
@@ -629,6 +685,8 @@ document.addEventListener('DOMContentLoaded',()=>{
    ficheiros[d.id]=d;
  }
  for(const [id,p] of Object.entries(P))if(p.familia)(filhos[p.familia]??=[]).push(id);
+ // A ficha conjunta usa o mesmo conjunto de pessoas desta versão.
+ document.dispatchEvent(new CustomEvent('grafo-familias',{detail:{P,F,filhos,assentos:extra.assentos}}));
  const todos=Object.keys(P),pais=id=>F[P[id].familia]?.pais||[];
  const label=id=>pessoa(id)+(ficheiros[id]?' · '+ficheiros[id].data.slice(-4):'');
  const nomes=ids=>ids.map(label).join(' e ');
@@ -763,6 +821,7 @@ document.addEventListener('DOMContentLoaded',()=>{
    add(raiz,'p','Os totais incluem apenas as pessoas da árvore pública e os três batismos históricos. A contagem agregada dos primos não acrescenta fichas individuais.','pr-nota');
    const op=Object.keys(filhos).map(k=>[k,fam(k)]).sort((a,b)=>ordem(a[1],b[1]));
    select(raiz,'Família de origem',op,familia,k=>{familia=k;desenhar()});
+   if(F[familia].pais.length===2)btn(raiz,'Ficha do casal',()=>document.dispatchEvent(new CustomEvent('ficha-casal',{detail:{familia}})));
    const vistos=new Set(), niveis=[];
    let fila=filhos[familia].map(id=>[id,null]);
    while(fila.length){
@@ -2067,7 +2126,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.*/
 <div class="evento uniaoPais"></div>
 <div class="ascendentes"></div>
 <div class="maisramos"><details class="maisfamilia"><summary>Ascendência de Sara</summary><small>Pais · Casamento em 1968</small><div class="parentes"><b data-pessoa="I70">Augusto Araújo Machado</b><b data-pessoa="I77">Ana Baptista Barbosa</b></div><small>Avós maternos · 10/05/1923 · Barcelos</small><div class="parentes"><b data-pessoa="I92">António Dias da Cunha Barbosa</b><b data-pessoa="I93">Rosa Martins Baptista</b></div><small>Pais de António · 03/12/1884 · Abade de Neiva</small><div class="parentes"><b data-pessoa="I180">Domingos Dias da Cunha Barbosa</b><b data-pessoa="I181">Carlota Peixoto</b></div><small>Pais de Domingos · Campo e Couto</small><div class="parentes"><b data-pessoa="I184">José Dias da Cunha Barbosa</b><b data-pessoa="I185">Maria Duarte</b></div><small>Pais de Carlota · Arcozelo · 13/09/1852 (muito provável)</small><div class="parentes"><b data-pessoa="I186">Felisberto Peixoto da Fonseca</b><b data-pessoa="I187">Antónia Maria Pereira</b></div><small>Pais de Felisberto · Último apelido da mãe provável</small><div class="parentes"><b data-pessoa="I190">António Peixoto da Fonseca</b><b data-pessoa="I191">Maria Joaquina de Sousa Malheiro</b></div><small>Pais de Antónia · Leitura provável do nome do pai</small><div class="parentes"><b data-pessoa="I192">José Francisco Pereira</b><b data-pessoa="I193">Ana Maria</b></div><small>Pais de Rosa · Pai identificado por perfilhação</small><div class="parentes"><b data-pessoa="I182">João Martins Batista</b><b data-pessoa="I183">Maria Pereira de Brito</b></div><small>Pais de Maria Pereira de Brito</small><div class="parentes"><b data-pessoa="I188">António Pereira de Brito</b><b data-pessoa="I189">Ana Martins</b></div><a href="#barbosa">Ver a família de António e Rosa</a><small>Avós paternos · Casamento em 12/07/1928</small><div class="parentes"><b data-pessoa="I71">António de Oliveira Machado</b><b data-pessoa="I72">Ana de Araújo Teixeira da Silva</b></div><small>Pais de António · 04/02/1889 · Silva</small><div class="parentes"><b data-pessoa="I73">João de Deus Machado</b><b data-pessoa="I74">Maria de Oliveira</b></div><small>Pais de Maria de Oliveira · 14/06/1858 · Silva</small><div class="parentes"><b data-pessoa="I94">Manuel José de Oliveira</b><b data-pessoa="I95">Maria Custódia</b></div><small>Pais de Manuel José de Oliveira · 1813 · Silva</small><div class="parentes"><b data-pessoa="I109">José Manuel de Oliveira</b><b data-pessoa="I110">Joana de Oliveira</b></div><small>Avós de Manuel · Linhas maternas dos noivos</small><div class="parentes"><b data-pessoa="I142">Benta de Oliveira</b><b data-pessoa="I144">Luísa Gonçalves</b></div><small>Hexavós de Sara · José Ferreira por confirmar</small><div class="parentes"><b data-pessoa="I162">Manuel de Oliveira</b><b data-pessoa="I163">Maria Antónia</b><b data-pessoa="I164">José Ferreira</b><b data-pessoa="I165">Isabel Gonçalves</b></div><small>Heptavós de Sara · Silva · Muito provável</small><div class="parentes"><b data-pessoa="I166">Francisco de Miranda de Oliveira</b><b data-pessoa="I167">Maria Francisca</b><b data-pessoa="I168">Manuel Alves</b><b data-pessoa="I169">Andreza de Linhares</b></div><small>Octavós · Silva · Muito provável</small><div class="parentes"><b data-pessoa="I170">Francisco Domingues</b><b data-pessoa="I171">Antónia Domingues</b><b data-pessoa="I172">Pedro Afonso</b><b data-pessoa="I173">Paula Manuel</b></div><small>Nonavós · Lijó e Silva · Provável</small><div class="parentes"><b data-pessoa="I174">B.º Francisco</b><b data-pessoa="I175">Catarina Francisca</b><b data-pessoa="I176">Francisco Rodrigues</b><b data-pessoa="I177">Paula Manuel</b></div><small>Decavós · Vinhal · Provável</small><div class="parentes"><b data-pessoa="I179">Manuel Gonçalves</b><b data-pessoa="I178">Ana de Linhares</b></div><a href="#silva1607">1607</a> · <a href="#silva1672">1672</a> · <a href="#silva1704">1704</a> · <a href="#silva1735">1735</a> · <a href="#oliveiras-antigos">Ver as duas famílias</a> · <a href="#vinhal">Ver os assentos do Vinhal</a><small>Pais de Maria Custódia</small><div class="parentes"><b data-pessoa="I111">Francisco de Linhares</b><b data-pessoa="I112">Joana de Miranda</b></div><a href="#oliveira">Ver a família de Silva</a><small>Irmão provável de Leonor de Araújo · Remelhe, 1884</small><div class="parentes"><b data-pessoa="I152">João</b></div><small>Pais de Ana de Araújo · outubro de 1904 · Lijó</small><div class="parentes"><b data-pessoa="I75">João Teixeira da Silva</b><b data-pessoa="I76">Leonor de Araújo</b></div><small>Pais de João · 28/04/1880 · Arnoso</small><div class="parentes"><b data-pessoa="I97">José Joaquim Teixeira da Silva</b><b data-pessoa="I98">Ana de Jesus</b></div><small>Pais de Leonor · Remelhe</small><div class="parentes"><b data-pessoa="I99">Manuel José de Araújo</b><b data-pessoa="I100">Ana Laranjeira</b></div><small>Pais de Manuel de Araújo · Muito provável</small><div class="parentes"><b data-pessoa="I113">António de Araújo</b><b data-pessoa="I114">Maria Josefa</b></div><small>Pais de Ana Laranjeira · Casal provável de 1847</small><div class="parentes"><b data-pessoa="I115">Manuel José Laranjeira</b><b data-pessoa="I116">Maria Josefa</b></div><small>Pais de Manuel José Laranjeira · Provável</small><div class="parentes"><b data-pessoa="I127">Manuel José Laranjeira</b><b data-pessoa="I128">Clara Maria</b></div><small>Pais de Maria Josefa · Provável</small><div class="parentes"><b data-pessoa="I129">João Fernandes de Sá</b><b data-pessoa="I130">Antónia Maria</b></div><a href="#laranjeira">Casamento em Remelhe · 1847</a><a href="#remelhe">Ver os dois casais de Remelhe</a><small>Pais de José Joaquim</small><div class="parentes"><b data-pessoa="I101">António Teixeira da Silva</b><b data-pessoa="I102">Ana Pereira</b></div><small>Pais de Ana de Jesus</small><div class="parentes"><b data-pessoa="I103">Manuel Joaquim Rodrigues</b><b data-pessoa="I104">Miguelina Rosa de Jesus</b></div><small>Pais de Manuel Joaquim · Leitura provável</small><div class="parentes"><b data-pessoa="I123">José António Rodrigues</b><b data-pessoa="I124">Mariana Maria de Oliveira</b></div><small>Pais de Miguelina · Leitura provável</small><div class="parentes"><b data-pessoa="I125">Manuel António Lourenço</b><b data-pessoa="I126">Rosa Maria de Jesus</b></div><small>Pais de António Teixeira · Muito provável</small><div class="parentes"><b data-pessoa="I105">João Teixeira da Silva</b><b data-pessoa="I106">Maria Josefa da Silva</b></div><small>Pais de Ana Pereira · Muito provável</small><div class="parentes"><b data-pessoa="I107">Manuel</b><b data-pessoa="I108">Cecília de Faria</b></div><a href="#midoes">Ver Midões</a> · <a href="#lijo">Ver o ramo de Lijó e Arnoso</a> · <a href="#sara">Ver Silva</a></details><details class="maisfamilia"><summary>Irmãos e tios</summary><small>Irmãos de Artur e irmã de Sara</small><div class="parentes"><b data-pessoa="I78">Maria Leonor Pereira Rodrigues<span class="detalhe-irmao">Irmã de Artur · 1972</span></b><b data-pessoa="I79">Vitor Manuel Pereira Rodrigues<span class="detalhe-irmao">Irmão de Artur · 1974</span></b><b data-pessoa="I96">Esmeralda do Carmo Barbosa Machado<span class="detalhe-irmao">Irmã de Sara · 1969</span></b></div><small>Tios paternos de Artur</small><div class="parentes"><b data-pessoa="I80">Manuel Faria Rodrigues</b><b data-pessoa="I81">Carlos Faria Rodrigues</b><b data-pessoa="I82">Delfina Faria Rodrigues</b><b data-pessoa="I83">Henrique Faria Rodrigues</b></div><small>Tios paternos de Sara</small><div class="parentes"><b data-pessoa="I84">Maria Alzira Araújo Machado</b><b data-pessoa="I85">Luís Araújo Machado</b><b data-pessoa="I86">Maria da Conceição Araújo Machado</b><b data-pessoa="I87">Manuel Araújo Machado</b><b data-pessoa="I88">Maria Lurdes Araújo Machado</b><b data-pessoa="I89">David Araújo Machado</b><b data-pessoa="I90">José Araújo Machado</b></div><small>Tio materno de Sara</small><div class="parentes"><b data-pessoa="I91">Félix Baptista Barbosa</b></div></details></div>
-<details class="maisfamilia"><summary>Outras fichas de família</summary><div class="parentes"><b data-pessoa="I194">Manuel Peixoto da Fonseca</b><b data-pessoa="I195">Maria Inês</b><b data-pessoa="I196">Baltasar Henrique Malheiro</b><b data-pessoa="I197">Isabel Maria Pimenta de Sousa</b><b data-pessoa="I198">Manuel Francisco</b><b data-pessoa="I199">Maria Joaquina</b><b data-pessoa="I200">Domingos António</b><b data-pessoa="I201">Maria Teresa</b><b data-pessoa="I205">António João</b><b data-pessoa="I206">Ana Peixota</b><b data-pessoa="I207">José de Araújo</b><b data-pessoa="I208">Maria Rosa</b><b data-pessoa="I209">Domingos João</b><b data-pessoa="I210">Maria Martins</b><b data-pessoa="I211">António Peixoto</b><b data-pessoa="I212">Ana Pires</b></div></details><p class="ajuda">O primeiro ícone mostra os ascendentes e o segundo, os descendentes. Seleciona um número para abrir a ficha. Usa + ou − para abrir ou fechar um ramo.</p>
+<details class="maisfamilia"><summary>Outras fichas de família</summary><div class="parentes"><b data-pessoa="I194">Manuel Peixoto da Fonseca</b><b data-pessoa="I195">Maria Inês</b><b data-pessoa="I196">Baltasar Henrique Malheiro</b><b data-pessoa="I197">Isabel Maria Pimenta de Sousa</b><b data-pessoa="I198">Manuel Francisco</b><b data-pessoa="I199">Maria Joaquina</b><b data-pessoa="I200">Domingos António</b><b data-pessoa="I201">Maria Teresa</b><b data-pessoa="I205">António João</b><b data-pessoa="I206">Ana Peixota</b><b data-pessoa="I207">José de Araújo</b><b data-pessoa="I208">Maria Rosa</b><b data-pessoa="I209">Domingos João</b><b data-pessoa="I210">Maria Martins</b><b data-pessoa="I211">António Peixoto</b><b data-pessoa="I212">Ana Pires</b></div></details><p class="ajuda">Os três ícones junto a cada nome mostram ascendentes, descendentes e freguesias. Seleciona um número para abrir a ficha ou «Ficha do casal» para ver os dois ramos no mapa.</p>
 <div class="atalhos"><a href="pesquisa-ramos.html">Pesquisa por ramo</a><a href="pesquisa-familia.html">Registos históricos</a><a href="#alfena">Alfena · 1798</a><a href="#fontes">Fontes e pesquisa</a></div>
 </div>
 
@@ -2603,7 +2662,8 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.*/
     if(familia.pais.length!==2)continue;
     for(const id of familia.pais){
       const outro=familia.pais.find(ref=>ref!==id);
-      unioes.set(id,{outro,data:familia.casamento});
+      if(!unioes.has(id))unioes.set(id,[]);
+      unioes.get(id).push({outro,data:familia.casamento});
     }
   }
   const resumos=new Map(Object.keys(pessoas).map(id=>[id,ascendentes(id)]));
@@ -2657,6 +2717,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.*/
   const {fichas,fontes}=JSON.parse(get('biografias').textContent);
   const perfil=get('perfil'), modos=get('modos-ficha');
   function mudar(vista,alvo){
+    limparMapaFicha();
     atual.vista=vista;
     dialog.dataset.vista=vista;
     for(const b of modos.children)b.setAttribute('aria-pressed',String(b.dataset.vista===vista));
@@ -2673,6 +2734,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.*/
       return;
     }
     dialog.removeAttribute('aria-describedby');
+    if(vista==='mapa'){mostrarMapaFicha();return;}
     const id=atual.id,f=fichas[id],p=pessoas[id];
     if(vista==='fontes' && reservados.has(id)){
       criar('p',perfil,'Informação familiar. Os documentos pessoais não fazem parte desta edição.','intro');
@@ -2711,7 +2773,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.*/
       for(const [title,ids] of Object.entries(f.familia)){
         if(!ids.length)continue;
         const row=criar('div',rel,'','familia');
-        criar('strong',row,title==='Outro progenitor'&&unioes.get(id)?.data?'Cônjuge':title);
+        criar('strong',row,title==='Outro progenitor'&&unioes.get(id)?.every(u=>u.data)?(ids.length>1?'Cônjuges':'Cônjuge'):title);
         ids.forEach((ref,i)=>{
           if(i)row.append(' · ');
           const b=criar('button',row,pessoas[ref].nome+((ref==='I164'||id==='I164')?' (por confirmar)':''));b.dataset.destino=ref;
@@ -2763,6 +2825,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.*/
   window.addEventListener('hashchange',abrirBiografia);
 
   function desenhar(){
+    if(prepararFicha())return;
     const {id}=atual;
     const pessoa=pessoas[id];
     get('asc-voltar').hidden=!historico.length;
@@ -2871,8 +2934,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.*/
     if(['I97','I98','I101','I102','I103','I104'].includes(id))criar('a',criar('div',bio),'Casamento de José e Ana · Arnoso · 1880').href='https://pesquisa.adb.uminho.pt/viewer/descriptions/1019865/735478?objectType=DisseminationURL';
     if(['I72','I75','I76'].includes(id))criar('a',criar('div',bio),'Batismo de Ana em Lijó').href='https://pesquisa.adb.uminho.pt/viewer/descriptions/1018599/498460?objectType=DisseminationURL';
     if(['I71','I72'].includes(id))criar('a',criar('div',bio),'Índice de casamentos de 1928').href='https://pesquisa.adb.uminho.pt/viewer/descriptions/1680292/1215068?objectType=DisseminationURL';
-    const uniao=unioes.get(id);
-    if(uniao){
+    for(const uniao of unioes.get(id)||[]){
       const linha=criar('div',bio,uniao.data?'Casamento com ':'Outro progenitor na árvore · ');
       const par=criar('button',linha,pessoas[uniao.outro].nome,'asc-par');
       par.dataset.destino=uniao.outro;
@@ -2977,18 +3039,19 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.*/
     par.className='atalhos-ficha';
     const pessoa=p.nome+(id==='I114'?' · mulher de António de Araújo':id==='I116'?' · mulher de Manuel José Laranjeira':'')+
       (p.batismo?' (batismo de '+p.batismo+')':'');
-    for(const vista of ['asc','desc']){
-      const desc=vista==='desc';
-      const n=(desc?descendencias:resumos).get(id).total;
+    for(const vista of ['asc','desc','mapa']){
+      const desc=vista==='desc', mapa=vista==='mapa';
+      const n=mapa?totalLocaisFicha(id):(desc?descendencias:resumos).get(id).total;
       const botao=criar('button',par,'','ver-'+vista);
       botao.type='button';
       botao.dataset.total=n;
       botao.dataset.id=id;
       botao.setAttribute('aria-haspopup','dialog');
       botao.setAttribute('aria-controls','ascendencia');
-      botao.title=(desc?'Ver descendentes de ':'Ver ascendentes de ')+pessoa+' · '+(desc?contarDesc(n):quantidade(n));
+      botao.title=(mapa?'Ver mapa de ':desc?'Ver descendentes de ':'Ver ascendentes de ')+pessoa+' · '+
+        (mapa?contarLocais(n):desc?contarDesc(n):quantidade(n));
       botao.setAttribute('aria-label',botao.title);
-      botao.innerHTML=simbolo+n;
+      botao.innerHTML=(mapa?pinFicha:simbolo)+n;
       botao.onclick=event=>{
         event.preventDefault();
         event.stopPropagation();
@@ -3001,6 +3064,326 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.*/
     if(nome.matches('a'))nome.after(par);
     else nome.append(par);
     return par.firstElementChild;
+  }
+  // O mapa da ficha só conhece os acontecimentos já revistos para os mapas.
+  const pinFicha='<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M9 17C7 15 3 10 3 7a6 6 0 1 1 12 0c0 3-4 8-6 10Z"/><circle cx="9" cy="7" r="2"/></svg>';
+  const contarLocais=n=>n+(n===1?' freguesia':' freguesias');
+  const geoFicha=JSON.parse(get('dados-mapa').textContent);
+  const tiposFicha={n:'Nascimento',b:'Batismo',a:'Naturalidade',r:'Residência',o:'Óbito',s:'Sepultura',c:'Casamento',h:'Assento'};
+  const totaisLocais=new Map();
+  let grafoFicha,baseFicha,mapaFicha,observadorFicha;
+  document.addEventListener('grafo-familias',e=>{
+    grafoFicha=e.detail;
+    const {F,filhos,assentos}=grafoFicha;
+    const porPessoa=new Map();
+    for(const [k,f] of Object.entries(F)){
+      for(const id of f.pais){
+        if(!porPessoa.has(id))porPessoa.set(id,[]);
+        porPessoa.get(id).push(...(filhos[k]||[]));
+      }
+    }
+    grafoFicha.porPessoa=porPessoa;
+    grafoFicha.eventos=geoFicha.eventos.concat(assentos.map(d=>[d.local,'h',d.data.slice(-4),[d.id],0]));
+  });
+
+  function niveisFamilia(inicio,seguir){
+    const niveis=new Map();
+    let fila=inicio,grau=1;
+    while(fila.length){
+      const proximos=[];
+      for(const id of fila){
+        if(niveis.has(id))continue;
+        niveis.set(id,grau);
+        proximos.push(...seguir(id));
+      }
+      fila=proximos;
+      grau++;
+    }
+    return niveis;
+  }
+  function ramosFicha({id,casal}){
+    if(casal){
+      const {P,F,filhos,porPessoa}=grafoFicha;
+      const par=F[casal].pais;
+      const pais=i=>F[P[i].familia]?.pais||[];
+      // Começar pelos filhos desta união, mesmo que haja outros casamentos.
+      return {proprios:par,asc:par.map(i=>niveisFamilia(pais(i),pais)),
+        desc:niveisFamilia(filhos[casal]||[],i=>porPessoa.get(i)||[])};
+    }
+    const niveis=(mapa,campo)=>new Map(mapa.get(id).geracoes.flatMap((g,i)=>
+      g.grupos.flatMap(gr=>gr[campo].map(p=>[p.id,i+1]))));
+    return {proprios:[id],asc:[niveis(resumos,'pais')],desc:niveis(descendencias,'membros')};
+  }
+  function totalLocaisFicha(id){
+    if(!totaisLocais.has(id)){
+      const {asc,desc}=ramosFicha({id});
+      const codigos=new Set();
+      for(const [k,,,ids] of geoFicha.eventos){
+        if(ids.some(i=>i===id||asc[0].has(i)||desc.has(i)))codigos.add(k);
+      }
+      totaisLocais.set(id,codigos.size);
+    }
+    return totaisLocais.get(id);
+  }
+
+  const modoMapa=criar('button',modos,'Mapa');
+  modoMapa.dataset.vista='mapa';
+  modoMapa.setAttribute('aria-controls','perfil');
+  const paresFicha=criar('div',modos.parentElement,'','fm-pares');
+  function abrirCasal(casal){
+    if(grafoFicha?.F[casal]?.pais.length!==2)return;
+    if(dialog.open)historico.push({...atual,vidaY:perfil.scrollTop,y:lista.scrollTop,top:dialog.scrollTop});
+    else historico.length=0;
+    atual={casal,filtro:-1,vista:'mapa'};
+    desenhar();
+    if(!dialog.open)dialog.showModal();
+    get('asc-nome').focus({preventScroll:true});
+  }
+  function acessoCasal(pai,k,texto='Ficha do casal'){
+    const b=criar('button',pai,texto,'fm-casal');
+    b.type='button';
+    b.dataset.casal=k;
+    b.setAttribute('aria-haspopup','dialog');
+    b.onclick=()=>abrirCasal(k);
+  }
+  document.addEventListener('ficha-casal',e=>abrirCasal(e.detail.familia));
+  const enlaceFicha=document.querySelector('#explorar .uniao .enlace');
+  if(enlaceFicha){
+    const centro=document.createElement('div');
+    centro.className='enlace';
+    enlaceFicha.replaceWith(centro);
+    enlaceFicha.classList.remove('enlace');
+    centro.append(enlaceFicha);
+    acessoCasal(centro,'F12');
+  }
+  for(const linha of document.querySelectorAll('#explorar .evento')){
+    const k=linha.matches('.uniaoPais')?'F1':linha.closest('[data-ramo]')?.dataset.ramo;
+    if(familias[k]?.pais.length===2)acessoCasal(linha,k);
+  }
+  function prepararFicha(){
+    const {id,casal}=atual;
+    modos.hidden=!!casal;
+    paresFicha.replaceChildren();
+    dialog.querySelector('.asc-barra small').textContent=casal?'Ficha do casal':'Ficha individual';
+    if(casal){
+      const {P,F}=grafoFicha;
+      const par=F[casal].pais;
+      get('asc-voltar').hidden=!historico.length;
+      get('asc-nome').textContent=par.map(i=>P[i].nome).join(' e ');
+      get('asc-bio').replaceChildren();
+      if(F[casal].casamento)criar('span',paresFicha,'Casamento · '+F[casal].casamento);
+      for(const i of par){
+        if(pessoas[i]&&P[i].nome!=='Privado')
+          criar('button',paresFicha,'Ficha de '+P[i].nome.split(' ')[0]).dataset.destino=i;
+      }
+      mudar('mapa');
+      return true;
+    }
+    const F=grafoFicha?.F||familias,P=grafoFicha?.P||pessoas;
+    const pares=Object.entries(F).filter(([,f])=>f.pais.length===2&&f.pais.includes(id));
+    for(const [k,f] of pares){
+      const outro=P[f.pais.find(i=>i!==id)].nome;
+      acessoCasal(paresFicha,k,pares.length>1?'Casal com '+outro:'Ficha do casal');
+    }
+    const pais=pessoas[id].familia;
+    if(F[pais]?.pais.length===2)acessoCasal(paresFicha,pais,'Casal dos pais');
+    return false;
+  }
+  function limparMapaFicha(){
+    observadorFicha?.disconnect();
+    mapaFicha?.remove();
+    mapaFicha=observadorFicha=null;
+    perfil.setAttribute('aria-label','Biografia e fontes');
+  }
+  dialog.addEventListener('close',()=>{if(!dialog.open)limparMapaFicha()});
+
+  function mostrarMapaFicha(){
+    const {casal}=atual;
+    const {proprios,asc,desc}=ramosFicha(atual);
+    const P=casal?grafoFicha.P:pessoas;
+    const eventos=casal?grafoFicha.eventos:geoFicha.eventos;
+    const cores=['#126655','#a35019','#345c9b','#765181'];
+    const ramos=asc.map((m,i)=>({ids:m,cor:cores[i],nome:casal?'Ramo de '+P[proprios[i]].nome.split(' ')[0]:'Ascendentes',sinal:-1}));
+    ramos.push({ids:desc,cor:cores[2],nome:'Descendentes',sinal:1},
+      {ids:new Map(proprios.map(i=>[i,0])),cor:cores[3],nome:casal?'Casal':'Própria pessoa',sinal:0});
+    const ascendentesUnicos=new Set(asc.flatMap(m=>[...m.keys()]));
+    const locais=geoFicha.locais;
+    const todos=eventos.filter(([k,t,,ids])=>locais[k]&&ids.some(id=>ramos.some(r=>r.ids.has(id)))&&
+      !(casal&&t==='c'&&ids.some(i=>proprios.includes(i))&&!proprios.every(i=>ids.includes(i))));
+    const resumo=criar('div',perfil,'','fm-resumo');
+    function indicador(txt,n){
+      const caixa=criar('div',resumo);
+      criar('strong',caixa,String(n));
+      caixa.append(txt);
+    }
+    indicador('Ascendentes',ascendentesUnicos.size);
+    indicador('Descendentes',desc.size);
+    if(casal)for(let i=0;i<3;i++)indicador(graus[i],[...desc.values()].filter(g=>g===i+1).length);
+    indicador('Freguesias',new Set(todos.map(e=>e[0])).size);
+    const barra=criar('div',perfil,'','fm-barra');
+    const botoes=[];
+    const geracao=criar('select',barra);
+    geracao.setAttribute('aria-label','Geração no mapa');
+    const conteudo=criar('div',perfil,'','fm-conteudo');
+    const nota=criar('div',perfil,'','fm-nota');
+    nota.textContent=casal?'A descendência parte dos filhos desta união e inclui os registos de Parentesco desta edição. ':'Os totais usam as fichas individuais da árvore. ';
+    nota.append('Cada pessoa conta uma vez, incluindo ligações por confirmar. O mapa só mostra registos históricos divulgáveis.');
+    function filtrarRamo(j){
+      atual.ramoMapa=j;
+      atual.geracaoMapa='';
+      atual.localMapa=null;
+      atualizar();
+    }
+    for(const [i,r] of [null,...ramos].entries()){
+      const b=criar('button',barra,r?r.nome:'Todos');
+      if(r)b.style.setProperty('--ramo',r.cor);
+      b.onclick=()=>filtrarRamo(i);
+      botoes.push(b);
+    }
+    barra.append(geracao);
+    geracao.onchange=()=>{atual.geracaoMapa=geracao.value;atual.localMapa=null;desenharLocais()};
+    function ativos(){return atual.ramoMapa?[ramos[atual.ramoMapa-1]]:ramos}
+    function atualizar(){
+      botoes.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===(atual.ramoMapa||0))));
+      geracao.replaceChildren();
+      criar('option',geracao,'Todas as gerações').value='';
+      const valores=new Set(ativos().flatMap(r=>[...r.ids.values()].map(g=>g*r.sinal)));
+      for(const g of [...valores].sort((a,b)=>a-b)){
+        const texto=g===0?(casal?'Casal':'Própria pessoa'):(g<0?nomes:graus)[Math.abs(g)-1];
+        criar('option',geracao,texto||Math.abs(g)+'.ª geração').value=g;
+      }
+      geracao.hidden=valores.size<=1;
+      geracao.value=atual.geracaoMapa||'';
+      desenharLocais();
+    }
+    function desenharLocais(){
+      const grupos=new Map(),selecionados=new Map();
+      for(const r of ativos())for(const [id,g] of r.ids){
+        if(geracao.value!==''&&Number(geracao.value)!==r.sinal*g)continue;
+        if(!selecionados.has(id))selecionados.set(id,new Set());
+        selecionados.get(id).add(r.cor);
+      }
+      for(const [k,t,ano,ids,duvida] of todos){
+        const membros=ids.filter(i=>selecionados.has(i));
+        if(!membros.length)continue;
+        if(!grupos.has(k))grupos.set(k,{k,linhas:[],pessoas:new Set(),cores:new Set()});
+        const grupo=grupos.get(k);
+        grupo.linhas.push({t,ano,membros,duvida});
+        for(const i of membros){
+          grupo.pessoas.add(i);
+          for(const cor of selecionados.get(i))grupo.cores.add(cor);
+        }
+      }
+      limparMapaFicha();
+      perfil.setAttribute('aria-label','Mapa e freguesias');
+      conteudo.replaceChildren();
+      if(!grupos.size){
+        criar('p',conteudo,'Não há freguesias com registos divulgáveis para esta seleção.','fm-vazio');
+        return;
+      }
+      const grelha=criar('div',conteudo,'','fm-grelha');
+      const folha=criar('div',grelha,'','fm-folha');
+      folha.setAttribute('aria-label','Mapa de '+contarLocais(grupos.size));
+      const painel=criar('div',grelha,'','fm-painel');
+      const ordem=[...grupos.values()].sort((a,b)=>b.pessoas.size-a.pessoas.size||locais[a.k][0].localeCompare(locais[b.k][0],'pt'));
+      const fundo=g=>{
+        const lista=[...g.cores];
+        return lista.length===1?lista[0]:'linear-gradient(115deg,'+lista.map((cor,i)=>cor+' '+100*i/lista.length+'% '+100*(i+1)/lista.length+'%').join(',')+')';
+      };
+      function escolher(k){
+        atual.localMapa=k;
+        painel.replaceChildren();
+        painel.scrollTop=0;
+        if(!k){
+          criar('div',painel,contarLocais(grupos.size)+' · pessoas por local','fm-legenda');
+          for(const g of ordem){
+            const b=criar('button',painel,'','fm-local');
+            criar('span',b,String(g.pessoas.size)).style.background=fundo(g);
+            const nome=criar('div',b,locais[g.k][0]);
+            criar('small',nome,locais[g.k][1]);
+            b.onclick=()=>escolher(g.k);
+          }
+          if(mapaFicha)enquadrar();
+          return;
+        }
+        criar('button',painel,'← '+contarLocais(grupos.size),'fm-regresso').onclick=()=>escolher(null);
+        criar('h3',painel,locais[k].join(', '));
+        for(const {t,ano,membros,duvida} of grupos.get(k).linhas){
+          const l=criar('div',painel,'','fm-detalhe');
+          criar('div',l,[tiposFicha[t],ano,duvida?'Por confirmar':''].filter(Boolean).join(' · '));
+          for(const i of membros){
+            if(pessoas[i])criar('button',l,P[i].nome).dataset.destino=i;
+            else criar('span',l,P[i].nome);
+          }
+        }
+        if(mapaFicha)mapaFicha.setView(baseFicha.points[k],12);
+      }
+      function enquadrar(){
+        mapaFicha.fitBounds(ordem.map(g=>baseFicha.points[g.k]),{maxZoom:12,paddingTopLeft:[48,25],paddingBottomRight:[25,42]});
+      }
+      escolher(atual.localMapa);
+      requestAnimationFrame(()=>{
+        if(!dialog.open||!folha.isConnected)return;
+        baseFicha??=JSON.parse(get('base-mapa').textContent);
+        const map=mapaFicha=L.map(folha,{scrollWheelZoom:false,attributionControl:false,zoomSnap:.25,
+          minZoom:7,maxZoom:14,zoomAnimation:false,fadeAnimation:false,preferCanvas:true});
+        L.control.attribution({prefix:'Leaflet · DGT 2012 · HydroRIVERS'}).addTo(map);
+        if(atual.localMapa)map.setView(baseFicha.points[atual.localMapa],12);else enquadrar();
+        for(const [key,color,weight] of [['land','#89aaa0',1],['freguesias','#c4c6b0',.7],['municipios','#96a38b',1.3],['rios','#97c7cb',1.5],['grandes','#87bec5',3]])
+          L.geoJSON(baseFicha[key],{interactive:false,style:{color,weight,fillColor:'#f2f1e4',fillOpacity:key==='land'?1:0}}).addTo(map);
+        const marcas=L.layerGroup().addTo(map);
+        function marcar(){
+          marcas.clearLayers();
+          // Voltar a agrupar à escala atual. Uma pessoa pode ter registos em vários locais.
+          const zonas=[];
+          for(const g of ordem){
+            const xy=map.latLngToContainerPoint(baseFicha.points[g.k]);
+            let zona=zonas.find(z=>z.xy.distanceTo(xy)<37);
+            if(!zona){
+              zona={xy,chaves:[],pessoas:new Set(),cores:new Set()};
+              zonas.push(zona);
+            }
+            zona.chaves.push(g.k);
+            for(const i of g.pessoas)zona.pessoas.add(i);
+            for(const cor of g.cores)zona.cores.add(cor);
+          }
+          const tam=map.getSize();
+          const ocupados=[[0,0,50,86],[tam.x-205,tam.y-21,205,21],...zonas.map(z=>[z.xy.x-18,z.xy.y-18,36,36])];
+          for(const z of zonas){
+            const k=z.chaves[0],grupo=z.chaves.length>1;
+            const n=z.pessoas.size,size=grupo?31:24;
+            const nome=(grupo?contarLocais(z.chaves.length)+' · ampliar':locais[k][0])+' · '+n+(n===1?' pessoa':' pessoas');
+            const icone=L.divIcon({className:'fm-marca'+(grupo?' fm-grupo':''),html:String(n),iconSize:[size,size]});
+            const m=L.marker(baseFicha.points[k],{icon:icone,riseOnHover:true}).addTo(marcas);
+            m.getElement().style.background=fundo(z);
+            m.getElement().setAttribute('aria-label',nome);
+            m.bindTooltip(nome,{direction:'top',offset:[0,-10]});
+            m.on('click',()=>{
+              if(grupo)map.fitBounds(z.chaves.map(i=>baseFicha.points[i]),{padding:[40,40],maxZoom:14});
+              else escolher(k);
+            });
+            const txt=grupo?contarLocais(z.chaves.length):locais[k][0];
+            const {x,y}=z.xy,w=txt.length*6.6+7;
+            for(const [a,b] of [[x+20,y-8],[x-20-w,y-8],[x-w/2,y-36],[x-w/2,y+20]]){
+              if(a<3||b<3||a+w>tam.x-3||b+16>tam.y-3||
+                ocupados.some(([u,v,l,h])=>a<u+l&&a+w>u&&b<v+h&&b+16>v))continue;
+              const label=document.createElement('span');
+              label.textContent=txt;
+              const icon=L.divIcon({className:'fm-rotulo',html:label,iconSize:[w,16],iconAnchor:[0,0]});
+              L.marker(map.containerPointToLatLng([a,b]),{icon,interactive:false,keyboard:false,zIndexOffset:-500}).addTo(marcas);
+              ocupados.push([a,b,w,16]);
+              break;
+            }
+          }
+        }
+        marcar();
+        map.on('moveend',marcar);
+        observadorFicha=new ResizeObserver(()=>{if(mapaFicha===map)map.invalidateSize()});
+        observadorFicha.observe(folha);
+      });
+    }
+    atualizar();
+    perfil.scrollTop=0;
   }
   filtros.onclick=event=>{
     const button=event.target.closest('button');
