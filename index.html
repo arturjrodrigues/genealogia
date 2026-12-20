@@ -303,15 +303,22 @@ main>.center{margin-bottom:0}
 #outiz h3{margin:5px 0 8px}#outiz p{margin:0 0 16px}#outiz .note{max-width:100ch}#outiz .archives{align-items:start}#outiz article:last-child{border-color:var(--gold)}
 @media print{#outiz p{margin-bottom:11px}#outiz article,#outiz .note{font-size:14.5px}#outiz .archives{padding-top:16px}#antonio .tree .person b{font-size:18px}}
 /* Fichas individuais nas duas vistas */
-@media print{.ver-asc,#ascendencia,#ascendencia::backdrop{display:none!important}}
+@media print{.atalhos-ficha,#ascendencia,#ascendencia::backdrop{display:none!important}}
 @media screen{
-  .ver-asc{display:inline-flex;align-items:center;justify-content:center;gap:3px;white-space:nowrap;vertical-align:middle;
-    margin:0 0 0 5px;padding:3px 6px;min-width:37px;min-height:23px;background:#edf3ee;color:#165349;
+  .atalhos-ficha{display:inline-flex;vertical-align:middle;gap:4px;margin-left:5px;white-space:nowrap}
+  .atalhos-ficha button{display:inline-flex;align-items:center;justify-content:center;gap:3px;
+    padding:3px 6px;min-width:37px;min-height:23px;background:#edf3ee;color:#165349;
     border:1px solid #aac4b8;font:650 11px/1 system-ui;font-variant-numeric:tabular-nums;letter-spacing:0;border-radius:20px}
-  .ver-asc svg{width:14px;height:13px}
-  .ver-asc[data-total="0"]{color:#5d645e;background:#f6f5ee;border-color:#cecdc4}
-  :is(.uniao,.root,.couple,.direct) .ver-asc{color:#fff3d7;background:#ffffff0b;border-color:#9cafa2}
-  .ver-asc:hover,.ver-asc:focus-visible{background:#215d52;color:white;border-color:#e8c999}
+  .atalhos-ficha svg{width:14px;height:13px}
+  .atalhos-ficha .ver-desc svg{transform:rotate(180deg)}
+  .atalhos-ficha .ver-desc{color:#804318;background:#faf0df;border-color:#cfb897}
+  .atalhos-ficha [data-total="0"]{color:#5d645e;background:#f6f5ee;border-color:#cecdc4}
+  :is(.uniao,.root,.couple,.direct) .atalhos-ficha button{color:#fff3d7;background:#ffffff0b;border-color:#9cafa2}
+  :is(.uniao,.root,.couple,.direct) .atalhos-ficha .ver-desc{color:#ffdfaa;border-color:#cfb897}
+  .atalhos-ficha button:is(:hover,:focus-visible){background:#215d52;color:white;border-color:#e8c999}
+  .atalhos-ficha .ver-desc:is(:hover,:focus-visible){background:#804318;color:white;border-color:#e8c999}
+  #ascendencia[data-vista="desc"] #asc-filtros button[aria-pressed=true]{background:#804318;border-color:#804318}
+  @media(max-width:380px){#ascendencia #modos-ficha{display:grid;grid-template-columns:repeat(2,1fr)}}
   #explorar .extras b{display:inline;font:inherit}
   #explorar .extras ul{padding-left:12px}
   #explorar .extras li{margin:4px 0}
@@ -364,7 +371,7 @@ main>.center{margin-bottom:0}
     .asc-barra small{letter-spacing:.07em}
     #asc-filtros button{font-size:11.5px;padding:5px 7px}
     #asc-total,#asc-bio{font-size:12px}
-    .ver-asc{min-height:25px}
+    .atalhos-ficha button{min-height:26px}
   }
   @media(max-height:520px){#ascendencia[open]{display:block;overflow:auto}#asc-lista{overflow:visible}}
 }
@@ -534,7 +541,7 @@ b[data-pessoa]:hover{text-decoration:underline;text-underline-offset:3px}
 <div class="evento uniaoPais"></div>
 <div class="ascendentes"></div>
 <div class="maisramos"><details class="maisfamilia"><summary>Ascendência de Sara</summary><small>Pais · Casamento em 1968</small><div class="parentes"><b data-pessoa="I70">Augusto Araújo Machado</b><b data-pessoa="I77">Ana Baptista Barbosa</b></div><small>Avós maternos · 10/05/1923 · Barcelos</small><div class="parentes"><b data-pessoa="I92">António Dias da Cunha Barbosa</b><b data-pessoa="I93">Rosa Martins Baptista</b></div><small>Pais de António · 03/12/1884 · Abade de Neiva</small><div class="parentes"><b data-pessoa="I180">Domingos Dias da Cunha Barbosa</b><b data-pessoa="I181">Carlota Peixoto</b></div><small>Pais de Domingos · Campo e Couto</small><div class="parentes"><b data-pessoa="I184">José Dias da Cunha Barbosa</b><b data-pessoa="I185">Maria Duarte</b></div><small>Pais de Carlota · Arcozelo · 13/09/1852 (muito provável)</small><div class="parentes"><b data-pessoa="I186">Felisberto Peixoto da Fonseca</b><b data-pessoa="I187">Antónia Maria Pereira</b></div><small>Pais de Felisberto · Último apelido da mãe provável</small><div class="parentes"><b data-pessoa="I190">António Peixoto da Fonseca</b><b data-pessoa="I191">Maria Joaquina de Sousa Malheiro</b></div><small>Pais de Antónia · Leitura provável do nome do pai</small><div class="parentes"><b data-pessoa="I192">José Francisco Pereira</b><b data-pessoa="I193">Ana Maria</b></div><small>Pais de Rosa · Pai identificado por perfilhação</small><div class="parentes"><b data-pessoa="I182">João Martins Batista</b><b data-pessoa="I183">Maria Pereira de Brito</b></div><small>Pais de Maria Pereira de Brito</small><div class="parentes"><b data-pessoa="I188">António Pereira de Brito</b><b data-pessoa="I189">Ana Martins</b></div><a href="#barbosa">Ver a família de António e Rosa</a><small>Avós paternos · Casamento em 12/07/1928</small><div class="parentes"><b data-pessoa="I71">António de Oliveira Machado</b><b data-pessoa="I72">Ana de Araújo Teixeira da Silva</b></div><small>Pais de António · 04/02/1889 · Silva</small><div class="parentes"><b data-pessoa="I73">João de Deus Machado</b><b data-pessoa="I74">Maria de Oliveira</b></div><small>Pais de Maria de Oliveira · 14/06/1858 · Silva</small><div class="parentes"><b data-pessoa="I94">Manuel José de Oliveira</b><b data-pessoa="I95">Maria Custódia</b></div><small>Pais de Manuel José de Oliveira · 1813 · Silva</small><div class="parentes"><b data-pessoa="I109">José Manuel de Oliveira</b><b data-pessoa="I110">Joana de Oliveira</b></div><small>Avós de Manuel · Linhas maternas dos noivos</small><div class="parentes"><b data-pessoa="I142">Benta de Oliveira</b><b data-pessoa="I144">Luísa Gonçalves</b></div><small>Hexavós de Sara · José Ferreira por confirmar</small><div class="parentes"><b data-pessoa="I162">Manuel de Oliveira</b><b data-pessoa="I163">Maria Antónia</b><b data-pessoa="I164">José Ferreira</b><b data-pessoa="I165">Isabel Gonçalves</b></div><small>Heptavós de Sara · Silva · Muito provável</small><div class="parentes"><b data-pessoa="I166">Francisco de Miranda de Oliveira</b><b data-pessoa="I167">Maria Francisca</b><b data-pessoa="I168">Manuel Alves</b><b data-pessoa="I169">Andreza de Linhares</b></div><small>Octavós · Silva · Muito provável</small><div class="parentes"><b data-pessoa="I170">Francisco Domingues</b><b data-pessoa="I171">Antónia Domingues</b><b data-pessoa="I172">Pedro Afonso</b><b data-pessoa="I173">Paula Manuel</b></div><small>Nonavós · Lijó e Silva · Provável</small><div class="parentes"><b data-pessoa="I174">B.º Francisco</b><b data-pessoa="I175">Catarina Francisca</b><b data-pessoa="I176">Francisco Rodrigues</b><b data-pessoa="I177">Paula Manuel</b></div><small>Decavós · Vinhal · Provável</small><div class="parentes"><b data-pessoa="I179">Manuel Gonçalves</b><b data-pessoa="I178">Ana de Linhares</b></div><a href="#silva1607">1607</a> · <a href="#silva1672">1672</a> · <a href="#silva1704">1704</a> · <a href="#silva1735">1735</a> · <a href="#oliveiras-antigos">Ver as duas famílias</a> · <a href="#vinhal">Ver os assentos do Vinhal</a><small>Pais de Maria Custódia</small><div class="parentes"><b data-pessoa="I111">Francisco de Linhares</b><b data-pessoa="I112">Joana de Miranda</b></div><a href="#oliveira">Ver a família de Silva</a><small>Irmão provável de Leonor de Araújo · Remelhe, 1884</small><div class="parentes"><b data-pessoa="I152">João</b></div><small>Pais de Ana de Araújo · outubro de 1904 · Lijó</small><div class="parentes"><b data-pessoa="I75">João Teixeira da Silva</b><b data-pessoa="I76">Leonor de Araújo</b></div><small>Pais de João · 28/04/1880 · Arnoso</small><div class="parentes"><b data-pessoa="I97">José Joaquim Teixeira da Silva</b><b data-pessoa="I98">Ana de Jesus</b></div><small>Pais de Leonor · Remelhe</small><div class="parentes"><b data-pessoa="I99">Manuel José de Araújo</b><b data-pessoa="I100">Ana Laranjeira</b></div><small>Pais de Manuel de Araújo · Muito provável</small><div class="parentes"><b data-pessoa="I113">António de Araújo</b><b data-pessoa="I114">Maria Josefa</b></div><small>Pais de Ana Laranjeira · Casal provável de 1847</small><div class="parentes"><b data-pessoa="I115">Manuel José Laranjeira</b><b data-pessoa="I116">Maria Josefa</b></div><small>Pais de Manuel José Laranjeira · Provável</small><div class="parentes"><b data-pessoa="I127">Manuel José Laranjeira</b><b data-pessoa="I128">Clara Maria</b></div><small>Pais de Maria Josefa · Provável</small><div class="parentes"><b data-pessoa="I129">João Fernandes de Sá</b><b data-pessoa="I130">Antónia Maria</b></div><a href="#laranjeira">Casamento em Remelhe · 1847</a><a href="#remelhe">Ver os dois casais de Remelhe</a><small>Pais de José Joaquim</small><div class="parentes"><b data-pessoa="I101">António Teixeira da Silva</b><b data-pessoa="I102">Ana Pereira</b></div><small>Pais de Ana de Jesus</small><div class="parentes"><b data-pessoa="I103">Manuel Joaquim Rodrigues</b><b data-pessoa="I104">Miguelina Rosa de Jesus</b></div><small>Pais de Manuel Joaquim · Leitura provável</small><div class="parentes"><b data-pessoa="I123">José António Rodrigues</b><b data-pessoa="I124">Mariana Maria de Oliveira</b></div><small>Pais de Miguelina · Leitura provável</small><div class="parentes"><b data-pessoa="I125">Manuel António Lourenço</b><b data-pessoa="I126">Rosa Maria de Jesus</b></div><small>Pais de António Teixeira · Muito provável</small><div class="parentes"><b data-pessoa="I105">João Teixeira da Silva</b><b data-pessoa="I106">Maria Josefa da Silva</b></div><small>Pais de Ana Pereira · Muito provável</small><div class="parentes"><b data-pessoa="I107">Manuel</b><b data-pessoa="I108">Cecília de Faria</b></div><a href="#midoes">Ver Midões</a> · <a href="#lijo">Ver o ramo de Lijó e Arnoso</a> · <a href="#sara">Ver Silva</a></details><details class="maisfamilia"><summary>Irmãos e tios</summary><small>Irmãos de Artur e irmã de Sara</small><div class="parentes"><b data-pessoa="I78">Maria Leonor Pereira Rodrigues<span class="detalhe-irmao">Irmã de Artur · 1972</span></b><b data-pessoa="I79">Vitor Manuel Pereira Rodrigues<span class="detalhe-irmao">Irmão de Artur · 1974</span></b><b data-pessoa="I96">Esmeralda do Carmo Barbosa Machado<span class="detalhe-irmao">Irmã de Sara · 1969</span></b></div><small>Tios paternos de Artur</small><div class="parentes"><b data-pessoa="I80">Manuel Faria Rodrigues</b><b data-pessoa="I81">Carlos Faria Rodrigues</b><b data-pessoa="I82">Delfina Faria Rodrigues</b><b data-pessoa="I83">Henrique Faria Rodrigues</b></div><small>Tios paternos de Sara</small><div class="parentes"><b data-pessoa="I84">Maria Alzira Araújo Machado</b><b data-pessoa="I85">Luís Araújo Machado</b><b data-pessoa="I86">Maria da Conceição Araújo Machado</b><b data-pessoa="I87">Manuel Araújo Machado</b><b data-pessoa="I88">Maria Lurdes Araújo Machado</b><b data-pessoa="I89">David Araújo Machado</b><b data-pessoa="I90">José Araújo Machado</b></div><small>Tio materno de Sara</small><div class="parentes"><b data-pessoa="I91">Félix Baptista Barbosa</b></div></details></div>
-<details class="maisfamilia"><summary>Outras fichas de família</summary><div class="parentes"><b data-pessoa="I194">Manuel Peixoto da Fonseca</b><b data-pessoa="I195">Maria</b><b data-pessoa="I196">Baltasar Joaquim Varela</b><b data-pessoa="I197">Isabel Maria de Sousa Pimenta</b><b data-pessoa="I198">Manuel Francisco</b><b data-pessoa="I199">Maria Joaquina</b><b data-pessoa="I200">Domingos António</b><b data-pessoa="I201">Maria Teresa</b></div></details><p class="ajuda">Seleciona um nome para consultar a ficha. O número indica quantos ascendentes são conhecidos. Usa + ou − para abrir ou fechar um ramo.</p>
+<details class="maisfamilia"><summary>Outras fichas de família</summary><div class="parentes"><b data-pessoa="I194">Manuel Peixoto da Fonseca</b><b data-pessoa="I195">Maria</b><b data-pessoa="I196">Baltasar Joaquim Varela</b><b data-pessoa="I197">Isabel Maria de Sousa Pimenta</b><b data-pessoa="I198">Manuel Francisco</b><b data-pessoa="I199">Maria Joaquina</b><b data-pessoa="I200">Domingos António</b><b data-pessoa="I201">Maria Teresa</b></div></details><p class="ajuda">O primeiro ícone mostra os ascendentes e o segundo, os descendentes. Seleciona um número para abrir a ficha. Usa + ou − para abrir ou fechar um ramo.</p>
 <div class="atalhos"><a href="pesquisa-ramos.html">Pesquisa por ramo</a><a href="pesquisa-familia.html">Registos históricos</a><a href="#alfena">Alfena · 1798</a><a href="#fontes">Fontes e pesquisa</a></div>
 </div>
 
@@ -1003,6 +1010,7 @@ b[data-pessoa]:hover{text-decoration:underline;text-underline-offset:3px}
 <div id="asc-bio"></div>
 <div aria-label="Secções da ficha" class="modos" id="modos-ficha" role="group">
 <button aria-controls="asc-lista" data-vista="asc">Ascendentes</button>
+      <button data-vista="desc" aria-controls="asc-lista">Descendentes</button>
 <button aria-controls="perfil" data-vista="vida">Biografia</button>
 <button aria-controls="perfil" data-vista="fontes">Fontes</button>
 </div>
@@ -1121,12 +1129,19 @@ b[data-pessoa]:hover{text-decoration:underline;text-underline-offset:3px}
     atual.vista=vista;
     dialog.dataset.vista=vista;
     for(const b of modos.children)b.setAttribute('aria-pressed',String(b.dataset.vista===vista));
-    const asc=vista==='asc';
-    dialog.querySelector('.asc-painel').hidden=!asc;
-    lista.hidden=!asc;
-    perfil.hidden=asc;
+    const parentesco=vista==='asc'||vista==='desc';
+    dialog.querySelector('.asc-painel').hidden=!parentesco;
+    lista.hidden=!parentesco;
+    perfil.hidden=parentesco;
     perfil.replaceChildren();
-    if(asc)return;
+    if(parentesco){
+      if(atual.sentido!==vista)atual.filtro=-1;
+      atual.sentido=vista;
+      dialog.setAttribute('aria-describedby','asc-total');
+      mostrarParentesco();
+      return;
+    }
+    dialog.removeAttribute('aria-describedby');
     const id=atual.id,f=fichas[id],p=pessoas[id];
     if(vista==='fontes' && reservados.has(id)){
       criar('p',perfil,'Informação familiar. Os documentos pessoais não fazem parte desta edição.','intro');
@@ -1217,8 +1232,7 @@ b[data-pessoa]:hover{text-decoration:underline;text-underline-offset:3px}
   window.addEventListener('hashchange',abrirBiografia);
 
   function desenhar(){
-    const {id,filtro}=atual;
-    const {geracoes,total}=resumos.get(id);
+    const {id}=atual;
     const pessoa=pessoas[id];
     get('asc-voltar').hidden=!historico.length;
     get('asc-nome').textContent=pessoa.nome;
@@ -1333,15 +1347,57 @@ b[data-pessoa]:hover{text-decoration:underline;text-underline-offset:3px}
       par.dataset.destino=uniao.outro;
       if(uniao.data)linha.append(' · '+uniao.data);
     }
-    const nProvaveis=geracoes.flatMap(g=>g.grupos).flatMap(gr=>gr.pais).filter(p=>p.provavel||['I11','I17','I60','I67','I76','I97','I98'].includes(p.id)).length;
-    get('asc-total').textContent=total?quantidade(total)+' · '+geracoes.length+(geracoes.length===1?' geração':' gerações'):
-      'Ainda não há ascendentes identificados nesta árvore.';
-    if(nProvaveis)criar('span',get('asc-total'),nProvaveis===1?'Um destes ascendentes tem uma ligação ou um dado biográfico de atribuição provável ou muito provável.':nProvaveis+' destes ascendentes têm ligações ou dados biográficos de atribuição provável ou muito provável.','incerto');
-    if(geracoes.some(g=>g.grupos.some(gr=>gr.pais.some(p=>p.id==='I164'))))
-      criar('span',get('asc-total'),'O total inclui José Ferreira, possível pai de Luísa Gonçalves. Sem esta hipótese, '+quantidade(total-1)+'.','incerto');
+    mudar(atual.vista||'asc');
+    bio.scrollTop=0;
+  }
+  // Inverter a ascendência já deduplicada. Cada pessoa surge uma única vez,
+  // na geração mais próxima, mesmo quando há dois caminhos de parentesco.
+  const descendencias=new Map(Object.keys(pessoas).map(id=>[id,{geracoes:[],total:0}]));
+  for(const [id,resumo] of resumos){
+    for(const [i,geracao] of resumo.geracoes.entries()){
+      for(const {filho,pais} of geracao.grupos){
+        for(const pai of pais){
+          const ramo=descendencias.get(pai.id);
+          const nivel=ramo.geracoes[i]??={grupos:[],total:0};
+          const via=i===0?null:filho;
+          let grupo=nivel.grupos.find(g=>g.via===via);
+          if(!grupo){
+            grupo={via,membros:[]};
+            nivel.grupos.push(grupo);
+          }
+          grupo.membros.push({id,incerto:pai.provavel||pai.id==='I164'});
+          nivel.total++;
+          ramo.total++;
+        }
+      }
+    }
+  }
+  const graus=['Filhos','Netos','Bisnetos','Trinetos','Tetranetos','Pentanetos','Hexanetos',
+    'Heptanetos','Octanetos','Nonanetos','Decanetos','Undecanetos','Duodecanetos'];
+  const contarDesc=n=>n===1?'1 descendente conhecido':n+' descendentes conhecidos';
+  function tituloGeracao(i){
+    return (atual.vista==='desc'?graus:nomes)[i]||((i+1)+'.ª geração');
+  }
+  function mostrarParentesco(){
+    const {id,filtro,vista}=atual, desc=vista==='desc';
+    const {geracoes,total}=(desc?descendencias:resumos).get(id);
+    lista.setAttribute('aria-label',desc?'Descendentes por geração':'Ascendentes por geração');
+    const resumo=get('asc-total');
+    resumo.textContent=total?(desc?contarDesc(total):quantidade(total))+' · '+geracoes.length+
+      (geracoes.length===1?' geração':' gerações'):
+      (desc?'Ainda não há descendentes registados nesta árvore.':'Ainda não há ascendentes identificados nesta árvore.');
+    if(desc){
+      if(geracoes.some(g=>g.grupos.some(gr=>gr.membros.some(p=>p.incerto))))
+        criar('span',resumo,'O total inclui ligações familiares por confirmar.','incerto');
+    }else{
+      const nProvaveis=geracoes.flatMap(g=>g.grupos).flatMap(gr=>gr.pais).filter(p=>p.provavel||['I11','I17','I60','I67','I76','I97','I98'].includes(p.id)).length;
+      if(nProvaveis)criar('span',resumo,nProvaveis===1?'Um destes ascendentes tem uma ligação ou um dado biográfico de atribuição provável ou muito provável.':nProvaveis+' destes ascendentes têm ligações ou dados biográficos de atribuição provável ou muito provável.','incerto');
+      if(geracoes.some(g=>g.grupos.some(gr=>gr.pais.some(p=>p.id==='I164'))))
+        criar('span',resumo,'O total inclui José Ferreira, possível pai de Luísa Gonçalves. Sem esta hipótese, '+quantidade(total-1)+'.','incerto');
+    }
     filtros.replaceChildren();
     if(geracoes.length>1){
-      ['Todos',...geracoes.map((g,i)=>nomes[i])].forEach((nome,k)=>{
+      ['Todos',...geracoes.map((g,i)=>tituloGeracao(i))].forEach((nome,k)=>{
         const botao=criar('button',filtros,nome);
         const idx=k-1;
         botao.dataset.filtro=idx;
@@ -1350,35 +1406,70 @@ b[data-pessoa]:hover{text-decoration:underline;text-underline-offset:3px}
       });
     }
     mostrarLista();
-    mudar(atual.vista||"asc");
-    bio.scrollTop=0;
   }
   function mostrarLista(){
-    const {id,filtro}=atual;
-    const {geracoes}=resumos.get(id);
+    const {id,filtro,vista}=atual, desc=vista==='desc';
+    const {geracoes}=(desc?descendencias:resumos).get(id);
     lista.replaceChildren();
-    if(!geracoes.length)criar('p',lista,'Os nomes dos pais de '+pessoas[id].nome+' ainda não constam dos dados reunidos.');
+    if(!geracoes.length)criar('p',lista,desc?'Não há filhos registados para '+pessoas[id].nome+'.':
+      'Os nomes dos pais de '+pessoas[id].nome+' ainda não constam dos dados reunidos.');
     for(const [i,geracao] of geracoes.entries()){
       if(filtro!==-1 && filtro!==i)continue;
-      const titulo=criar('h3',lista,nomes[i]);
-      criar('span',titulo,geracao.total+' de '+2**(i+1));
+      const titulo=criar('h3',lista,tituloGeracao(i));
+      criar('span',titulo,desc?String(geracao.total):geracao.total+' de '+2**(i+1));
       for(const grupo of geracao.grupos){
         const bloco=criar('div',lista,'','asc-casal');
-        if(i>0)criar('div',bloco,(grupo.pais.length===1?'Mãe de ':'Pais de ')+pessoas[grupo.filho].nome,'asc-ligacao');
-        for(const ancestral of grupo.pais){
+        if(desc && grupo.via)criar('div',bloco,'Ramo de '+pessoas[grupo.via].nome,'asc-ligacao');
+        if(!desc && i>0)criar('div',bloco,(grupo.pais.length===1?'Mãe de ':'Pais de ')+pessoas[grupo.filho].nome,'asc-ligacao');
+        for(const pessoa of desc?grupo.membros:grupo.pais){
           const botao=criar('button',bloco,'','asc-pessoa');
-          botao.dataset.destino=ancestral.id;
+          botao.dataset.destino=pessoa.id;
           const linha=criar('span',botao);
-          criar('strong',linha,pessoas[ancestral.id].nome);
-          dados(ancestral.id,criar('span',linha,'','asc-dados'),ancestral.provavel);
+          criar('strong',linha,pessoas[pessoa.id].nome);
+          const detalhes=criar('span',linha,'','asc-dados');
+          dados(pessoa.id,detalhes,pessoa.provavel);
+          if(pessoa.incerto && !/ligação/i.test(avisos[pessoa.id]||''))
+            criar('span',detalhes,'Ligação por confirmar','incerto');
         }
+        if(desc)continue;
         if(grupo.casamento)criar('div',bloco,'Casamento · '+grupo.casamento,'asc-casamento');
-        if(grupo.filho==='I96'||grupo.filho==='I24'||grupo.filho==='I70'||grupo.filho==='I77')criar('div',bloco,'Filiação confirmada por Artur.','asc-casamento');
+        if(['I96','I24','I70','I77'].includes(grupo.filho))criar('div',bloco,'Filiação confirmada por Artur.','asc-casamento');
         if(grupo.filho==='I36')criar('div',bloco,'O pai de Gertrudes continua por identificar.','asc-casamento');
       }
     }
     lista.scrollTop=0;
     dialog.scrollTop=0;
+  }
+  function atalhosParentesco(nome){
+    const id=nome.dataset.pessoa, p=pessoas[id];
+    const par=document.createElement('span');
+    par.className='atalhos-ficha';
+    const pessoa=p.nome+(id==='I114'?' · mulher de António de Araújo':id==='I116'?' · mulher de Manuel José Laranjeira':'')+
+      (p.batismo?' (batismo de '+p.batismo+')':'');
+    for(const vista of ['asc','desc']){
+      const desc=vista==='desc';
+      const n=(desc?descendencias:resumos).get(id).total;
+      const botao=criar('button',par,'','ver-'+vista);
+      botao.type='button';
+      botao.dataset.total=n;
+      botao.dataset.id=id;
+      botao.setAttribute('aria-haspopup','dialog');
+      botao.setAttribute('aria-controls','ascendencia');
+      botao.title=(desc?'Ver descendentes de ':'Ver ascendentes de ')+pessoa+' · '+(desc?contarDesc(n):quantidade(n));
+      botao.setAttribute('aria-label',botao.title);
+      botao.innerHTML=simbolo+n;
+      botao.onclick=event=>{
+        event.preventDefault();
+        event.stopPropagation();
+        historico.length=0;
+        atual={id,filtro:-1,vista};
+        desenhar();
+        dialog.showModal();
+      };
+    }
+    if(nome.matches('a'))nome.after(par);
+    else nome.append(par);
+    return par.firstElementChild;
   }
   filtros.onclick=event=>{
     const button=event.target.closest('button');
@@ -1416,29 +1507,8 @@ b[data-pessoa]:hover{text-decoration:underline;text-underline-offset:3px}
   });
   const simbolo='<svg viewBox="0 0 18 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><circle cx="4" cy="3" r="2"/><circle cx="14" cy="3" r="2"/><path d="M4 5v3h10V5M9 8v3"/><circle cx="9" cy="13" r="2"/></svg>';
   for(const nome of document.querySelectorAll('main [data-pessoa]')){
-    const id=nome.dataset.pessoa, n=resumos.get(id).total;
-    const botao=document.createElement('button');
-    botao.type='button';
-    botao.className='ver-asc';
-    botao.dataset.total=n;
-    botao.dataset.id=id;
-    botao.setAttribute('aria-haspopup','dialog');
-    botao.setAttribute('aria-controls','ascendencia');
-    const p=pessoas[id];
-    botao.title='Ver ficha de '+p.nome+(id==='I114'?' · mulher de António de Araújo':id==='I116'?' · mulher de Manuel José Laranjeira':'')+(p.batismo?' (batismo de '+p.batismo+')':'')+' · '+quantidade(n);
-    botao.setAttribute('aria-label',botao.title);
-    botao.innerHTML=simbolo+n;
-    botao.onclick=event=>{
-      event.preventDefault();
-      event.stopPropagation();
-      historico.length=0;
-      atual={id,filtro:-1};
-      desenhar();
-      dialog.showModal();
-    };
-    if(nome.matches('a'))nome.after(botao);
-    else {
-      nome.append(botao);
+    const botao=atalhosParentesco(nome);
+    if(!nome.matches('a')){
       nome.addEventListener('click',event=>{
         if(event.target.closest('button'))return;
         event.preventDefault();event.stopPropagation();botao.click();
