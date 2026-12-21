@@ -672,6 +672,20 @@ main>.center{margin-bottom:0}
   #ascendente .aa-subir{position:absolute;top:-29px;border:1px solid #b5cfc0;background:#eaf4ef;color:#155f50;
     width:25px;height:25px;font:600 16px/1 system-ui;padding:0}
   #ascendente .aa-subir:is(:hover,:focus-visible){color:white;background:var(--aa-verde)}
+  #aa-arvore.aa-grafo{position:relative;--passo:clamp(94px,11vh,112px)}
+  #ascendente .aa-grafo .aa-lugar::after,#ascendente .aa-grafo .aa-lugar::before{display:none}
+  #aa-arvore .aa-fios{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;
+    stroke:var(--aa-fio);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  #aa-arvore .aa-fios .aa-traco{stroke:#c6cec5;stroke-dasharray:3 4}
+  #aa-arvore .aa-fios .aa-partilha{stroke:#aa6424;stroke-width:2.4;fill:none}
+  #aa-arvore .aa-fios circle{stroke:none;fill:#aa6424}
+  #aa-arvore .aa-fios .aa-realce{stroke:var(--ink);stroke-width:3}
+  #aa-arvore .aa-fios .aa-halo{stroke:var(--aa-papel);stroke-width:5.5}
+  #ascendente .aa-comum .aa-marca{box-shadow:0 0 0 1.5px var(--aa-papel),0 0 0 3px #aa6424}
+  #ascendente .aa-mista{position:absolute;top:-3px;left:55%;font:700 12px/16px system-ui;
+    background:var(--ink);color:white;border-radius:12px;width:16px}
+  #aa-chave{color:#874918;font-size:12px;padding:8px 14px 0;text-align:center}
+  #aa-info>strong+.aa-estado,#aa-info .aa-percurso+.aa-estado{margin-top:14px}
   #ascendente .aa-rodape{justify-content:space-between;border-top:1px solid var(--aa-linha);padding:13px 18px;font-size:12px;color:var(--muted)}
   #ascendente .aa-rodape strong{color:var(--ink)}
   #aa-detalhe{position:fixed;width:min(450px,94vw);max-height:85dvh;padding:24px;border:0;border-radius:15px;color:var(--ink);
@@ -723,6 +737,7 @@ main>.center{margin-bottom:0}
   <div id="aa-caminho" aria-label="Subárvores visitadas"></div>
   <div class="aa-folha">
     <div id="aa-legenda"></div>
+    <div id="aa-chave" hidden></div>
     <div id="aa-janela" role="region" aria-label="Árvore ascendente" tabindex="0">
       <div id="aa-arvore"></div>
     </div>
@@ -3879,6 +3894,40 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.*/
     return linhas;
   }
 
+  // Conservar as vias para a incerteza e as contagens. Desenhar uma só
+  // pessoa por identificador, na geração mais próxima, mesmo entre gerações.
+  function grafoAscendente(raizes, limite, soMae){
+    const arvores=raizes.map(r=>lugaresAscendentes(r,limite,soMae));
+    const lugares=arvores[0];
+    const pessoasPorId=new Map(), nos=new Map(), linhas=lugares.map(()=>[]);
+    for(const [g,fila] of lugares.entries()){
+      for(const [i,l] of fila.entries()){
+        const filho=nos.get(l.filho);
+        // Dois pais desconhecidos de pessoas distintas são lacunas distintas.
+        let no=l.id?pessoasPorId.get(l.id):filho.pais[l.lado];
+        if(!no){
+          no={id:l.id,g,vias:[],pais:[],filhos:new Set(),indice:linhas[g].length};
+          linhas[g].push(no);
+          if(l.id)pessoasPorId.set(l.id,no);
+        }
+        nos.set(l,no);
+        for(const a of arvores)no.vias.push(a[g][i]);
+        if(filho){
+          filho.pais[l.lado]=no;
+          no.filhos.add(filho);
+        }
+      }
+    }
+    const unioes=new Map();
+    for(const filho of linhas.flat()){
+      if(!filho.pais.length)continue;
+      const chave=filho.pais.map(p=>p.g+'-'+p.indice).join('/');
+      if(!unioes.has(chave))unioes.set(chave,{pais:filho.pais,filhos:[]});
+      unioes.get(chave).filhos.push(filho);
+    }
+    return {linhas,lugares,unioes:[...unioes.values()],total:pessoasPorId.size-1};
+  }
+
   (()=>{
     const soMae=new Set(["F18", "F54", "F55", "F56", "F104", "F117", "F121", "F122", "F154", "F233", "F234", "F237"]);
     const folha=get('aa-arvore'), detalhe=get('aa-detalhe'), niveis=get('aa-niveis');
@@ -3912,8 +3961,8 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.*/
       for(let p=l;p;p=p.filho)via.unshift(titulo(p));
       return via.join(' → ');
     };
-    const historicoRamos=[{id:'I1'}];
-    const raiz=()=>historicoRamos.at(-1);
+    const historicoRamos=[[{id:'I1'}]];
+    const raiz=()=>historicoRamos.at(-1)[0];
     const largura=()=>innerWidth>=1060?5:innerWidth>=630?4:3;
     let automatico=true;
     niveis.value=largura();
@@ -3926,7 +3975,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.*/
     });
     for(const id of ['I1','I24']){
       const b=botao(get('aa-raizes'),pessoas[id].nome.split(' ')[0],()=>{
-        historicoRamos.splice(0,historicoRamos.length,{id});
+        historicoRamos.splice(0,historicoRamos.length,[{id}]);
         renderizar();
       });
       b.dataset.raiz=id;
@@ -3937,37 +3986,41 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.*/
       item.append(texto);
       item.title=incertezas[tipo]?.corpo|| (tipo==='vazio'?'Sem pessoa registada neste lugar.':'Sem marca de incerteza neste percurso.');
     }
-    function focar(l){
+    function focar(no){
       if(detalhe.open)detalhe.close();
-      historicoRamos.push(l);
+      historicoRamos.push(no.vias);
       renderizar();
       get('aa-caminho').querySelector('button').focus({preventScroll:true});
     }
-    function abrir(l,grau){
-      const info=get('aa-info'), acoes=get('aa-acoes'), tipo=estado(l);
+    function abrir(no){
+      const {g:grau,vias}=no, l=vias[0];
+      const info=get('aa-info'), acoes=get('aa-acoes');
       info.replaceChildren();
       acoes.replaceChildren();
       get('aa-grau').textContent=grau?nomes[grau-1]+' de '+curto(raiz()):'Pessoa de partida';
       get('aa-nome').textContent=titulo(l);
-      const marca=criar('div',info,'','aa-estado');
-      icone(marca,tipo);
-      marca.append(estados[tipo][0]);
-      if(l.id){
-        if(l.tipo){
-          criar('p',info,incertezas[tipo].corpo);
-          if(l.origem)criar('p',info,'Está por confirmar a filiação de '+pessoas[l.origem].nome+'.');
+      if(vias.length>1)criar('strong',info,vias.length+' percursos até este lugar');
+      for(const via of vias){
+        const marca=criar('div',info,'','aa-estado');
+        icone(marca,estado(via));
+        marca.append(estados[estado(via)][0]);
+        if(via.tipo){
+          if(vias.length===1)criar('p',info,incertezas[via.tipo].corpo);
+          if(via.origem)criar('p',info,'Está por confirmar a filiação de '+pessoas[via.origem].nome+'.');
         }
+        if(via.filho)criar('p',info,percurso(via),'aa-percurso');
+      }
+      if(l.id){
         dados(l.id,criar('div',info,'','aa-dados'));
         const total=resumos.get(l.id).total;
         criar('p',info,total?quantidade(total):'Ainda não há progenitores registados.');
-        if(grau && total)botao(acoes,'Abrir subárvore',()=>focar(l),'aa-primario');
+        if(grau && total)botao(acoes,'Abrir subárvore',()=>focar(no),'aa-primario');
       }else{
         let falta=l;
         while(!falta.filho.id)falta=falta.filho;
         criar('p',info,(falta.lado?'Falta identificar a mãe de ':'Falta identificar o pai de ')+nome(falta.filho)+'.');
         if(falta!==l)criar('p',info,'Este lugar depende dessa ligação.');
       }
-      if(l.filho)criar('p',info,percurso(l),'aa-percurso');
       let conhecido=l;
       while(!conhecido.id)conhecido=conhecido.filho;
       botao(acoes,l.id?'Ver ficha completa':'Ficha de '+curto(conhecido),()=>{
@@ -3983,12 +4036,72 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.*/
       const r=detalhe.getBoundingClientRect();
       if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)detalhe.close();
     };
+    // O centro de cada união liga os dois progenitores a todos os filhos.
+    // Medir os ícones já colocados permite ajustar o desenho ao ecrã e ao zoom.
+    let grafo;
+    function desenharLigacoes(){
+      if(!grafo || !folha.offsetWidth)return;
+      const svg=folha.querySelector('svg.aa-fios');
+      if(!svg)return;
+      const caixa=folha.getBoundingClientRect();
+      const svgEl=(tag,attrs,pai)=>{
+        const el=document.createElementNS('http://www.w3.org/2000/svg',tag);
+        for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);
+        pai.append(el);
+        return el;
+      };
+      for(const no of grafo.linhas.flat()){
+        const r=no.botao.querySelector('.aa-marca').getBoundingClientRect();
+        no.x=r.left-caixa.left+r.width/2;
+        no.y=r.top-caixa.top+r.height/2;
+        no.base=no.botao.getBoundingClientRect().bottom-caixa.top;
+      }
+      svg.replaceChildren();
+      const normais=svgEl('g',{},svg), partilhadas=svgEl('g',{},svg);
+      for(const uniao of grafo.unioes){
+        const {pais,filhos}=uniao;
+        const comum=pais.some(p=>p.filhos.size>1);
+        const grupo=svgEl('g',{class:comum?'aa-partilha':''},comum?partilhadas:normais);
+        uniao.grupo=grupo;
+        const fundo=svgEl('g',{class:'aa-halo'},grupo);
+        const linha=(d,vazio=false)=>{
+          svgEl('path',{d},fundo);
+          svgEl('path',{d,class:vazio?'aa-traco':''},grupo);
+        };
+        const yFilho=Math.min(...filhos.map(f=>f.y));
+        // Uma união com filhos em gerações diferentes fica junto dos pais.
+        const x=(pais[0].x+pais[1].x)/2;
+        const y=Math.min(yFilho-28,Math.max(...pais.map(p=>p.base))+9);
+        for(const p of pais){
+          if(p.y<y){
+            const r=Math.min(6,Math.abs(p.x-x)/2);
+            const dx=Math.sign(x-p.x)*r;
+            linha('M'+p.x+' '+p.y+' V'+(y-r)+' q0 '+r+' '+dx+' '+r+' H'+x,!p.id);
+          }else{
+            // A mesma pessoa pode também ocorrer numa geração mais próxima.
+            const topo=y-8;
+            linha('M'+p.x+' '+p.y+' C'+p.x+' '+topo+' '+x+' '+topo+' '+x+' '+y,!p.id);
+          }
+        }
+        for(const f of filhos){
+          const meio=(y+f.y-14)/2;
+          linha('M'+x+' '+y+' C'+x+' '+meio+' '+f.x+' '+meio+' '+f.x+' '+f.y,!f.id);
+        }
+        if(comum)svgEl('circle',{cx:x,cy:y,r:3},grupo);
+      }
+    }
+    new ResizeObserver(desenharLigacoes).observe(folha);
+    function destacar(no){
+      for(const u of grafo.unioes){
+        u.grupo?.classList.toggle('aa-realce',u.pais.includes(no)||u.filhos.includes(no));
+      }
+    }
     function renderizar(){
       const caminho=get('aa-caminho');
       caminho.replaceChildren();
-      for(const b of get('aa-raizes').children)b.setAttribute('aria-pressed',String(b.dataset.raiz===historicoRamos[0].id));
+      for(const b of get('aa-raizes').children)b.setAttribute('aria-pressed',String(b.dataset.raiz===historicoRamos[0][0].id));
       if(historicoRamos.length>1){
-        historicoRamos.forEach((l,i)=>{
+        historicoRamos.forEach(([l],i)=>{
           if(i)caminho.append(' › ');
           if(l===raiz())criar('strong',caminho,nome(l));
           else botao(caminho,curto(l),()=>{
@@ -3999,39 +4112,68 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.*/
         });
       }
       const limite=Number(niveis.value);
-      const linhas=lugaresAscendentes(raiz(),limite,soMae);
+      grafo=grafoAscendente(historicoRamos.at(-1),limite,soMae);
+      const {linhas,lugares:posicoes,total}=grafo;
+      const partilha=linhas.some((fila,g)=>fila.length<posicoes[g].length);
       folha.replaceChildren();
       folha.dataset.niveis=limite;
+      folha.classList.toggle('aa-grafo',partilha);
+      if(partilha){
+        const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+        svg.classList.add('aa-fios');
+        svg.setAttribute('aria-hidden','true');
+        folha.append(svg);
+      }
       let preenchidos=0;
       for(const [g,lugares] of linhas.entries()){
         const linha=criar('div',folha,'','aa-linha');
         linha.dataset.geracao=g;
         const rotulo=criar('div',linha,'','aa-rotulo');
-        const n=lugares.filter(l=>l.id).length;
+        const n=posicoes[g].filter(l=>l.id).length;
         if(g){
           preenchidos+=n;
           criar('strong',rotulo,nomes[g-1]);
-          criar('span',rotulo,n+' / '+lugares.length);
+          criar('span',rotulo,n+' / '+posicoes[g].length);
         }
         const ramo=criar('div',linha,'','aa-ramo');
-        for(const l of lugares){
+        for(const no of lugares){
+          const l=no.vias[0];
           const celula=criar('div',ramo,'','aa-lugar');
           if(!l.id)celula.classList.add('aa-lacuna');
           if(l.filho && !l.filho.id)celula.classList.add('aa-distante');
-          const b=botao(celula,'',()=>abrir(l,g),'aa-no');
+          const b=botao(celula,'',()=>abrir(no),'aa-no');
+          no.botao=b;
+          if(l.id)b.dataset.aaId=l.id;
+          if(partilha){
+            b.onmouseenter=b.onfocus=()=>destacar(no);
+            b.onmouseleave=b.onblur=()=>destacar(null);
+          }
           b.setAttribute('aria-haspopup','dialog');
-          b.title=titulo(l)+' · '+estados[estado(l)][0]+(l.filho?' · '+percurso(l.filho):'');
+          const tipos=[...new Set(no.vias.map(estado))];
+          b.title=titulo(l)+' · '+tipos.map(t=>estados[t][0]).join(' / ')+
+            (no.vias.length>1?' · '+no.vias.length+' percursos':l.filho?' · '+percurso(l.filho):'');
           b.setAttribute('aria-label',b.title);
-          icone(b,estado(l));
+          icone(b,tipos[0]);
+          if(l.id && no.vias.length>1){
+            b.classList.add('aa-comum');
+            if(tipos.length>1)criar('span',b,'±','aa-mista').setAttribute('aria-hidden','true');
+          }
           if(l.id && g<4)criar('span',b,g>1?curto(l):nome(l),'aa-nome');
           if(g===limite && l.id && resumos.get(l.id).total){
-            const seta=botao(celula,'↑',()=>focar(l),'aa-subir');
+            const seta=botao(celula,'↑',()=>focar(no),'aa-subir');
             seta.title='Abrir subárvore de '+nome(l)+' · '+quantidade(resumos.get(l.id).total);
             seta.setAttribute('aria-label',seta.title);
           }
         }
       }
-      get('aa-resumo').textContent=preenchidos+' de '+(2**(limite+1)-2)+' lugares preenchidos';
+      get('aa-resumo').textContent=preenchidos+' de '+(2**(limite+1)-2)+' lugares preenchidos'+
+        (partilha?' · '+total+' pessoas distintas':'');
+      const chave=get('aa-chave');
+      chave.hidden=!folha.querySelector('.aa-comum');
+      chave.textContent=(partilha?'As linhas douradas unem os ramos. ':'')+
+        'O contorno dourado indica vários percursos.'+
+        (folha.querySelector('.aa-mista')?' O sinal ± indica estados diferentes.':'');
+      desenharLigacoes();
       const janela=get('aa-janela');
       janela.scrollLeft=0;
     }
