@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="no-referrer" name="referrer"/>
-<meta content="noindex, nofollow" name="robots"/><title>Árvore genealógica · Artur Jorge Pereira Rodrigues</title>
+<meta content="noindex, nofollow" name="robots"/><title>Árvore genealógica · Sofia e Pedro Machado Rodrigues</title>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#1d403b;--muted:#52605d;--line:#ada68e;--gold:#875023;--paper:#f8f6ef}
@@ -609,7 +609,7 @@ main>.center{margin-bottom:0}
 :is(#silva1735,#silva1704,#silva1672,#silva1607) .person{min-height:60px;padding:4px}
 :is(#silva1735,#silva1704,#silva1672,#silva1607) .evidence{margin:4px auto;font-size:12px;line-height:1.2}
 :is(#silva1735,#silva1704,#silva1672,#silva1607) .note{margin-bottom:10px}
-}</style><header><div><small>Artur Jorge Pereira Rodrigues · Treze gerações</small><h1>Árvore genealógica</h1></div><div aria-label="Vista da árvore" id="modos" role="navigation"><a href="#compacta">Compacta</a><a href="#ascendente">Ascendência</a><a href="#inicio">Completa</a><a href="#mapa">Mapa</a><a href="#parentesco">Parentesco</a></div>
+}</style><header><div><h1>Árvore genealógica</h1><small id="familia-total">Sofia e Pedro Machado Rodrigues</small></div><div aria-label="Vista da árvore" id="modos" role="navigation"><a href="#compacta">Compacta</a><a href="#ascendente">Ascendência</a><a href="#inicio">Completa</a><a href="#mapa">Mapa</a><a href="#parentesco">Parentesco</a></div>
 <button onclick="window.print()" title="Imprimir a árvore completa"><svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-width="1.6" viewBox="0 0 20 20" width="16"><path d="M5 6V2h10v4M5 15H2V6h16v9h-3M5 11h10v7H5zM14 8.5h2"></path></svg>Imprimir</button></header>
 <!-- ascendente:inicio -->
 <style>
@@ -723,11 +723,24 @@ main>.center{margin-bottom:0}
     #aa-detalhe{padding:18px}
   }
 }
+@media screen{
+  #ascendente .aa-irmaos:not(.aa-grafo) [data-geracao="0"] .aa-ramo{position:relative}
+  #ascendente .aa-irmaos:not(.aa-grafo) [data-geracao="0"] .aa-ramo::before{
+    content:"";position:absolute;left:25%;right:25%;top:-9px;border-top:1.5px solid var(--aa-fio)}
+  #ascendente .aa-irmaos:not(.aa-grafo) [data-geracao="0"] .aa-ramo::after{
+    content:"";position:absolute;left:50%;top:-15px;height:7px;border-left:1.5px solid var(--aa-fio)}
+  #ascendente .aa-irmaos [data-geracao="0"] .aa-lugar::before{top:-9px}
+  @media(max-width:850px){
+    #ascendente #aa-raizes{border-radius:14px;justify-content:center}
+    #ascendente #aa-raizes button{padding:8px 10px}
+    #ascendente .aa-irmaos [data-geracao="0"] .aa-nome{font-size:15px;white-space:normal;text-wrap:balance}
+  }
+}
 </style>
 <section id="ascendente" aria-labelledby="aa-titulo">
   <div class="aa-barra">
     <h2 id="aa-titulo">Ascendência</h2>
-    <div id="aa-raizes" role="group" aria-label="Pessoa de partida"></div>
+    <div id="aa-raizes" role="group" aria-label="Ponto de partida"></div>
     <label>Gerações
       <select id="aa-niveis">
         <option>3</option><option>4</option><option>5</option>
@@ -830,7 +843,7 @@ b[data-pessoa]:hover{text-decoration:underline;text-underline-offset:3px}
 <div id="parentesco" role="region" aria-label="Parentesco">
  <div class="pr-top"><h2>Parentesco</h2>
   <div class="pr-actions" id="pr-modos">
-   <button data-mode="primos">Os meus primos</button>
+   <button data-mode="primos">Primos dos pais</button>
    <button data-mode="comparar">Como somos parentes?</button>
    <button data-mode="casal">Descendência</button>
    <button data-mode="mapa">Mapa dos primos</button>
@@ -934,7 +947,7 @@ document.addEventListener('DOMContentLoaded',()=>{
    for(const [k,n] of itens)s.add(new Option(n,k));
    s.value=valor;s.onchange=()=>fn(s.value);return s;
  }
- let modo='primos',ref='I24',a='I24',b='C1',familia='F28',mapa=null,alargar=true;
+ let modo='comparar',ref='I24',a='I25',b='I26',familia='F12',mapa=null,alargar=true;
  function comparar(x,y){a=x;b=y;modo='comparar';desenhar();window.scrollTo(0,0)}
  function ficha(id){
    if(ficheiros[id])window.open(ficheiros[id].link,'_blank','noreferrer');
@@ -991,7 +1004,8 @@ document.addEventListener('DOMContentLoaded',()=>{
    const rs=relacao(a,b);
    const topo=add(raiz,'div','','pr-banner');
    add(topo,'small','Parentesco pela ascendência registada');
-   add(topo,'h3',rs.length?grau(rs[0]):'Sem antepassado comum identificado');
+   const irmaos=a!==b && P[a].familia && P[a].familia===P[b].familia && pais(a).length===2;
+   add(topo,'h3',irmaos?'Irmãos':rs.length?grau(rs[0]):'Sem antepassado comum identificado');
    const par=Object.values(F).find(f=>a!==b&&f.pais.includes(a)&&f.pais.includes(b));
    if(par)add(topo,'div','Os dois figuram como progenitores na mesma família.');
    if(!rs.length)add(topo,'div','A informação disponível é incompleta. A ausência de uma ligação na árvore não exclui parentesco.');
@@ -1010,6 +1024,7 @@ document.addEventListener('DOMContentLoaded',()=>{
    }
    add(raiz,'p','Mostra os antepassados comuns mais próximos em cada ramo. Uma filiação provável mantém-se como hipótese em todo o percurso. As ligações por casamento não contam como ascendência.','pr-nota');
    const bar2=add(raiz,'div','','pr-actions');
+   btn(bar2,'Sofia e Pedro',()=>comparar('I25','I26'));
    btn(bar2,'Artur e Sara',()=>comparar('I1','I24'));
    btn(bar2,'Sara e Cristina',()=>comparar('I24','C1'));
  }
@@ -1890,11 +1905,11 @@ svg.leaflet-image-layer.leaflet-interactive path {
 </style>
 <div id="mapa" aria-label="Mapa da família" role="region">
   <div class="geo-top">
-    <h2>Origens da família</h2>
+    <h2 id="geo-titulo">Origens de Sofia e Pedro</h2>
     <div class="geo-switch" id="geo-ramos" role="group" aria-label="Comparar ramos">
-      <button data-ramo="ambos" aria-pressed="true">Ambos</button>
-      <button data-ramo="I1"><i class="geo-pt"></i>Artur</button>
-      <button data-ramo="I24"><i class="geo-pt sara"></i>Sara</button>
+      <button data-ramo="ambos" aria-pressed="true">Ambos os ramos</button>
+      <button data-ramo="I1"><i class="geo-pt"></i>Paterno</button>
+      <button data-ramo="I24"><i class="geo-pt sara"></i>Materno</button>
     </div>
     <select id="geo-pessoa" aria-label="Ver a ascendência de outra pessoa"><option value="">Outra pessoa…</option></select>
   </div>
@@ -1925,7 +1940,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   <div class="geo-rodape"><span id="geo-total" aria-live="polite"></span><button id="geo-limpar">Repor filtros</button></div>
   <div class="geo-info">Os círculos contam pessoas distintas. Linhas tracejadas assinalam incerteza. Os locais de pessoas vivas estão excluídos.
     <details><summary>Como ler o mapa e consultar as fontes</summary>
-      <p>As gerações contam-se a partir de Artur e Sara, ou da pessoa selecionada. Só aparecem ascendentes com acontecimentos localizados. O acumulado reúne as gerações até à selecionada. Um casamento pode abranger dois ascendentes. Cada pessoa conta uma vez por freguesia.</p>
+      <p>Nos dois ramos, as gerações contam-se a partir de Sofia e Pedro. A escala começa nos avós porque os locais dos pais estão protegidos. Ao escolher outra pessoa, a escala começa nela. Só aparecem ascendentes com acontecimentos localizados. O acumulado reúne as gerações até à selecionada. Um casamento pode abranger dois ascendentes. Cada pessoa conta uma vez por freguesia.</p>
       <p>Os pontos representam freguesias de referência em 2012. A localização é aproximada e os limites podem ter mudado. Um círculo agrupado reúne freguesias vizinhas. Amplia o mapa ou escolhe uma localidade na lista para as distinguir. As proximidades são pistas geográficas e não demonstram parentesco.</p>
       <p>Cartografia simplificada a partir da <a href="https://www.dgterritorio.gov.pt/cartografia/cartografia-tematica/caop#20121" target="_blank" rel="noreferrer">CAOP 2012.1, Direção-Geral do Território</a>. Rios principais aproximados a partir de <a href="https://www.hydrosheds.org/products/hydrorivers" target="_blank" rel="noreferrer">HydroRIVERS v1, HydroSHEDS, Lehner e Grill (2013)</a>. Mapa interativo com <a href="https://leafletjs.com/" target="_blank" rel="noreferrer">Leaflet</a>. As ligações ao OpenStreetMap abrem uma página externa na freguesia escolhida.</p>
     </details>
@@ -2098,8 +2113,8 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.*/
   }
 
   // A geração é a distância mínima à pessoa selecionada. Sem duplicações em ramos repetidos.
-  function arvore(id){
-    const gens=new Map([[id,0]]);
+  function arvore(id, inicio){
+    const gens=new Map([[id,inicio]]);
     for(const [ref,n] of gens){
       const pais=familias[pessoas[ref].familia]?.pais||[];
       for(const pai of pais)if(!gens.has(pai))gens.set(pai,n+1);
@@ -2110,9 +2125,9 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.*/
     parar();
     linhas=[];
     const livre=!['ambos','I1','I24'].includes(ramo);
-    minimo=livre?0:1;limite=minimo;
+    minimo=livre?0:2;limite=minimo;
     for(const raiz of ramo==='ambos'?['I1','I24']:[ramo]){
-      const ger=arvore(raiz);
+      const ger=arvore(raiz,livre?0:1);
       limite=Math.max(limite,...ger.values());
       for(const [k,t,ano,ids,incerto] of eventos){
         for(const id of ids){
@@ -2122,6 +2137,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.*/
       }
     }
     el('geo-pessoa').value=livre?ramo:'';
+    el('geo-titulo').textContent='Origens de '+(livre?pessoas[ramo].nome:'Sofia e Pedro');
     modos('geo-ramos','ramo',ramo);
     el('geo-perto').disabled=ramo!=='ambos';
     tab='locais';selecao=[];
@@ -2317,30 +2333,218 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.*/
   abrir();
 });</script>
 <!-- mapa:fim --><div aria-label="Árvore compacta" id="explorar" role="region">
-<div class="nucleo"></div>
-<div class="comandos"><h2>Ascendência de Artur</h2><div>
-<button id="abrir">Abrir todos</button><button id="fechar">Fechar todos</button>
-</div></div>
-<div class="evento uniaoPais"></div>
-<div class="ascendentes"></div>
-<div class="maisramos"><details class="maisfamilia"><summary>Ascendência de Sara</summary><small>Pais · Casamento em 1968</small><div class="parentes"><b data-pessoa="I70">Augusto Araújo Machado</b><b data-pessoa="I77">Ana Baptista Barbosa</b></div><small>Avós maternos · 10/05/1923 · Barcelos</small><div class="parentes"><b data-pessoa="I92">António Dias da Cunha Barbosa</b><b data-pessoa="I93">Rosa Martins Baptista</b></div><small>Pais de António · 03/12/1884 · Abade de Neiva</small><div class="parentes"><b data-pessoa="I180">Domingos Dias da Cunha Barbosa</b><b data-pessoa="I181">Carlota Peixoto</b></div><small>Pais de Domingos · Campo e Couto</small><div class="parentes"><b data-pessoa="I184">João Dias da Cunha Barbosa</b><b data-pessoa="I185">Maria Duarte</b></div><small>Pais de Carlota · Arcozelo · 13/09/1852 (muito provável)</small><div class="parentes"><b data-pessoa="I186">Felisberto Peixoto da Fonseca</b><b data-pessoa="I187">Antónia Maria Pereira</b></div><small>Pais de Felisberto · Último apelido da mãe provável</small><div class="parentes"><b data-pessoa="I190">António Peixoto da Fonseca</b><b data-pessoa="I191">Maria Joaquina de Sousa Malheiro</b></div><small>Pais de Antónia · Leitura provável do nome do pai</small><div class="parentes"><b data-pessoa="I192">José Francisco Pereira</b><b data-pessoa="I193">Ana Maria</b></div><small>Pais de Rosa · Pai identificado por perfilhação</small><div class="parentes"><b data-pessoa="I182">João Martins Batista</b><b data-pessoa="I183">Maria Pereira de Brito</b></div><small>Pais de Maria Pereira de Brito</small><div class="parentes"><b data-pessoa="I188">António Pereira de Brito</b><b data-pessoa="I189">Ana Martins</b></div><a href="#barbosa">Ver a família de António e Rosa</a><small>Avós paternos · Casamento em 12/07/1928</small><div class="parentes"><b data-pessoa="I71">António de Oliveira Machado</b><b data-pessoa="I72">Ana de Araújo Teixeira da Silva</b></div><small>Pais de António · 04/02/1889 · Silva</small><div class="parentes"><b data-pessoa="I73">João de Deus Machado</b><b data-pessoa="I74">Maria de Oliveira</b></div><small>Pais de Maria de Oliveira · 14/06/1858 · Silva</small><div class="parentes"><b data-pessoa="I94">Manuel José de Oliveira</b><b data-pessoa="I95">Maria Custódia</b></div><small>Pais de Manuel José de Oliveira · 1813 · Silva</small><div class="parentes"><b data-pessoa="I109">José Manuel de Oliveira</b><b data-pessoa="I110">Joana de Oliveira</b></div><small>Avós de Manuel · Linhas maternas dos noivos</small><div class="parentes"><b data-pessoa="I142">Benta de Oliveira</b><b data-pessoa="I144">Luísa Gonçalves</b></div><small>Hexavós de Sara · José Ferreira por confirmar</small><div class="parentes"><b data-pessoa="I162">Manuel de Oliveira</b><b data-pessoa="I163">Maria Antónia</b><b data-pessoa="I164">José Ferreira</b><b data-pessoa="I165">Isabel Gonçalves</b></div><small>Heptavós de Sara · Silva · Muito provável</small><div class="parentes"><b data-pessoa="I166">Francisco de Miranda de Oliveira</b><b data-pessoa="I167">Maria Francisca</b><b data-pessoa="I168">Manuel Alves</b><b data-pessoa="I169">Andreza de Linhares</b></div><small>Octavós · Silva · Muito provável</small><div class="parentes"><b data-pessoa="I170">Francisco Domingues</b><b data-pessoa="I171">Antónia Domingues</b><b data-pessoa="I172">Pedro Afonso</b><b data-pessoa="I173">Paula Manuel</b></div><small>Nonavós · Lijó e Silva · Provável</small><div class="parentes"><b data-pessoa="I174">B.º Francisco</b><b data-pessoa="I175">Catarina Francisca</b><b data-pessoa="I176">Francisco Rodrigues</b><b data-pessoa="I177">Paula Manuel</b></div><small>Decavós · Vinhal · Provável</small><div class="parentes"><b data-pessoa="I179">Manuel Gonçalves</b><b data-pessoa="I178">Ana de Linhares</b></div><a href="#silva1607">1607</a> · <a href="#silva1672">1672</a> · <a href="#silva1704">1704</a> · <a href="#silva1735">1735</a> · <a href="#oliveiras-antigos">Ver as duas famílias</a> · <a href="#vinhal">Ver os assentos do Vinhal</a><small>Pais de Maria Custódia</small><div class="parentes"><b data-pessoa="I111">Francisco de Linhares</b><b data-pessoa="I112">Joana de Miranda</b></div><a href="#oliveira">Ver a família de Silva</a><small>Irmão provável de Leonor de Araújo · Remelhe, 1884</small><div class="parentes"><b data-pessoa="I152">João</b></div><small>Pais de Ana de Araújo · outubro de 1904 · Lijó</small><div class="parentes"><b data-pessoa="I75">João Teixeira da Silva</b><b data-pessoa="I76">Leonor de Araújo</b></div><small>Pais de João · 28/04/1880 · Arnoso</small><div class="parentes"><b data-pessoa="I97">José Joaquim Teixeira da Silva</b><b data-pessoa="I98">Ana de Jesus</b></div><small>Pais de Leonor · Remelhe</small><div class="parentes"><b data-pessoa="I99">Manuel José de Araújo</b><b data-pessoa="I100">Ana Laranjeira</b></div><small>Pais de Manuel de Araújo · Muito provável</small><div class="parentes"><b data-pessoa="I113">António de Araújo</b><b data-pessoa="I114">Maria Josefa</b></div><small>Pais de Ana Laranjeira · Casal provável de 1847</small><div class="parentes"><b data-pessoa="I115">Manuel José Laranjeira</b><b data-pessoa="I116">Maria Josefa</b></div><small>Pais de Manuel José Laranjeira · Provável</small><div class="parentes"><b data-pessoa="I127">Manuel José Laranjeira</b><b data-pessoa="I128">Clara Maria</b></div><small>Pais de Maria Josefa · Provável</small><div class="parentes"><b data-pessoa="I129">João Fernandes de Sá</b><b data-pessoa="I130">Antónia Maria</b></div><a href="#laranjeira">Casamento em Remelhe · 1847</a><a href="#remelhe">Ver os dois casais de Remelhe</a><small>Pais de José Joaquim</small><div class="parentes"><b data-pessoa="I101">António Teixeira da Silva</b><b data-pessoa="I102">Ana Pereira</b></div><small>Pais de Ana de Jesus</small><div class="parentes"><b data-pessoa="I103">Manuel Joaquim Rodrigues</b><b data-pessoa="I104">Miguelina Rosa de Jesus</b></div><small>Pais de Manuel Joaquim · Leitura provável</small><div class="parentes"><b data-pessoa="I123">José António Rodrigues</b><b data-pessoa="I124">Mariana Maria de Oliveira</b></div><small>Pais de Miguelina · Leitura provável</small><div class="parentes"><b data-pessoa="I125">Manuel Ferreira Ramos</b><b data-pessoa="I126">Rosa Maria de Jesus</b></div><small>Pais de António Teixeira · Muito provável</small><div class="parentes"><b data-pessoa="I105">João José Teixeira da Silva</b><b data-pessoa="I106">Maria Josefa da Silva</b></div><small>Pais de Ana Pereira · Muito provável</small><div class="parentes"><b data-pessoa="I107">Manuel José de Faria</b><b data-pessoa="I108">Cecília Maria Pereira</b></div><a href="#midoes">Ver Midões</a> · <a href="#lijo">Ver o ramo de Lijó e Arnoso</a> · <a href="#sara">Ver Silva</a></details><details class="maisfamilia"><summary>Irmãos e tios</summary><small>Irmãos de Artur e irmã de Sara</small><div class="parentes"><b data-pessoa="I78">Maria Leonor Pereira Rodrigues<span class="detalhe-irmao">Irmã de Artur · 1972</span></b><b data-pessoa="I79">Vitor Manuel Pereira Rodrigues<span class="detalhe-irmao">Irmão de Artur · 1974</span></b><b data-pessoa="I96">Esmeralda do Carmo Barbosa Machado<span class="detalhe-irmao">Irmã de Sara · 1969</span></b></div><small>Tios paternos de Artur</small><div class="parentes"><b data-pessoa="I80">Manuel Faria Rodrigues</b><b data-pessoa="I81">Carlos Faria Rodrigues</b><b data-pessoa="I82">Delfina Faria Rodrigues</b><b data-pessoa="I83">Henrique Faria Rodrigues</b></div><small>Tios paternos de Sara</small><div class="parentes"><b data-pessoa="I84">Maria Alzira Araújo Machado</b><b data-pessoa="I85">Luís Araújo Machado</b><b data-pessoa="I86">Maria da Conceição Araújo Machado</b><b data-pessoa="I87">Manuel Araújo Machado</b><b data-pessoa="I88">Maria Lurdes Araújo Machado</b><b data-pessoa="I89">David Araújo Machado</b><b data-pessoa="I90">José Araújo Machado</b></div><small>Tio materno de Sara</small><div class="parentes"><b data-pessoa="I91">Félix Baptista Barbosa</b></div></details></div>
-<details class="maisfamilia"><summary>Outras fichas de família</summary><div class="parentes"><b data-pessoa="I194">Manuel Peixoto da Fonseca</b><b data-pessoa="I195">Maria Inês</b><b data-pessoa="I196">Baltasar Henrique Malheiro</b><b data-pessoa="I197">Isabel Maria Pimenta de Sousa</b><b data-pessoa="I198">Manuel Francisco</b><b data-pessoa="I199">Maria</b><b data-pessoa="I200">Domingos António</b><b data-pessoa="I201">Maria Teresa</b><b data-pessoa="I202">Maria de Lurdes Cordeiro Linhares</b><b data-pessoa="I203">Domingos da Costa Linhares</b><b data-pessoa="I204">Maria dos Prazeres Cordeiro</b><b data-pessoa="I205">António João</b><b data-pessoa="I206">Ana Peixota</b><b data-pessoa="I207">José de Araújo</b><b data-pessoa="I208">Maria Rosa</b><b data-pessoa="I209">Domingos João</b><b data-pessoa="I210">Maria Martins</b><b data-pessoa="I211">António Peixoto</b><b data-pessoa="I212">Ana Pires</b><b data-pessoa="I213">Alfredo Augusto de Linhares</b><b data-pessoa="I214">Maria da Costa Vilas Boas</b><b data-pessoa="I215">Francisco António Cordeiro</b><b data-pessoa="I216">Maria Rosália Cordeiro Real</b><b data-pessoa="I217">José Joaquim de Linhares</b><b data-pessoa="I218">Maria da Silva Vieira</b><b data-pessoa="I219">Domingos da Costa Vilas Boas</b><b data-pessoa="I220">Efigénia Maria da Costa</b><b data-pessoa="I221">António Francisco Cordeiro</b><b data-pessoa="I222">Antónia de Linhares</b><b data-pessoa="I223">José Francisco Real</b><b data-pessoa="I224">Ana Maria</b><b data-pessoa="I225">Domingos José de Linhares</b><b data-pessoa="I226">Maria Pimenta</b><b data-pessoa="I227">Manuel de Miranda</b><b data-pessoa="I228">Maria Custódia</b><b data-pessoa="I229">Domingos da Silva Vieira</b><b data-pessoa="I230">Custódia Joaquina Pereira</b><b data-pessoa="I231">Francisco António Cordeiro</b><b data-pessoa="I232">Maria Teresa</b><b data-pessoa="I233">Manuel Francisco</b><b data-pessoa="I234">Rosa Maria</b><b data-pessoa="I235">Bernardo José da Silva</b><b data-pessoa="I236">Maria Teresa</b><b data-pessoa="I237">Francisco Veloso</b><b data-pessoa="I238">Maria Peixota</b><b data-pessoa="I239">Manuel Pires</b><b data-pessoa="I240">Catarina Rodrigues</b><b data-pessoa="I241">Miguel Afonso</b><b data-pessoa="I242">Águeda Rodrigues</b><b data-pessoa="I243">Belchior João</b><b data-pessoa="I244">Domingas Gonçalves</b><b data-pessoa="I245">Josefa de Linhares</b><b data-pessoa="I246">Francisco José de Linhares</b><b data-pessoa="I247">Maria</b><b data-pessoa="I248">Manuel José da Costa Vilas Boas</b><b data-pessoa="I249">Maria Rosa</b><b data-pessoa="I250">José António da Costa</b><b data-pessoa="I251">Antónia Maria de Miranda</b><b data-pessoa="I252">João da Silva Vieira</b><b data-pessoa="I253">Maria Josefa</b><b data-pessoa="I254">João Pereira</b><b data-pessoa="I255">Rosa Maria</b><b data-pessoa="I256">Joaquim António Cordeiro</b><b data-pessoa="I257">Ana Domingues</b><b data-pessoa="I258">António Pires</b><b data-pessoa="I259">Teresa</b><b data-pessoa="I260">João Manuel da Costa</b><b data-pessoa="I261">Maria Teresa</b><b data-pessoa="I262">Domingos de Miranda</b><b data-pessoa="I263">Teresa</b><b data-pessoa="I264">Manuel António Cordeiro</b><b data-pessoa="I265">Maria Josefa Ferreira</b><b data-pessoa="I266">José Domingues</b><b data-pessoa="I267">Maria Josefa</b><b data-pessoa="I268">Manuel Rodrigues Cordeiro</b><b data-pessoa="I269">Mariana Moreira</b><b data-pessoa="I270">Maria Luísa</b><b data-pessoa="I271">Santos Domingues</b><b data-pessoa="I272">Catarina Manuel</b><b data-pessoa="I273">Estêvão Domingues</b><b data-pessoa="I274">Joana Francisca</b><b data-pessoa="I275">Crispim</b><b data-pessoa="I276">Manuel Lopes Moreira</b><b data-pessoa="I277">Ana</b><b data-pessoa="I278">Delfina Faria Moreira</b><b data-pessoa="I279">Constantino Lopes Moreira</b><b data-pessoa="I280">Delfina de Campos Ferreira</b><b data-pessoa="I281">Maria Rita</b><b data-pessoa="I282">Maria Martins Correia</b><b data-pessoa="I283">Francisco Veloso de Sá Barreto</b><b data-pessoa="I284">Ana Pereira de Brito</b><b data-pessoa="I285">Joaquim Martins Correia</b><b data-pessoa="I286">Maria Martins</b><b data-pessoa="I287">José António Dias</b><b data-pessoa="I288">Rosa Barbosa</b><b data-pessoa="I289">Manuel Pereira de Sousa</b><b data-pessoa="I290">Ana Duarte</b><b data-pessoa="I291">Francisco Dias da Cunha</b><b data-pessoa="I292">Maria Josefa</b><b data-pessoa="I293">José Francisco Pinheiro</b><b data-pessoa="I294">Custódia Maria Barbosa</b><b data-pessoa="I295">Bento José de Sousa</b><b data-pessoa="I296">Maria Pereira</b><b data-pessoa="I297">Manuel Dias de Miranda</b><b data-pessoa="I298">Maria Teresa Duarte</b><b data-pessoa="I299">José António Martins Baptista</b><b data-pessoa="I300">Ana Martins Correia</b><b data-pessoa="I301">Manuel José Baptista</b><b data-pessoa="I302">Maria Martins</b><b data-pessoa="I303">Manuel Pinheiro Duarte</b><b data-pessoa="I304">Ana Martins</b><b data-pessoa="I305">António José Baptista</b><b data-pessoa="I306">Violante Maria</b><b data-pessoa="I307">António Martins Correia</b><b data-pessoa="I308">Francisca Martins</b><b data-pessoa="I309">António José Duarte</b><b data-pessoa="I310">Maria Francisca</b><b data-pessoa="I311">José Joaquim de Araújo</b><b data-pessoa="I312">Maria Luísa</b><b data-pessoa="I313">Manuel da Silva Ribeiro</b><b data-pessoa="I314">Ana Joaquina</b><b data-pessoa="I315">João Veloso Pereira Barreto</b><b data-pessoa="I316">Francisco Pereira de Brito</b><b data-pessoa="I317">Maria Francisca Pinheiro do Vale</b><b data-pessoa="I318">João Pereira de Brito</b><b data-pessoa="I319">Rosa Maria de Sampaio</b><b data-pessoa="I320">António Francisco Martins</b><b data-pessoa="I321">Maria Francisca do Vale</b><b data-pessoa="I322">Manuel Pereira de Brito</b><b data-pessoa="I323">Isabel Gonçalves</b><b data-pessoa="I324">Alexandre da Costa</b><b data-pessoa="I325">Antónia Machado de São Paio</b><b data-pessoa="I326">José da Costa Pereira</b><b data-pessoa="I327">Maria da Costa Morais</b><b data-pessoa="I328">Avelino Gonçalves Carreira</b><b data-pessoa="I330">José Gonçalves Carreira</b><b data-pessoa="I331">Maria Rosa Vicente</b><b data-pessoa="I332">Manuel Gonçalves Carreira</b><b data-pessoa="I333">Maria Gomes Rosa</b><b data-pessoa="I334">Manuel André Júnior</b><b data-pessoa="I335">Bernardina Rosa</b><b data-pessoa="I336">Constantino</b><b data-pessoa="I337">Luís Gonçalves Carreira</b><b data-pessoa="I338">Isalino</b><b data-pessoa="I339">Manuel André</b><b data-pessoa="I340">Teresa Francisca</b><b data-pessoa="I341">Manuel da Costa Vicente</b><b data-pessoa="I342">Maria Joaquina</b><b data-pessoa="I343">Maria</b><b data-pessoa="I344">Deolinda</b><b data-pessoa="I345">Manuel</b><b data-pessoa="I346">Celestino</b><b data-pessoa="I347">Custódia</b><b data-pessoa="I348">Adelino</b><b data-pessoa="I349">Manuel</b><b data-pessoa="I350">Maria Rosa</b><b data-pessoa="I351">José</b><b data-pessoa="I352">Custódia Maria da Conceição</b><b data-pessoa="I353">Elisa Alves Rosa</b><b data-pessoa="I354">Valentina</b><b data-pessoa="I355">Joaquina Rosa Alves Ribeiro</b><b data-pessoa="I356">António de Sá Faria</b><b data-pessoa="I357">Balbina Alves Rosa Ribeiro</b><b data-pessoa="I358">Emília</b><b data-pessoa="I359">José de Sá Faria</b><b data-pessoa="I360">Joaquina Maria de Sá</b><b data-pessoa="I361">José Alves Rosa</b><b data-pessoa="I362">Ana Gomes Ribeiro</b><b data-pessoa="I363">João da Costa de Faria</b><b data-pessoa="I364">Rosa de Sá</b><b data-pessoa="I365">João José de Sá</b><b data-pessoa="I366">Custódia Francisca</b><b data-pessoa="I367">José Alves Rosa</b><b data-pessoa="I368">Rosa Rodrigues</b><b data-pessoa="I369">António João Ribeiro</b><b data-pessoa="I370">Teresa Gomes</b><b data-pessoa="I371">Vicente da Costa</b><b data-pessoa="I372">Maria Martins</b><b data-pessoa="I373">Manuel Gomes Morim</b><b data-pessoa="I374">Ana Maria</b><b data-pessoa="I375">Inácio de Sá</b><b data-pessoa="I376">Rosa Rodrigues</b><b data-pessoa="I377">Custódio Francisco</b><b data-pessoa="I378">Madalena de Sá</b><b data-pessoa="I379">Domingos Gonçalves Rosa</b><b data-pessoa="I380">Rosa Maria Alves</b><b data-pessoa="I381">Alexandre Rodrigues</b><b data-pessoa="I382">Maria Manuel</b><b data-pessoa="I383">Manuel João Ribeiro</b><b data-pessoa="I384">Maria Francisca</b><b data-pessoa="I385">Caetano Gomes Loureiro</b><b data-pessoa="I386">Antónia Francisca</b><b data-pessoa="I387">Manuel Gonçalves Loureiro</b><b data-pessoa="I388">Isabel Gomes</b><b data-pessoa="I389">Domingos Francisco</b><b data-pessoa="I390">Maria Francisca</b><b data-pessoa="I391">António de Sá</b><b data-pessoa="I392">Maria Domingas</b><b data-pessoa="I393">Tomás Gonçalves Rosa</b><b data-pessoa="I394">Benta Gomes</b><b data-pessoa="I395">João Álvares</b><b data-pessoa="I396">Ana Francisca</b><b data-pessoa="I397">António João</b><b data-pessoa="I398">Maria Rodrigues</b><b data-pessoa="I399">Manuel João Jácome</b><b data-pessoa="I400">Maria Manuel</b><b data-pessoa="I401">Custódio Gonçalves Rosa</b><b data-pessoa="I402">Maria Gonçalves</b><b data-pessoa="I403">João Gomes</b><b data-pessoa="I404">Isabel Francisca</b><b data-pessoa="I405">Manuel Gonçalves Rosa</b><b data-pessoa="I406">Catarina Gonçalves</b><b data-pessoa="I407">Amador Gonçalves</b><b data-pessoa="I408">Maria Gonçalves</b><b data-pessoa="I410">Manuel</b><b data-pessoa="I411">Luís</b><b data-pessoa="I412">Josefa</b><b data-pessoa="I510">Maria Martins Baptista</b><b data-pessoa="I511">Domingos João Rosa</b><b data-pessoa="I512">José</b><b data-pessoa="I513">António Martins Rosa</b><b data-pessoa="I514">Cândido Martins Rosa</b><b data-pessoa="I515">António</b><b data-pessoa="I516">Maria</b><b data-pessoa="I517">Boaventura</b><b data-pessoa="I518">Lourenço</b><b data-pessoa="I519">Manuel</b><b data-pessoa="I520">Diogo</b><b data-pessoa="I521">Lourenço</b><b data-pessoa="I522">Manuel</b><b data-pessoa="I530">Rosa Martins Correia</b><b data-pessoa="I531">Domingos Pereira Brito</b><b data-pessoa="I532">Torquato Pereira de Brito</b><b data-pessoa="I533">Clementina</b><b data-pessoa="I534">Beatriz</b><b data-pessoa="I535">Maria Rosa Pereira de Brito</b><b data-pessoa="I536">Ana Joaquina</b><b data-pessoa="I537">José Joaquim</b><b data-pessoa="I538">Rosa Cândida Veloso Pereira Barreto</b><b data-pessoa="I539">José</b><b data-pessoa="I540">Manuel José Laranjeira</b><b data-pessoa="I541">Maria Josefa</b><b data-pessoa="I542">Bernardo Pereira Leitão</b><b data-pessoa="I543">Antónia Luísa</b><b data-pessoa="I544">João Fernandes</b><b data-pessoa="I545">Maria Josefa</b><b data-pessoa="I546">Manuel António da Silva</b><b data-pessoa="I547">Maria Josefa</b><b data-pessoa="I548">José</b><b data-pessoa="I549">Clementina</b><b data-pessoa="I550">José</b><b data-pessoa="I551">Teresa</b><b data-pessoa="I553">Rosa</b><b data-pessoa="I552">Teresa Maria</b><b data-pessoa="I554">Luís da Conceição Veloso de Miranda Pereira e Matos</b><b data-pessoa="I555">José Maria</b><b data-pessoa="I556">Torquato António</b><b data-pessoa="I557">Maria Rosa Pereira de Brito</b><b data-pessoa="I600">Domingos</b><b data-pessoa="I601">Miguel</b><b data-pessoa="I602">Joaquina Rosa</b><b data-pessoa="I603">Maria Vitória</b><b data-pessoa="I604">Domingos de Araújo</b><b data-pessoa="I605">António de Faria</b><b data-pessoa="I606">Francisca Teresa</b><b data-pessoa="I607">Pedro Pereira</b><b data-pessoa="I608">Rosa Maria</b><b data-pessoa="I609">Francisco António</b><b data-pessoa="I610">Maria</b><b data-pessoa="I611">Bento José Teixeira</b><b data-pessoa="I612">Mariana Dias de Sousa</b><b data-pessoa="I613">Joana da Silva</b><b data-pessoa="I614">Maria</b><b data-pessoa="I615">Clementina</b><b data-pessoa="I616">Ana Maria</b><b data-pessoa="I617">José António do Vale</b><b data-pessoa="I618">Luísa Teresa</b><b data-pessoa="I619">Domingos Ribeiro</b><b data-pessoa="I620">Josefa Ribeira</b><b data-pessoa="I621">Maria Joaquina</b><b data-pessoa="I622">Próspero Gonçalves</b><b data-pessoa="I623">Maria Josefa de Faria</b><b data-pessoa="I624">Manuel Ferreira</b><b data-pessoa="I625">Úrsula Pereira</b><b data-pessoa="I626">João Pereira</b><b data-pessoa="I627">Josefa de Faria</b><b data-pessoa="I628">Manuel Francisco</b><b data-pessoa="I629">Ana Maria</b><b data-pessoa="I700">José de Sousa</b><b data-pessoa="I701">Domingas Francisca</b><b data-pessoa="I702">Manuel Pereira Marques</b><b data-pessoa="I703">Joana Francisca</b><b data-pessoa="I704">Domingos Dias de Miranda</b><b data-pessoa="I705">Isabel Francisca</b><b data-pessoa="I706">António Domingues da Silva</b><b data-pessoa="I707">Margarida Duarte de Macedo Pias</b><b data-pessoa="I708">Manuel Francisco de Araújo</b><b data-pessoa="I709">Maria Josefa</b><b data-pessoa="I710">António Barbosa</b><b data-pessoa="I711">Genebra Francisca da Silva</b><b data-pessoa="I712">Manuel Esteves</b><b data-pessoa="I713">Maria Dias</b><b data-pessoa="I714">Manuel José Domingues</b><b data-pessoa="I715">Clara Maria Pereira</b><b data-pessoa="I716">Inácio António de Miranda</b><b data-pessoa="I717">Maria Josefa</b><b data-pessoa="I718">António João Ferreira</b><b data-pessoa="I719">Maria Custódia</b><b data-pessoa="I720">Domingos José de Linhares</b><b data-pessoa="I730">Manuel</b><b data-pessoa="I731">António Varela de Castro</b><b data-pessoa="I732">Florência Josefa de Sousa Malheiro</b><b data-pessoa="I733">João de Sousa</b><b data-pessoa="I734">Maria da Silva Pimenta</b><b data-pessoa="I735">Paulo</b><b data-pessoa="I736">Domingos Gonçalves Picão</b><b data-pessoa="I737">Maria Francisca Duarte</b><b data-pessoa="I738">Francisco João</b><b data-pessoa="I739">Custódia Francisca</b><b data-pessoa="I740">Domingos Martins Correia</b><b data-pessoa="I741">Quitéria Correia</b><b data-pessoa="I742">João Martins Correia</b><b data-pessoa="I743">Maria de Jesus</b><b data-pessoa="I744">Francisco Martins Correia</b><b data-pessoa="I745">Rosa Francisca</b><b data-pessoa="I746">António Vaz</b><b data-pessoa="I747">Catarina Correia</b><b data-pessoa="I748">Francisco Martins Correia</b><b data-pessoa="I749">Maria Teresa Duarte Pias</b><b data-pessoa="I750">Manuel Martins Correia</b><b data-pessoa="I751">Custódia Vieira</b><b data-pessoa="I752">Jerónimo Vaz Dias</b><b data-pessoa="I753">Custódia Duarte de Macedo</b><b data-pessoa="I754">António Francisco Pereira</b><b data-pessoa="I755">Rosália Maria</b><b data-pessoa="I756">José de Sousa Machado</b><b data-pessoa="I757">Grácia Maria de Faria</b><b data-pessoa="I758">Manuel Ferreira Ramos</b><b data-pessoa="I759">Maria Francisca Ferreira</b><b data-pessoa="I760">Custódio de Azevedo</b><b data-pessoa="I761">Custódia Maria</b><b data-pessoa="I780">Vicente Gonçalves da Costa</b><b data-pessoa="I781">Maria Francisca</b><b data-pessoa="I782">Domingos Francisco Serra</b><b data-pessoa="I783">Maria Martins</b><b data-pessoa="I762">António de Matos Faria Barbosa</b><b data-pessoa="I763">António de Jesus</b><b data-pessoa="I764">Doroteia Luísa de Meireles e Sá</b><b data-pessoa="I765">Luís Veloso Pereira Barreto</b><b data-pessoa="I766">Joana Maria de Queirós</b><b data-pessoa="I767">António José de Meireles e Sá</b><b data-pessoa="I768">Maria Josefa de São Paio</b><b data-pessoa="I769">Lucinda Moreira dos Reis</b><b data-pessoa="I770">Antónia</b><b data-pessoa="I771">Félix</b><b data-pessoa="I772">José</b><b data-pessoa="I773">António José de Sá</b><b data-pessoa="I774">António de Meireles da Cunha</b><b data-pessoa="I775">Maria Teresa de Sá Pereira</b><b data-pessoa="I778">Domingos</b><b data-pessoa="I779">Ana</b><b data-pessoa="I784">Manuel</b><b data-pessoa="I785">Domingos Martins Correia</b><b data-pessoa="I786">Laura Teixeira da Silva</b><b data-pessoa="I787">Maria Lúcia</b><b data-pessoa="I788">Luís António</b><b data-pessoa="I810">Manuel Gonçalves da Costa</b><b data-pessoa="I811">Isabel Gonçalves</b><b data-pessoa="I812">Lourenço Manuel</b><b data-pessoa="I813">Maria Francisca Maia</b><b data-pessoa="I814">José Gonçalves</b><b data-pessoa="I815">Maria Francisca Maia</b><b data-pessoa="I816">Domingos Francisco Serra</b><b data-pessoa="I817">Joana Ferreira</b><b data-pessoa="I818">António Martins do Eirado</b><b data-pessoa="I819">Teresa Fernandes</b><b data-pessoa="I830">Gonçalves</b><b data-pessoa="I831">Joana Francisca</b><b data-pessoa="I832">Manuel Gonçalves</b><b data-pessoa="I833">Francisca Antónia</b><b data-pessoa="I834">Manuel Francisco Serra</b><b data-pessoa="I835">Maria Francisca</b><b data-pessoa="I836">Domingos Ferreira</b><b data-pessoa="I837">Maria André</b><b data-pessoa="I838">António Manuel</b><b data-pessoa="I839">Maria Francisca</b><b data-pessoa="I840">José Francisco</b><b data-pessoa="I841">Jerónima Rosa</b><b data-pessoa="I842">Custódio Francisco</b><b data-pessoa="I843">Maria Antónia</b><b data-pessoa="I844">Miguel Fernandes</b><b data-pessoa="I845">Inês Francisca</b><b data-pessoa="I846">Bento Martins Correia</b><b data-pessoa="I847">Rosa da Costa</b><b data-pessoa="I848">Caetano Francisco</b><b data-pessoa="I849">Andreza Francisca Fernandes</b><b data-pessoa="I850">Manuel José Ferreira</b><b data-pessoa="I851">Maria Josefa da Silva</b><b data-pessoa="I852">Ana</b><b data-pessoa="I853">José Maria da Silva</b><b data-pessoa="I854">Ana Luísa</b><b data-pessoa="I855">Esperança Maria</b><b data-pessoa="I856">António José Martins</b><b data-pessoa="I857">Maria Teresa</b><b data-pessoa="I1053">José Gonçalves Leitão</b><b data-pessoa="I1054">Rosa Maria</b><b data-pessoa="I1055">Cipriano José Leitão</b><b data-pessoa="I1056">Antónia Maria</b><b data-pessoa="I1057">Manuel de Oliveira</b><b data-pessoa="I1058">Mariana Martins da Costa</b><b data-pessoa="I1059">António José Leitão</b><b data-pessoa="I1060">Maria Leitão</b><b data-pessoa="I1061">João Gonçalves da Costa Meira</b><b data-pessoa="I1062">Joana Maria Pereira de Araújo</b><b data-pessoa="I1063">Manuel de Oliveira</b><b data-pessoa="I1064">Josefa Martins</b><b data-pessoa="I1065">Maria Martins</b><b data-pessoa="I1066">António Gonçalves</b><b data-pessoa="I1067">Ana Leitão</b><b data-pessoa="I1068">Francisco Gomes</b><b data-pessoa="I1069">Ana Leitão</b><b data-pessoa="I1070">Manuel António Meira</b><b data-pessoa="I1071">Maria Gonçalves</b><b data-pessoa="I1072">João Pereira de Araújo</b><b data-pessoa="I1073">Eufrásia Ferreira da Silva</b><b data-pessoa="I1074">Pedro Gonçalves</b><b data-pessoa="I1075">Ana Ribeira</b><b data-pessoa="I1076">Manuel Lopes</b><b data-pessoa="I1077">Ana Leitão</b><b data-pessoa="I1078">Manuel Martins</b><b data-pessoa="I1079">Maria Gomes</b><b data-pessoa="I1080">Eusébio Francisco de Melo</b><b data-pessoa="I1081">Joana Maria de Vilas Boas</b><b data-pessoa="I1082">Manuel Martins</b><b data-pessoa="I1083">Domingas Francisca</b><b data-pessoa="I1084">Domingos Lopes</b><b data-pessoa="I1085">Custódia Gomes</b><b data-pessoa="I1086">Domingos Lopes</b><b data-pessoa="I1087">Isabel Francisca</b><b data-pessoa="I1088">José Rodrigues</b><b data-pessoa="I1089">Jerónima de Miranda</b><b data-pessoa="I1090">João Francisco de Melo</b><b data-pessoa="I1091">Mariana Francisca</b><b data-pessoa="I1092">António Francisco</b><b data-pessoa="I1093">Maria de Vilas Boas</b><b data-pessoa="I1094">Francisco Martins</b><b data-pessoa="I1095">Maria Francisca</b><b data-pessoa="I1096">Domingos de Vilas Boas</b><b data-pessoa="I1097">Maria Rodrigues</b><b data-pessoa="I1213">António Gonçalves</b><b data-pessoa="I1214">Bernarda Tomé</b><b data-pessoa="I1215">João Francisco</b><b data-pessoa="I1216">Catarina Martins</b><b data-pessoa="I1217">António Gonçalves</b><b data-pessoa="I1218">Isabel Gonçalves</b><b data-pessoa="I1219">Domingos Tomé</b><b data-pessoa="I1220">Maria Velosa</b><b data-pessoa="I1221">Pedro Tomé</b><b data-pessoa="I1222">Maria Gonçalves</b><b data-pessoa="I1223">Manuel de Oliveira</b><b data-pessoa="I1224">Isabel Velosa</b><b data-pessoa="I1225">Custódio Francisco</b><b data-pessoa="I1226">Maria Domingues</b><b data-pessoa="I1227">Gonçalo Martins</b><b data-pessoa="I1228">Maria de Araújo</b><b data-pessoa="I1229">Manuel Gonçalves Pereira</b><b data-pessoa="I1230">Paula de Araújo</b><b data-pessoa="I1231">Manuel João</b><b data-pessoa="I1232">Ângela Ferreira</b><b data-pessoa="I1233">Manuel Borges</b><b data-pessoa="I1234">Francisca Gomes</b><b data-pessoa="I1235">Tomé Domingues</b><b data-pessoa="I1236">Maria Leitão</b><b data-pessoa="I1237">Bento Borges</b><b data-pessoa="I1238">Isabel</b><b data-pessoa="I1239">Francisco Gomes</b><b data-pessoa="I1240">Francisca de Medela</b><b data-pessoa="I1241">João Domingues</b><b data-pessoa="I1242">Maria</b><b data-pessoa="I1243">Gonçalo Domingues</b><b data-pessoa="I1244">Maria Leitão</b><b data-pessoa="I1245">Manuel</b><b data-pessoa="I1246">Domingas Gonçalves</b><b data-pessoa="I1247">António Álvares</b><b data-pessoa="I1248">Maria Ribeira</b><b data-pessoa="I858">José de Miranda</b><b data-pessoa="I859">Maria Pereira</b><b data-pessoa="I860">Francisco Domingues</b><b data-pessoa="I861">Ana Barbosa</b><b data-pessoa="I862">Manuel António Gomes</b><b data-pessoa="I863">Maria Ferreira de Araújo</b><b data-pessoa="I864">Manuel António</b><b data-pessoa="I865">Vitória Domingues</b><b data-pessoa="I866">Simão Álvares</b><b data-pessoa="I867">Domingas Oliveira</b><b data-pessoa="I868">António Francisco</b><b data-pessoa="I869">Graça Maria</b><b data-pessoa="I870">Francisco Martins</b><b data-pessoa="I871">Maria Antónia</b><b data-pessoa="I872">João Esteves</b><b data-pessoa="I873">Maria Francisca</b><b data-pessoa="I874">Domingos Francisco Dias</b><b data-pessoa="I875">Mécia Vaz</b><b data-pessoa="I876">André Duarte</b><b data-pessoa="I877">Ana de Macedo</b><b data-pessoa="I878">Francisco Gonçalves Picão</b><b data-pessoa="I879">Francisca Fernandes</b><b data-pessoa="I880">Manuel António Correia</b><b data-pessoa="I881">Maria Gonçalves</b><b data-pessoa="I882">José Vaz</b><b data-pessoa="I883">Maria Luís</b><b data-pessoa="I884">Bartolomeu Dias Correia</b><b data-pessoa="I885">Gregória Correia</b><b data-pessoa="I886">Bento Gonçalves</b><b data-pessoa="I887">Madalena Francisca</b><b data-pessoa="I888">João Veloso Pereira Barreto Correia Feijó</b><b data-pessoa="I889">José Mendes de Barros</b><b data-pessoa="I890">Domingos João Penteado</b><b data-pessoa="I891">Ana Gonçalves</b><b data-pessoa="I892">Domingos Afonso</b><b data-pessoa="I893">Maria Antónia</b><b data-pessoa="I894">Plácido de Moura</b><b data-pessoa="I895">Maria João</b><b data-pessoa="I896">Manuel de Miranda</b><b data-pessoa="I897">Domingas de Miranda</b><b data-pessoa="I898">Domingos Pereira</b><b data-pessoa="I899">Maria Francisca</b><b data-pessoa="I900">Domingos Afonso</b><b data-pessoa="I901">Isabel de Miranda</b><b data-pessoa="I902">Manuel Carvalho</b><b data-pessoa="I903">Francisca de Miranda</b><b data-pessoa="I904">António Domingues</b><b data-pessoa="I905">Margarida Francisca</b><b data-pessoa="I906">Manuel António</b><b data-pessoa="I907">Maria Francisca</b><b data-pessoa="I908">Manuel Gonçalves</b><b data-pessoa="I909">Ana Fernandes de Macedo</b><b data-pessoa="I910">João Gonçalves</b><b data-pessoa="I911">Vicência da Silva</b><b data-pessoa="I912">Francisco Nunes</b><b data-pessoa="I913">Francisca Gonçalves</b><b data-pessoa="I914">Próspero da Silva</b><b data-pessoa="I915">Joana Coelha Lopes</b><b data-pessoa="I916">Francisco de Faria</b><b data-pessoa="I917">Serafina Francisca</b><b data-pessoa="I918">Manuel Fernandes</b><b data-pessoa="I919">Teresa de Faria</b><b data-pessoa="I920">Manuel Francisco</b><b data-pessoa="I921">Ana da Cunha</b><b data-pessoa="I922">Manuel Ferreira</b><b data-pessoa="I923">Maria Francisca</b><b data-pessoa="I924">Custódio Pereira</b><b data-pessoa="I925">Isabel da Silva</b><b data-pessoa="I926">Manuel Gonçalves Leitão</b><b data-pessoa="I927">Maria Josefa</b><b data-pessoa="I928">António de Araújo</b><b data-pessoa="I929">Maria Luísa</b><b data-pessoa="I930">Manuel Domingues da Costa</b><b data-pessoa="I931">Maria Francisca</b><b data-pessoa="I932">António</b><b data-pessoa="I933">Josefa Pinheira</b><b data-pessoa="I934">António Francisco das Casas</b><b data-pessoa="I935">Maria Barbosa</b><b data-pessoa="I936">António Francisco</b><b data-pessoa="I937">Domingas da Silva</b><b data-pessoa="I938">Manuel António</b><b data-pessoa="I939">Marta Gonçalves</b><b data-pessoa="I940">António Afonso</b><b data-pessoa="I941">Catarina Gonçalves</b><b data-pessoa="I942">Duarte Gonçalves</b><b data-pessoa="I943">Maria Gonçalves</b><b data-pessoa="I944">Domingos Gonçalves</b><b data-pessoa="I945">Maria Gonçalves</b><b data-pessoa="I946">Domingos Martins</b><b data-pessoa="I947">Rufina Domingues</b><b data-pessoa="I948">Francisco Gonçalves</b><b data-pessoa="I949">Margarida Rodrigues</b><b data-pessoa="I950">Manuel Teixeira</b><b data-pessoa="I951">Bernarda Gomes</b><b data-pessoa="I952">Manuel de Sousa Carneiro</b><b data-pessoa="I953">Mariana Dias Nogueira</b><b data-pessoa="I954">Domingos Afonso</b><b data-pessoa="I955">Maria Gonçalves</b><b data-pessoa="I956">António de Miranda</b><b data-pessoa="I957">Gonçalves</b><b data-pessoa="I958">Manuel António</b><b data-pessoa="I959">Maria Francisca</b><b data-pessoa="I960">Manuel Afonso</b><b data-pessoa="I961">Ana Manuel</b><b data-pessoa="I962">Domingos Gonçalves</b><b data-pessoa="I963">Catarina Gonçalves</b><b data-pessoa="I964">Pedro Manuel</b><b data-pessoa="I965">Catarina Gonçalves</b><b data-pessoa="I966">Manuel de Sousa</b><b data-pessoa="I967">Bernarda Carneira</b><b data-pessoa="I968">Domingos Nogueira</b><b data-pessoa="I969">Catarina Dias</b><b data-pessoa="I970">Marcos Varela de Castro</b><b data-pessoa="I971">Vitória Rodrigues</b><b data-pessoa="I972">Bento Lopes de Araújo</b><b data-pessoa="I973">Maria Josefa de Sousa Malheiro</b><b data-pessoa="I974">Domingos Dias</b><b data-pessoa="I975">Custódia Antunes</b><b data-pessoa="I976">Francisco Rodrigues Lima</b><b data-pessoa="I977">Mariana de Sá Pereira</b><b data-pessoa="I978">Bartolomeu João</b><b data-pessoa="I979">Josefa Gonçalves</b><b data-pessoa="I980">João de Carvalho</b><b data-pessoa="I981">Josefa Martins</b><b data-pessoa="I982">João Falcão</b><b data-pessoa="I983">Isabel Manuel</b><b data-pessoa="I984">Mateus Martins</b><b data-pessoa="I985">Ana Gonçalves</b><b data-pessoa="I986">Domingos António Rebaldo</b><b data-pessoa="I987">Maria Gomes</b><b data-pessoa="I988">João António</b><b data-pessoa="I989">Maria Manuel</b><b data-pessoa="I990">Valentim Manuel</b><b data-pessoa="I991">Ana Maria</b><b data-pessoa="I992">José Fernandes</b><b data-pessoa="I993">Mariana Francisca</b><b data-pessoa="I994">Domingos de Sousa</b><b data-pessoa="I995">Joana Gonçalves</b><b data-pessoa="I996">Bernardino Carneiro</b><b data-pessoa="I997">Maria da Silva</b><b data-pessoa="I998">Cosme Nogueira</b><b data-pessoa="I999">Isabel da Costa</b><b data-pessoa="I1000">João Gonçalves</b><b data-pessoa="I1001">Maria Manuel</b><b data-pessoa="I1002">Benta Francisca</b><b data-pessoa="I1003">João António</b><b data-pessoa="I1004">Maria Rodrigues</b><b data-pessoa="I1005">João Pires Franco</b><b data-pessoa="I1006">Maria Gonçalves</b><b data-pessoa="I1007">João Rodrigues</b><b data-pessoa="I1008">Inês Pires</b><b data-pessoa="I1009">Manuel António</b><b data-pessoa="I1010">Ascensão Manuel</b><b data-pessoa="I1011">Manuel Gonçalves</b><b data-pessoa="I1012">Jerónima de Sá</b><b data-pessoa="I1013">Manuel de Sá</b><b data-pessoa="I1014">Isabel de Oliveira</b><b data-pessoa="I1015">Manuel Rodrigues</b><b data-pessoa="I1016">Inês Domingues</b><b data-pessoa="I1017">Manuel António</b><b data-pessoa="I1018">Domingas Gonçalves</b><b data-pessoa="I1019">Domingos Nogueira</b><b data-pessoa="I1020">Maria Francisca</b><b data-pessoa="I1021">António Nogueira</b><b data-pessoa="I1022">Maria Fernandes</b><b data-pessoa="I1023">Jerónimo Gonçalves</b><b data-pessoa="I1024">André Fernandes</b><b data-pessoa="I1025">Helena Pires</b><b data-pessoa="I1026">João Pires do Monte</b><b data-pessoa="I1027">António</b><b data-pessoa="I1028">Francisco Martins</b><b data-pessoa="I1029">Ana Manuel</b><b data-pessoa="I1030">António Manuel</b><b data-pessoa="I1031">Gonçalo Francisco</b><b data-pessoa="I1032">Isabel Gonçalves</b><b data-pessoa="I1033">Domingos da Cunha</b><b data-pessoa="I1034">Ana Gonçalves</b><b data-pessoa="I1035">Domingos Dinis</b><b data-pessoa="I1036">Ana da Cunha</b><b data-pessoa="I1037">Pedro Fernandes</b><b data-pessoa="I1038">Marta Gonçalves</b><b data-pessoa="I1039">João Lopes</b><b data-pessoa="I1040">Maria Coelha</b><b data-pessoa="I1041">Domingos Martins</b><b data-pessoa="I1042">Maria da Silva</b><b data-pessoa="I1043">João Pires</b><b data-pessoa="I1044">Maria Manuel</b><b data-pessoa="I1045">Manuel André</b><b data-pessoa="I1046">Maria Antónia</b><b data-pessoa="I1047">João António</b><b data-pessoa="I1048">Maria Antónia</b><b data-pessoa="I1049">Francisco Rodrigues</b><b data-pessoa="I1050">Isabel Gonçalves</b><b data-pessoa="I1051">Domingos Dias Quintas</b><b data-pessoa="I1052">Francisca Domingues</b><b data-pessoa="I1098">Paulo Moreira da Cunha</b><b data-pessoa="I1099">Jerónima de Meireles Barbosa</b><b data-pessoa="I1100">António Moreira</b><b data-pessoa="I1101">Francisca Vieira</b><b data-pessoa="I1102">Francisco Ferreira de Oliveira</b><b data-pessoa="I1103">Jerónima de Meireles Barbosa</b><b data-pessoa="I1104">Bento Gonçalves</b><b data-pessoa="I1105">Maria Pires</b><b data-pessoa="I1106">Domingos Francisco</b><b data-pessoa="I1107">Isabel Gonçalves</b><b data-pessoa="I1108">Domingos Francisco</b><b data-pessoa="I1109">Maria Antónia</b><b data-pessoa="I1110">Maria Antónia</b><b data-pessoa="I1111">António Gonçalves</b><b data-pessoa="I1112">Ana Francisca</b><b data-pessoa="I1113">Jerónimo de Sá</b><b data-pessoa="I1114">Maria Gonçalves</b><b data-pessoa="I1115">António Álvares da Costa</b><b data-pessoa="I1116">Angélica Machado</b><b data-pessoa="I1121">André João</b><b data-pessoa="I1122">Isabel Gonçalves</b><b data-pessoa="I1123">Miguel Pereira de Sá Sotomaior</b><b data-pessoa="I1124">Maria Fagundes do Lago</b><b data-pessoa="I1125">Jácome Soares Pereira</b><b data-pessoa="I1126">Mariana de Sá Sotomaior</b><b data-pessoa="I1127">Rui de Sá Sotomaior</b><b data-pessoa="I1128">Violante Pereira</b><b data-pessoa="I1129">Belchior de Sá Sotomaior</b><b data-pessoa="I1130">Inês Pereira</b><b data-pessoa="I1131">Rui de Sá Sotomaior</b><b data-pessoa="I1132">Margarida de Barros Bacelar</b><b data-pessoa="I1133">Afonso Vaz Bacelar</b><b data-pessoa="I1134">Maria Carmena de Castro</b><b data-pessoa="I1135">Jerónimo Vaz</b><b data-pessoa="I1136">Isabel Manuel</b><b data-pessoa="I1137">Pedro Gonçalves</b><b data-pessoa="I1138">Marta Francisca</b><b data-pessoa="I1139">Bartolomeu Dias</b><b data-pessoa="I1140">Francisca Dias</b><b data-pessoa="I1141">Manuel António</b><b data-pessoa="I1142">Maria Antónia</b><b data-pessoa="I1143">Manuel Gonçalves</b><b data-pessoa="I1144">Ângela Francisca</b><b data-pessoa="I1145">Gonçalo Fernandes</b><b data-pessoa="I1146">Jerónima Lopes</b><b data-pessoa="I1147">Rui de Sá</b><b data-pessoa="I1148">Leonor de Sá</b><b data-pessoa="I1149">João Teixeira</b><b data-pessoa="I1150">Rosa Ferreira</b><b data-pessoa="I1151">Bernardo Teixeira</b><b data-pessoa="I1152">Teresa Gomes</b><b data-pessoa="I1153">António Teixeira</b><b data-pessoa="I1154">Catarina de Oliveira</b><b data-pessoa="I1155">Bento Fernandes</b><b data-pessoa="I1156">Joana Gomes</b><b data-pessoa="I1157">Jorge Pereira</b><b data-pessoa="I1158">Isabel Pires Malheiro</b><b data-pessoa="I1159">Gonçalo Pires Cerqueira</b><b data-pessoa="I1160">Manuel Fernandes</b><b data-pessoa="I1161">Maria Carvalha</b><b data-pessoa="I1162">Agostinho João</b><b data-pessoa="I1163">Maria Correia</b><b data-pessoa="I1164">Jácome Soares Pereira</b><b data-pessoa="I1165">Senhorinha Gomes</b><b data-pessoa="I1166">Jorge de Abreu Pereira</b><b data-pessoa="I1167">Brites Malheiro</b><b data-pessoa="I1168">João Soares Pereira</b><b data-pessoa="I1169">Maria Carmena</b><b data-pessoa="I1170">Leonor Malheiro</b><b data-pessoa="I1171">Lopo Dias Malheiro</b><b data-pessoa="I1172">Diogo Afonso Malheiro</b><b data-pessoa="I1173">António Soares Pereira</b><b data-pessoa="I1174">Leonor Álvares da Rocha</b><b data-pessoa="I1175">Agostinho João</b><b data-pessoa="I1176">Ana Francisca</b><b data-pessoa="I1177">Gaspar Gomes</b><b data-pessoa="I1178">Domingas Francisca</b><b data-pessoa="I1179">Gaspar Gomes</b><b data-pessoa="I1180">Violante Correia</b><b data-pessoa="I1181">António Gomes</b><b data-pessoa="I1182">Maria Gonçalves</b><b data-pessoa="I1183">Francisco</b><b data-pessoa="I1184">Inês da Silva</b><b data-pessoa="I1185">Manuel Vaz</b><b data-pessoa="I1186">Isabel Francisca</b><b data-pessoa="I1187">Manuel Luís</b><b data-pessoa="I1188">Maria Martins</b><b data-pessoa="I1189">Francisco Gonçalves</b><b data-pessoa="I1190">Ana Gonçalves</b><b data-pessoa="I1191">João Gonçalves</b><b data-pessoa="I1192">Isabel Francisca</b><b data-pessoa="I1193">Manuel Francisco</b><b data-pessoa="I1194">Maria Francisca</b><b data-pessoa="I1195">Bernardo Martins do Vale</b><b data-pessoa="I1196">Domingas Francisca</b><b data-pessoa="I1197">Domingos Martins</b><b data-pessoa="I1198">Marta Serventa</b><b data-pessoa="I1199">Miguel Francisco</b><b data-pessoa="I1200">Jerónima Fernandes</b><b data-pessoa="I1201">Bento Francisco</b><b data-pessoa="I1202">Francisca Domingues</b><b data-pessoa="I1203">Domingos Luís</b><b data-pessoa="I1204">Maria Francisca</b><b data-pessoa="I1205">Bento Martins</b><b data-pessoa="I1206">Marta Francisca</b><b data-pessoa="I1207">Manuel Fernandes</b><b data-pessoa="I1208">Maria Martins</b><b data-pessoa="I1209">Francisco Domingues</b><b data-pessoa="I1210">Ana Francisca</b><b data-pessoa="I1211">Domingos Monteiro</b><b data-pessoa="I1212">Maria Manuel</b><b data-pessoa="I1249">Domingos Martins</b><b data-pessoa="I1250">Maria Francisca</b><b data-pessoa="I1251">Pascoal Francisco</b><b data-pessoa="I1252">Maria Martins</b><b data-pessoa="I1253">Francisco Belchior</b><b data-pessoa="I1254">Maria Luís</b><b data-pessoa="I1255">Domingos Manuel</b><b data-pessoa="I1256">Catarina Fernandes</b><b data-pessoa="I1257">João Gonçalves</b><b data-pessoa="I1258">Maria Vaz</b><b data-pessoa="I1259">Maria Vaz</b><b data-pessoa="I1260">Domingos Francisco</b><b data-pessoa="I1261">Marta Domingues</b><b data-pessoa="I1262">Miguel Martins</b><b data-pessoa="I1263">Maria Luís</b></div></details><p class="ajuda">Os ícones mostram ascendentes, descendentes e freguesias. Na árvore, o ícone <span class="legenda-vias" role="img" aria-label="de dois ramos que voltam a unir-se"></span> indica quantos antepassados se repetem. Na lista, indica por quantas vias se chega à pessoa. Seleciona o ícone para ver os percursos. «Ficha do casal» abre os dois ramos no mapa.<span class="legenda-incerteza">Incerteza na ascendência de Artur ou Sara</span></p>
+<!-- familia:inicio -->
+<style>
+#inicio #pais-artur .bridge[data-family="F1"]::after{left:50%}
+#inicio>.familia-completa .child{background:var(--ink);color:white;border-color:#c49b60}
+.familia-completa .child small,.familia-completa .child .place{color:#f4dfbb}
+#inicio>.familia-completa .parent{background:#edf4ef;color:var(--ink)}
+#inicio>.familia-completa .branch+.branch .parent{background:#f8eddf}
+@media screen{
+  .interativa.compacta main{max-width:1080px;padding-top:18px}
+  .interativa #inicio header{border-top:none;gap:12px;padding:0 0 15px;border-bottom:1px solid #d5d6c9}
+  .interativa #inicio header>div:first-child{flex:1 1 270px}
+  .interativa #inicio header h1{font-size:clamp(25px,3vw,32px);letter-spacing:-.035em}
+  .interativa #inicio #familia-total{font-weight:600;font-size:10px;display:block;margin-top:6px;letter-spacing:.11em}
+  .interativa #inicio #modos{gap:2px;flex-wrap:wrap;background:none;padding:0}
+  .interativa #inicio #modos a{padding:9px 13px;font-size:13px;font-weight:550}
+  #modos a:not([aria-current]):hover{background:#e5ebe4}
+  .interativa #inicio header>button{padding:8px 11px;border-color:#b8c5bb}
+  #inicio #familia-barra{margin:0;padding:14px 0;border:none;gap:10px;z-index:4}
+  #familia-barra div{align-items:center;gap:8px}
+  #familia-barra button,#familia-barra input{padding:8px 14px;border:1px solid #d1d6cb;border-radius:20px;color:var(--ink);font:550 12px/1.4 system-ui}
+  #familia-barra .familia-niveis button{font:400 20px/1 system-ui;display:grid;place-items:center;padding:0;width:36px;height:36px;flex:none}
+  #familia-limite{font:550 13px system-ui;background:#fffefa;color:var(--ink);border:1px solid #d1d6cb;border-radius:20px;height:36px;padding:0 12px}
+  #familia-barra button:not(:disabled):hover{background:#e4ede6}
+  #familia-barra .procurar{position:relative;width:min(320px,47%)}
+  #familia-barra input{width:100%;padding-left:36px;font-weight:400;background:#fffefa;font-size:13px}
+  .procurar svg{width:16px;fill:none;stroke:var(--muted);stroke-width:1.8;position:absolute;left:13px}
+  #familia-barra #familia-resultados{position:absolute;top:calc(100% + 4px);left:0;display:block;width:min(450px,94vw);max-height:54vh;overflow:auto;background:white;border-radius:12px;box-shadow:0 6px 24px #152e2930;padding:12px}
+  #familia-barra #familia-resultados[hidden]{display:none}
+  #familia-barra #familia-resultados button{display:block;width:100%;border:0;border-radius:5px;text-align:left;font-size:14px}
+  #familia-resultados>span{display:block;color:var(--muted);padding:3px 14px}
+  .familia-raiz{position:relative;display:grid;grid-template-columns:1fr 132px 1fr;align-items:center;text-align:center;padding:20px 24px;border-radius:14px;
+    background:radial-gradient(ellipse at 50% 0%,#285d4f,#133f38 84%);color:#fffdf4;overflow:hidden}
+  .familia-raiz:before,.familia-raiz:after{content:"";position:absolute;inset:0 auto 0 -105px;width:210px;
+    background:repeating-radial-gradient(ellipse at center,transparent 0 10px,#e6cd921a 11px 11.6px,transparent 12px 15px);pointer-events:none}
+  .familia-raiz:after{inset:0 -105px 0 auto}
+  .familia-arvore{grid-column:2;grid-row:1;width:112px;justify-self:center;color:#e5c688}
+  .familia-irmao{min-width:0;position:relative}
+  #explorar .familia-nome{padding:0;border:none;background:transparent;display:block;font:normal 18px/1.2 Georgia,serif;text-align:left;letter-spacing:-.015em;text-wrap:balance;border-radius:3px;overflow-wrap:anywhere}
+  #explorar .familia-nome:hover{text-decoration:underline;text-underline-offset:4px}
+  #explorar .familia-irmao .familia-nome{font-size:clamp(21px,2.4vw,30px);margin:0 auto;text-align:center}
+  #explorar .familia-irmao .sub{color:#e0e9df;font-size:13px;margin:6px 0 10px}
+  #explorar :is(.familia-irmao,.familia-linha) .atalhos-ficha{margin:0;gap:5px;flex-wrap:wrap;white-space:normal}
+  #explorar .familia-irmao .atalhos-ficha{justify-content:center}
+  #explorar .familia-irmao .atalhos-ficha button,.familia-completa .child .atalhos-ficha button{background:#ffffff09;color:#fff4db;border-color:#ffffff60}
+  #explorar .familia-irmao .atalhos-ficha button:hover{background:#ffffff2e}
+  .familia-irmao .ver-desc[data-total="0"]{display:none}
+  .familia-uniao{position:relative;display:grid;place-items:center;min-height:60px}
+  .familia-uniao:before,.familia-uniao:after{position:absolute;content:"";bottom:0;height:50%;left:calc(25% - 5px);right:calc(25% - 5px);border:1.5px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0}
+  .familia-uniao:after{top:0;left:50%;border:0;border-left:1.5px solid var(--line);border-radius:0}
+  .familia-casal{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px 10px;font-size:12px;color:var(--muted)}
+  .familia-casal a{color:inherit;text-decoration:none}
+  .familia-casal a:hover{text-decoration:underline}
+  .familia-casal :is(a,span):before{content:"⚭";font-size:21px;line-height:1;vertical-align:-2px;color:var(--gold);margin-right:6px}
+  .familia-uniao .familia-casal{position:relative;z-index:1;background:var(--paper);padding:0 10px}
+  #familia-ramos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:20px}
+  #familia-ramos>.familia-no{--tom:#206555;--fundo:#e5efe9;background:#fffefa;border:1px solid #d4d8cb;border-top:3px solid var(--tom);border-radius:10px;min-width:0}
+  #familia-ramos>.familia-no+.familia-no{--tom:#945023;--fundo:#f7ecdf}
+  .familia-linha{display:flex;align-items:center;justify-content:space-between;padding:11px 16px;gap:6px}
+  #familia-ramos>.familia-no>.familia-linha{background:var(--fundo);border-radius:8px;padding:16px 20px}
+  #familia-ramos>.familia-no>.familia-linha .familia-nome{font-size:23px}
+  #familia-ramos small{display:block;color:var(--tom);margin:0 0 3px}
+  #familia-ramos .sub{font-size:12px;margin:3px 0 0}
+  #explorar #familia-ramos .atalhos-ficha{margin-top:5px}
+  #familia-ramos .familia-abrir{padding:0;flex:none;width:32px;height:32px;font-size:20px;color:var(--tom);border-color:var(--tom);display:grid;place-items:center}
+  #familia-ramos .familia-abrir:hover{background:var(--tom);color:white}
+  .familia-lista{padding:0 0 7px 22px}
+  .familia-lista>.familia-no{position:relative;border-left:1px solid #c9cfc5}
+  .familia-lista>.familia-no:before{content:"";position:absolute;left:0;top:32px;width:11px;border-top:1px solid #c9cfc5}
+  .familia-lista>.familia-no:last-child{border-color:transparent}
+  .familia-lista>.familia-no:last-child:before{left:-1px;top:0;height:32px;border:solid #c9cfc5;border-width:0 0 1px 1px;border-radius:0 0 0 6px}
+  .familia-lista .familia-casal{justify-content:flex-start;padding:10px 8px 2px 0}
+  .familia-lista .familia-lista{padding-left:13px}
+  .familia-lista .familia-lista .familia-linha{padding-right:10px}
+  .familia-lista .familia-lista .familia-no{background:#f7f7f0}
+  #explorar .maisramos{margin:16px 0;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  #explorar .maisramos>details[open]{grid-column:1/-1}
+  #explorar .maisfamilia{padding:7px 12px}
+  #explorar .ajuda{font-size:12px;text-wrap:pretty}
+  #explorar .atalhos{margin-top:18px}
+  @media(max-width:940px){
+    .interativa #inicio header>div:first-child{flex-basis:100%}
+    .interativa #inicio header{justify-content:flex-start}
+    .interativa #inicio header>button{margin-left:auto}
+    #familia-ramos{gap:12px}
+    #explorar .maisramos{grid-template-columns:1fr}
+  }
+  @media(max-width:760px){
+    .interativa.compacta main{padding-top:12px}
+    .interativa #inicio header{gap:8px;padding-bottom:8px;justify-content:space-between}
+    .interativa #inicio header>div:first-child{flex:1 1 auto}
+    .interativa #inicio header>button{font-size:0;gap:0;padding:8px}
+    .interativa #inicio #modos{order:3;justify-content:space-between;width:100%;gap:0}
+    .interativa #inicio #modos a{font-size:clamp(10px,3.05vw,13px);padding:8px 1.5vw}
+    .interativa #inicio #familia-total{font-size:9px;letter-spacing:.06em}
+    #inicio #familia-barra{gap:5px;padding:10px 0}
+    #familia-barra div{gap:4px}
+    #familia-barra button{font-size:11px;padding:8px}
+    #familia-barra .procurar{flex:1;min-width:125px}
+    #familia-barra input{font-size:12px;padding-left:28px;padding-right:2px}
+    .procurar svg{left:8px}
+    .familia-raiz{grid-template-columns:1fr 1fr;padding:18px 4px;gap:0}
+    .familia-arvore{position:absolute;grid-column:1/-1;left:0;right:0;margin:auto;width:178px;opacity:.1;pointer-events:none}
+    .familia-raiz:before,.familia-raiz:after{display:none}
+    .familia-irmao+.familia-irmao{border-left:1px solid #ffffff3d}
+    #explorar .familia-irmao .familia-nome{font-size:clamp(18px,4.7vw,21px)}
+    #explorar .familia-irmao .sub{font-size:11px}
+    #explorar .familia-irmao .atalhos-ficha{gap:3px}
+    #explorar .familia-irmao .atalhos-ficha button{padding:4px;min-width:34px}
+    .familia-uniao .familia-casal{padding:0 3px;font-size:11px;gap:4px}
+    .familia-lista .familia-lista{padding-left:8px}
+    .familia-lista .familia-lista .familia-linha{padding-left:13px}
+    #explorar .atalhos{gap:10px}
+  }
+  @media(max-width:359px){
+    #explorar #familia-ramos>.familia-no>.familia-linha .atalhos-ficha{display:grid;grid-template-columns:repeat(2,1fr)}
+  }
+  @media(max-width:540px){
+    #familia-barra .procurar{flex-basis:100%}
+    #familia-barra input{font-size:16px;padding:6px 30px}
+    #familia-barra>div:last-child{width:100%;justify-content:space-between}
+    #familia-limite{flex:1;text-align:center}
+  }
+}
+@media screen{
+  #inicio>.familia-completa .atalhos-ficha{display:flex;flex-wrap:wrap;justify-content:center;margin:6px auto 0}
+  #inicio>.familia-completa .child b{font-size:20px}
+  #inicio .nota-publica{margin:10px 0 0}
+  #familia-ramos .familia-avos{display:none}
+  #familia-ramos .familia-lista .familia-lista .familia-lista .familia-lista{padding-left:6px}
+  @media(max-width:760px){
+    #familia-ramos{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    #familia-ramos>.familia-no{display:contents}
+    #familia-ramos>.familia-no>.familia-linha{grid-row:1;align-self:stretch;flex-direction:column;justify-content:space-between;text-align:center;padding:12px 4px;border-top:3px solid var(--tom)}
+    #explorar #familia-ramos>.familia-no>.familia-linha .familia-nome{text-align:center;font-size:clamp(17px,4vw,20px)}
+    #familia-ramos>.familia-no>.familia-linha .atalhos-ficha{justify-content:center;gap:3px}
+    #familia-ramos>.familia-no>.familia-linha .atalhos-ficha button{padding:4px 3px;min-width:32px;font-size:10px}
+    #familia-ramos>.familia-no>.familia-linha small{font-size:9px}
+    #familia-ramos>.familia-no>.familia-lista{grid-column:1/-1;border-radius:9px;background:#fffefa;border:1px solid #d4d8cb;padding:13px 0 4px 16px}
+    #familia-ramos .familia-avos{display:block;font-size:11px}
+    .familia-lista .familia-casal{padding-top:4px}
+    #familia-ramos .familia-abrir{width:34px;height:34px}
+    .familia-uniao .familia-casal{max-width:96%}
+    #inicio>.familia-completa .person{min-width:0;padding:10px 3px}
+    #inicio>.familia-completa .person b{max-width:100%}
+  }
+}
+</style>
+<div class="comandos" id="familia-barra">
+  <div class="procurar">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+    <input id="familia-busca" type="search" placeholder="Procurar uma pessoa" aria-label="Procurar uma pessoa" autocomplete="off" aria-controls="familia-resultados">
+    <div id="familia-resultados" hidden></div>
+  </div>
+  <div class="familia-niveis">
+    <button id="fechar" aria-label="Recolher uma geração" title="Recolher uma geração">−</button>
+    <select id="familia-limite" aria-label="Gerações visíveis"></select>
+    <button id="abrir" aria-label="Mostrar mais uma geração" title="Mostrar mais uma geração">+</button>
+  </div>
+</div>
+<div class="familia-raiz" aria-label="Irmãos">
+  <svg class="familia-arvore" viewBox="-61 -63 122 126" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true">
+    <defs>
+      <path id="folha" fill="currentColor" stroke="none" d="M0 0 Q-8 -7 0 -16 Q7 -9 0 0"/>
+      <g id="copa">
+        <path stroke-width="1.7" d="M0 36Q-5 25 -15 20T-42 12M-12 22Q-24 13 -25 0M0 21Q-3 6 -17 -2T-40 -13M-18 -3Q-27 -12 -24 -25M0 4Q-1 -13 -14 -26M-8 -19L-8 -34M-26 -6L-37 -4"/>
+        <use href="#folha" transform="translate(-41 12) rotate(-73)"/>
+        <use href="#folha" transform="translate(-33 14) rotate(-35) scale(.8)"/>
+        <use href="#folha" transform="translate(-27 18) rotate(-115) scale(.9)"/>
+        <use href="#folha" transform="translate(-24 4) rotate(34) scale(.77)"/>
+        <use href="#folha" transform="translate(-36 -4) rotate(-83)"/>
+        <use href="#folha" transform="translate(-39 -13) rotate(-50)"/>
+        <use href="#folha" transform="translate(-30 -9) rotate(-19) scale(.82)"/>
+        <use href="#folha" transform="translate(-24 -23) rotate(-44)"/>
+        <use href="#folha" transform="translate(-23 -18) rotate(22) scale(.8)"/>
+        <use href="#folha" transform="translate(-14 -26) rotate(-24)"/>
+        <use href="#folha" transform="translate(-8 -32) rotate(-13) scale(.9)"/>
+        <use href="#folha" transform="translate(-7 1) rotate(-15) scale(.78)"/>
+        <circle cx="-11" cy="11" r="2"/><circle cx="-42" cy="-29" r="1.6"/>
+        <path d="M0 27Q-3 42 -27 43M0 33Q-4 44 -15 48M-5 36L-16 33M-25 43L-33 40M-8 43L-8 51"/>
+      </g>
+    </defs>
+    <circle r="59" stroke-opacity=".38" stroke-width=".7"/>
+    <use href="#copa"/><use href="#copa" transform="scale(-1 1)"/>
+    <path d="M0 -39V41" stroke-width="2.5"/><use href="#folha" y="-36"/>
+  </svg>
+</div>
+<div class="familia-uniao"></div>
+<div id="familia-ramos"></div>
+<!-- familia:fim -->
+  <div class="maisramos"><details class="maisfamilia"><summary>Notas do ramo paterno</summary><div class="ascendentes"></div></details><details class="maisfamilia"><summary>Notas do ramo materno</summary><small>Pais · Casamento em 1968</small><div class="parentes"><b data-pessoa="I70">Augusto Araújo Machado</b><b data-pessoa="I77">Ana Baptista Barbosa</b></div><small>Avós maternos · 10/05/1923 · Barcelos</small><div class="parentes"><b data-pessoa="I92">António Dias da Cunha Barbosa</b><b data-pessoa="I93">Rosa Martins Baptista</b></div><small>Pais de António · 03/12/1884 · Abade de Neiva</small><div class="parentes"><b data-pessoa="I180">Domingos Dias da Cunha Barbosa</b><b data-pessoa="I181">Carlota Peixoto</b></div><small>Pais de Domingos · Campo e Couto</small><div class="parentes"><b data-pessoa="I184">João Dias da Cunha Barbosa</b><b data-pessoa="I185">Maria Duarte</b></div><small>Pais de Carlota · Arcozelo · 13/09/1852 (muito provável)</small><div class="parentes"><b data-pessoa="I186">Felisberto Peixoto da Fonseca</b><b data-pessoa="I187">Antónia Maria Pereira</b></div><small>Pais de Felisberto · Último apelido da mãe provável</small><div class="parentes"><b data-pessoa="I190">António Peixoto da Fonseca</b><b data-pessoa="I191">Maria Joaquina de Sousa Malheiro</b></div><small>Pais de Antónia · Leitura provável do nome do pai</small><div class="parentes"><b data-pessoa="I192">José Francisco Pereira</b><b data-pessoa="I193">Ana Maria</b></div><small>Pais de Rosa · Pai identificado por perfilhação</small><div class="parentes"><b data-pessoa="I182">João Martins Batista</b><b data-pessoa="I183">Maria Pereira de Brito</b></div><small>Pais de Maria Pereira de Brito</small><div class="parentes"><b data-pessoa="I188">António Pereira de Brito</b><b data-pessoa="I189">Ana Martins</b></div><a href="#barbosa">Ver a família de António e Rosa</a><small>Avós paternos · Casamento em 12/07/1928</small><div class="parentes"><b data-pessoa="I71">António de Oliveira Machado</b><b data-pessoa="I72">Ana de Araújo Teixeira da Silva</b></div><small>Pais de António · 04/02/1889 · Silva</small><div class="parentes"><b data-pessoa="I73">João de Deus Machado</b><b data-pessoa="I74">Maria de Oliveira</b></div><small>Pais de Maria de Oliveira · 14/06/1858 · Silva</small><div class="parentes"><b data-pessoa="I94">Manuel José de Oliveira</b><b data-pessoa="I95">Maria Custódia</b></div><small>Pais de Manuel José de Oliveira · 1813 · Silva</small><div class="parentes"><b data-pessoa="I109">José Manuel de Oliveira</b><b data-pessoa="I110">Joana de Oliveira</b></div><small>Avós de Manuel · Linhas maternas dos noivos</small><div class="parentes"><b data-pessoa="I142">Benta de Oliveira</b><b data-pessoa="I144">Luísa Gonçalves</b></div><small>Hexavós de Sara · José Ferreira por confirmar</small><div class="parentes"><b data-pessoa="I162">Manuel de Oliveira</b><b data-pessoa="I163">Maria Antónia</b><b data-pessoa="I164">José Ferreira</b><b data-pessoa="I165">Isabel Gonçalves</b></div><small>Heptavós de Sara · Silva · Muito provável</small><div class="parentes"><b data-pessoa="I166">Francisco de Miranda de Oliveira</b><b data-pessoa="I167">Maria Francisca</b><b data-pessoa="I168">Manuel Alves</b><b data-pessoa="I169">Andreza de Linhares</b></div><small>Octavós · Silva · Muito provável</small><div class="parentes"><b data-pessoa="I170">Francisco Domingues</b><b data-pessoa="I171">Antónia Domingues</b><b data-pessoa="I172">Pedro Afonso</b><b data-pessoa="I173">Paula Manuel</b></div><small>Nonavós · Lijó e Silva · Provável</small><div class="parentes"><b data-pessoa="I174">B.º Francisco</b><b data-pessoa="I175">Catarina Francisca</b><b data-pessoa="I176">Francisco Rodrigues</b><b data-pessoa="I177">Paula Manuel</b></div><small>Decavós · Vinhal · Provável</small><div class="parentes"><b data-pessoa="I179">Manuel Gonçalves</b><b data-pessoa="I178">Ana de Linhares</b></div><a href="#silva1607">1607</a> · <a href="#silva1672">1672</a> · <a href="#silva1704">1704</a> · <a href="#silva1735">1735</a> · <a href="#oliveiras-antigos">Ver as duas famílias</a> · <a href="#vinhal">Ver os assentos do Vinhal</a><small>Pais de Maria Custódia</small><div class="parentes"><b data-pessoa="I111">Francisco de Linhares</b><b data-pessoa="I112">Joana de Miranda</b></div><a href="#oliveira">Ver a família de Silva</a><small>Irmão provável de Leonor de Araújo · Remelhe, 1884</small><div class="parentes"><b data-pessoa="I152">João</b></div><small>Pais de Ana de Araújo · outubro de 1904 · Lijó</small><div class="parentes"><b data-pessoa="I75">João Teixeira da Silva</b><b data-pessoa="I76">Leonor de Araújo</b></div><small>Pais de João · 28/04/1880 · Arnoso</small><div class="parentes"><b data-pessoa="I97">José Joaquim Teixeira da Silva</b><b data-pessoa="I98">Ana de Jesus</b></div><small>Pais de Leonor · Remelhe</small><div class="parentes"><b data-pessoa="I99">Manuel José de Araújo</b><b data-pessoa="I100">Ana Laranjeira</b></div><small>Pais de Manuel de Araújo · Muito provável</small><div class="parentes"><b data-pessoa="I113">António de Araújo</b><b data-pessoa="I114">Maria Josefa</b></div><small>Pais de Ana Laranjeira · Casal provável de 1847</small><div class="parentes"><b data-pessoa="I115">Manuel José Laranjeira</b><b data-pessoa="I116">Maria Josefa</b></div><small>Pais de Manuel José Laranjeira · Provável</small><div class="parentes"><b data-pessoa="I127">Manuel José Laranjeira</b><b data-pessoa="I128">Clara Maria</b></div><small>Pais de Maria Josefa · Provável</small><div class="parentes"><b data-pessoa="I129">João Fernandes de Sá</b><b data-pessoa="I130">Antónia Maria</b></div><a href="#laranjeira">Casamento em Remelhe · 1847</a><a href="#remelhe">Ver os dois casais de Remelhe</a><small>Pais de José Joaquim</small><div class="parentes"><b data-pessoa="I101">António Teixeira da Silva</b><b data-pessoa="I102">Ana Pereira</b></div><small>Pais de Ana de Jesus</small><div class="parentes"><b data-pessoa="I103">Manuel Joaquim Rodrigues</b><b data-pessoa="I104">Miguelina Rosa de Jesus</b></div><small>Pais de Manuel Joaquim · Leitura provável</small><div class="parentes"><b data-pessoa="I123">José António Rodrigues</b><b data-pessoa="I124">Mariana Maria de Oliveira</b></div><small>Pais de Miguelina · Leitura provável</small><div class="parentes"><b data-pessoa="I125">Manuel Ferreira Ramos</b><b data-pessoa="I126">Rosa Maria de Jesus</b></div><small>Pais de António Teixeira · Muito provável</small><div class="parentes"><b data-pessoa="I105">João José Teixeira da Silva</b><b data-pessoa="I106">Maria Josefa da Silva</b></div><small>Pais de Ana Pereira · Muito provável</small><div class="parentes"><b data-pessoa="I107">Manuel José de Faria</b><b data-pessoa="I108">Cecília Maria Pereira</b></div><a href="#midoes">Ver Midões</a> · <a href="#lijo">Ver o ramo de Lijó e Arnoso</a> · <a href="#sara">Ver Silva</a></details><details class="maisfamilia"><summary>Tios e tios-avós</summary><small>Irmãos de Artur e irmã de Sara</small><div class="parentes"><b data-pessoa="I78">Maria Leonor Pereira Rodrigues<span class="detalhe-irmao">Irmã de Artur · 1972</span></b><b data-pessoa="I79">Vitor Manuel Pereira Rodrigues<span class="detalhe-irmao">Irmão de Artur · 1974</span></b><b data-pessoa="I96">Esmeralda do Carmo Barbosa Machado<span class="detalhe-irmao">Irmã de Sara · 1969</span></b></div><small>Tios paternos de Artur</small><div class="parentes"><b data-pessoa="I80">Manuel Faria Rodrigues</b><b data-pessoa="I81">Carlos Faria Rodrigues</b><b data-pessoa="I82">Delfina Faria Rodrigues</b><b data-pessoa="I83">Henrique Faria Rodrigues</b></div><small>Tios paternos de Sara</small><div class="parentes"><b data-pessoa="I84">Maria Alzira Araújo Machado</b><b data-pessoa="I85">Luís Araújo Machado</b><b data-pessoa="I86">Maria da Conceição Araújo Machado</b><b data-pessoa="I87">Manuel Araújo Machado</b><b data-pessoa="I88">Maria Lurdes Araújo Machado</b><b data-pessoa="I89">David Araújo Machado</b><b data-pessoa="I90">José Araújo Machado</b></div><small>Tio materno de Sara</small><div class="parentes"><b data-pessoa="I91">Félix Baptista Barbosa</b></div></details></div>
+<details class="maisfamilia"><summary>Outras fichas de família</summary><div class="parentes"><b data-pessoa="I194">Manuel Peixoto da Fonseca</b><b data-pessoa="I195">Maria Inês</b><b data-pessoa="I196">Baltasar Henrique Malheiro</b><b data-pessoa="I197">Isabel Maria Pimenta de Sousa</b><b data-pessoa="I198">Manuel Francisco</b><b data-pessoa="I199">Maria</b><b data-pessoa="I200">Domingos António</b><b data-pessoa="I201">Maria Teresa</b><b data-pessoa="I202">Maria de Lurdes Cordeiro Linhares</b><b data-pessoa="I203">Domingos da Costa Linhares</b><b data-pessoa="I204">Maria dos Prazeres Cordeiro</b><b data-pessoa="I205">António João</b><b data-pessoa="I206">Ana Peixota</b><b data-pessoa="I207">José de Araújo</b><b data-pessoa="I208">Maria Rosa</b><b data-pessoa="I209">Domingos João</b><b data-pessoa="I210">Maria Martins</b><b data-pessoa="I211">António Peixoto</b><b data-pessoa="I212">Ana Pires</b><b data-pessoa="I213">Alfredo Augusto de Linhares</b><b data-pessoa="I214">Maria da Costa Vilas Boas</b><b data-pessoa="I215">Francisco António Cordeiro</b><b data-pessoa="I216">Maria Rosália Cordeiro Real</b><b data-pessoa="I217">José Joaquim de Linhares</b><b data-pessoa="I218">Maria da Silva Vieira</b><b data-pessoa="I219">Domingos da Costa Vilas Boas</b><b data-pessoa="I220">Efigénia Maria da Costa</b><b data-pessoa="I221">António Francisco Cordeiro</b><b data-pessoa="I222">Antónia de Linhares</b><b data-pessoa="I223">José Francisco Real</b><b data-pessoa="I224">Ana Maria</b><b data-pessoa="I225">Domingos José de Linhares</b><b data-pessoa="I226">Maria Pimenta</b><b data-pessoa="I227">Manuel de Miranda</b><b data-pessoa="I228">Maria Custódia</b><b data-pessoa="I229">Domingos da Silva Vieira</b><b data-pessoa="I230">Custódia Joaquina Pereira</b><b data-pessoa="I231">Francisco António Cordeiro</b><b data-pessoa="I232">Maria Teresa</b><b data-pessoa="I233">Manuel Francisco</b><b data-pessoa="I234">Rosa Maria</b><b data-pessoa="I235">Bernardo José da Silva</b><b data-pessoa="I236">Maria Teresa</b><b data-pessoa="I237">Francisco Veloso</b><b data-pessoa="I238">Maria Peixota</b><b data-pessoa="I239">Manuel Pires</b><b data-pessoa="I240">Catarina Rodrigues</b><b data-pessoa="I241">Miguel Afonso</b><b data-pessoa="I242">Águeda Rodrigues</b><b data-pessoa="I243">Belchior João</b><b data-pessoa="I244">Domingas Gonçalves</b><b data-pessoa="I245">Josefa de Linhares</b><b data-pessoa="I246">Francisco José de Linhares</b><b data-pessoa="I247">Maria</b><b data-pessoa="I248">Manuel José da Costa Vilas Boas</b><b data-pessoa="I249">Maria Rosa</b><b data-pessoa="I250">José António da Costa</b><b data-pessoa="I251">Antónia Maria de Miranda</b><b data-pessoa="I252">João da Silva Vieira</b><b data-pessoa="I253">Maria Josefa</b><b data-pessoa="I254">João Pereira</b><b data-pessoa="I255">Rosa Maria</b><b data-pessoa="I256">Joaquim António Cordeiro</b><b data-pessoa="I257">Ana Domingues</b><b data-pessoa="I258">António Pires</b><b data-pessoa="I259">Teresa</b><b data-pessoa="I260">João Manuel da Costa</b><b data-pessoa="I261">Maria Teresa</b><b data-pessoa="I262">Domingos de Miranda</b><b data-pessoa="I263">Teresa</b><b data-pessoa="I264">Manuel António Cordeiro</b><b data-pessoa="I265">Maria Josefa Ferreira</b><b data-pessoa="I266">José Domingues</b><b data-pessoa="I267">Maria Josefa</b><b data-pessoa="I268">Manuel Rodrigues Cordeiro</b><b data-pessoa="I269">Mariana Moreira</b><b data-pessoa="I270">Maria Luísa</b><b data-pessoa="I271">Santos Domingues</b><b data-pessoa="I272">Catarina Manuel</b><b data-pessoa="I273">Estêvão Domingues</b><b data-pessoa="I274">Joana Francisca</b><b data-pessoa="I275">Crispim</b><b data-pessoa="I276">Manuel Lopes Moreira</b><b data-pessoa="I277">Ana</b><b data-pessoa="I278">Delfina Faria Moreira</b><b data-pessoa="I279">Constantino Lopes Moreira</b><b data-pessoa="I280">Delfina de Campos Ferreira</b><b data-pessoa="I281">Maria Rita</b><b data-pessoa="I282">Maria Martins Correia</b><b data-pessoa="I283">Francisco Veloso de Sá Barreto</b><b data-pessoa="I284">Ana Pereira de Brito</b><b data-pessoa="I285">Joaquim Martins Correia</b><b data-pessoa="I286">Maria Martins</b><b data-pessoa="I287">José António Dias</b><b data-pessoa="I288">Rosa Barbosa</b><b data-pessoa="I289">Manuel Pereira de Sousa</b><b data-pessoa="I290">Ana Duarte</b><b data-pessoa="I291">Francisco Dias da Cunha</b><b data-pessoa="I292">Maria Josefa</b><b data-pessoa="I293">José Francisco Pinheiro</b><b data-pessoa="I294">Custódia Maria Barbosa</b><b data-pessoa="I295">Bento José de Sousa</b><b data-pessoa="I296">Maria Pereira</b><b data-pessoa="I297">Manuel Dias de Miranda</b><b data-pessoa="I298">Maria Teresa Duarte</b><b data-pessoa="I299">José António Martins Baptista</b><b data-pessoa="I300">Ana Martins Correia</b><b data-pessoa="I301">Manuel José Baptista</b><b data-pessoa="I302">Maria Martins</b><b data-pessoa="I303">Manuel Pinheiro Duarte</b><b data-pessoa="I304">Ana Martins</b><b data-pessoa="I305">António José Baptista</b><b data-pessoa="I306">Violante Maria</b><b data-pessoa="I307">António Martins Correia</b><b data-pessoa="I308">Francisca Martins</b><b data-pessoa="I309">António José Duarte</b><b data-pessoa="I310">Maria Francisca</b><b data-pessoa="I311">José Joaquim de Araújo</b><b data-pessoa="I312">Maria Luísa</b><b data-pessoa="I313">Manuel da Silva Ribeiro</b><b data-pessoa="I314">Ana Joaquina</b><b data-pessoa="I315">João Veloso Pereira Barreto</b><b data-pessoa="I316">Francisco Pereira de Brito</b><b data-pessoa="I317">Maria Francisca Pinheiro do Vale</b><b data-pessoa="I318">João Pereira de Brito</b><b data-pessoa="I319">Rosa Maria de Sampaio</b><b data-pessoa="I320">António Francisco Martins</b><b data-pessoa="I321">Maria Francisca do Vale</b><b data-pessoa="I322">Manuel Pereira de Brito</b><b data-pessoa="I323">Isabel Gonçalves</b><b data-pessoa="I324">Alexandre da Costa</b><b data-pessoa="I325">Antónia Machado de São Paio</b><b data-pessoa="I326">José da Costa Pereira</b><b data-pessoa="I327">Maria da Costa Morais</b><b data-pessoa="I328">Avelino Gonçalves Carreira</b><b data-pessoa="I330">José Gonçalves Carreira</b><b data-pessoa="I331">Maria Rosa Vicente</b><b data-pessoa="I332">Manuel Gonçalves Carreira</b><b data-pessoa="I333">Maria Gomes Rosa</b><b data-pessoa="I334">Manuel André Júnior</b><b data-pessoa="I335">Bernardina Rosa</b><b data-pessoa="I336">Constantino</b><b data-pessoa="I337">Luís Gonçalves Carreira</b><b data-pessoa="I338">Isalino</b><b data-pessoa="I339">Manuel André</b><b data-pessoa="I340">Teresa Francisca</b><b data-pessoa="I341">Manuel da Costa Vicente</b><b data-pessoa="I342">Maria Joaquina</b><b data-pessoa="I343">Maria</b><b data-pessoa="I344">Deolinda</b><b data-pessoa="I345">Manuel</b><b data-pessoa="I346">Celestino</b><b data-pessoa="I347">Custódia</b><b data-pessoa="I348">Adelino</b><b data-pessoa="I349">Manuel</b><b data-pessoa="I350">Maria Rosa</b><b data-pessoa="I351">José</b><b data-pessoa="I352">Custódia Maria da Conceição</b><b data-pessoa="I353">Elisa Alves Rosa</b><b data-pessoa="I354">Valentina</b><b data-pessoa="I355">Joaquina Rosa Alves Ribeiro</b><b data-pessoa="I356">António de Sá Faria</b><b data-pessoa="I357">Balbina Alves Rosa Ribeiro</b><b data-pessoa="I358">Emília</b><b data-pessoa="I359">José de Sá Faria</b><b data-pessoa="I360">Joaquina Maria de Sá</b><b data-pessoa="I361">José Alves Rosa</b><b data-pessoa="I362">Ana Gomes Ribeiro</b><b data-pessoa="I363">João da Costa de Faria</b><b data-pessoa="I364">Rosa de Sá</b><b data-pessoa="I365">João José de Sá</b><b data-pessoa="I366">Custódia Francisca</b><b data-pessoa="I367">José Alves Rosa</b><b data-pessoa="I368">Rosa Rodrigues</b><b data-pessoa="I369">António João Ribeiro</b><b data-pessoa="I370">Teresa Gomes</b><b data-pessoa="I371">Vicente da Costa</b><b data-pessoa="I372">Maria Martins</b><b data-pessoa="I373">Manuel Gomes Morim</b><b data-pessoa="I374">Ana Maria</b><b data-pessoa="I375">Inácio de Sá</b><b data-pessoa="I376">Rosa Rodrigues</b><b data-pessoa="I377">Custódio Francisco</b><b data-pessoa="I378">Madalena de Sá</b><b data-pessoa="I379">Domingos Gonçalves Rosa</b><b data-pessoa="I380">Rosa Maria Alves</b><b data-pessoa="I381">Alexandre Rodrigues</b><b data-pessoa="I382">Maria Manuel</b><b data-pessoa="I383">Manuel João Ribeiro</b><b data-pessoa="I384">Maria Francisca</b><b data-pessoa="I385">Caetano Gomes Loureiro</b><b data-pessoa="I386">Antónia Francisca</b><b data-pessoa="I387">Manuel Gonçalves Loureiro</b><b data-pessoa="I388">Isabel Gomes</b><b data-pessoa="I389">Domingos Francisco</b><b data-pessoa="I390">Maria Francisca</b><b data-pessoa="I391">António de Sá</b><b data-pessoa="I392">Maria Domingas</b><b data-pessoa="I393">Tomás Gonçalves Rosa</b><b data-pessoa="I394">Benta Gomes</b><b data-pessoa="I395">João Álvares</b><b data-pessoa="I396">Ana Francisca</b><b data-pessoa="I397">António João</b><b data-pessoa="I398">Maria Rodrigues</b><b data-pessoa="I399">Manuel João Jácome</b><b data-pessoa="I400">Maria Manuel</b><b data-pessoa="I401">Custódio Gonçalves Rosa</b><b data-pessoa="I402">Maria Gonçalves</b><b data-pessoa="I403">João Gomes</b><b data-pessoa="I404">Isabel Francisca</b><b data-pessoa="I405">Manuel Gonçalves Rosa</b><b data-pessoa="I406">Catarina Gonçalves</b><b data-pessoa="I407">Amador Gonçalves</b><b data-pessoa="I408">Maria Gonçalves</b><b data-pessoa="I410">Manuel</b><b data-pessoa="I411">Luís</b><b data-pessoa="I412">Josefa</b><b data-pessoa="I510">Maria Martins Baptista</b><b data-pessoa="I511">Domingos João Rosa</b><b data-pessoa="I512">José</b><b data-pessoa="I513">António Martins Rosa</b><b data-pessoa="I514">Cândido Martins Rosa</b><b data-pessoa="I515">António</b><b data-pessoa="I516">Maria</b><b data-pessoa="I517">Boaventura</b><b data-pessoa="I518">Lourenço</b><b data-pessoa="I519">Manuel</b><b data-pessoa="I520">Diogo</b><b data-pessoa="I521">Lourenço</b><b data-pessoa="I522">Manuel</b><b data-pessoa="I530">Rosa Martins Correia</b><b data-pessoa="I531">Domingos Pereira Brito</b><b data-pessoa="I532">Torquato Pereira de Brito</b><b data-pessoa="I533">Clementina</b><b data-pessoa="I534">Beatriz</b><b data-pessoa="I535">Maria Rosa Pereira de Brito</b><b data-pessoa="I536">Ana Joaquina</b><b data-pessoa="I537">José Joaquim</b><b data-pessoa="I538">Rosa Cândida Veloso Pereira Barreto</b><b data-pessoa="I539">José</b><b data-pessoa="I540">Manuel José Laranjeira</b><b data-pessoa="I541">Maria Josefa</b><b data-pessoa="I542">Bernardo Pereira Leitão</b><b data-pessoa="I543">Antónia Luísa</b><b data-pessoa="I544">João Fernandes</b><b data-pessoa="I545">Maria Josefa</b><b data-pessoa="I546">Manuel António da Silva</b><b data-pessoa="I547">Maria Josefa</b><b data-pessoa="I548">José</b><b data-pessoa="I549">Clementina</b><b data-pessoa="I550">José</b><b data-pessoa="I551">Teresa</b><b data-pessoa="I553">Rosa</b><b data-pessoa="I552">Teresa Maria</b><b data-pessoa="I554">Luís da Conceição Veloso de Miranda Pereira e Matos</b><b data-pessoa="I555">José Maria</b><b data-pessoa="I556">Torquato António</b><b data-pessoa="I557">Maria Rosa Pereira de Brito</b><b data-pessoa="I600">Domingos</b><b data-pessoa="I601">Miguel</b><b data-pessoa="I602">Joaquina Rosa</b><b data-pessoa="I603">Maria Vitória</b><b data-pessoa="I604">Domingos de Araújo</b><b data-pessoa="I605">António de Faria</b><b data-pessoa="I606">Francisca Teresa</b><b data-pessoa="I607">Pedro Pereira</b><b data-pessoa="I608">Rosa Maria</b><b data-pessoa="I609">Francisco António</b><b data-pessoa="I610">Maria</b><b data-pessoa="I611">Bento José Teixeira</b><b data-pessoa="I612">Mariana Dias de Sousa</b><b data-pessoa="I613">Joana da Silva</b><b data-pessoa="I614">Maria</b><b data-pessoa="I615">Clementina</b><b data-pessoa="I616">Ana Maria</b><b data-pessoa="I617">José António do Vale</b><b data-pessoa="I618">Luísa Teresa</b><b data-pessoa="I619">Domingos Ribeiro</b><b data-pessoa="I620">Josefa Ribeira</b><b data-pessoa="I621">Maria Joaquina</b><b data-pessoa="I622">Próspero Gonçalves</b><b data-pessoa="I623">Maria Josefa de Faria</b><b data-pessoa="I624">Manuel Ferreira</b><b data-pessoa="I625">Úrsula Pereira</b><b data-pessoa="I626">João Pereira</b><b data-pessoa="I627">Josefa de Faria</b><b data-pessoa="I628">Manuel Francisco</b><b data-pessoa="I629">Ana Maria</b><b data-pessoa="I700">José de Sousa</b><b data-pessoa="I701">Domingas Francisca</b><b data-pessoa="I702">Manuel Pereira Marques</b><b data-pessoa="I703">Joana Francisca</b><b data-pessoa="I704">Domingos Dias de Miranda</b><b data-pessoa="I705">Isabel Francisca</b><b data-pessoa="I706">António Domingues da Silva</b><b data-pessoa="I707">Margarida Duarte de Macedo Pias</b><b data-pessoa="I708">Manuel Francisco de Araújo</b><b data-pessoa="I709">Maria Josefa</b><b data-pessoa="I710">António Barbosa</b><b data-pessoa="I711">Genebra Francisca da Silva</b><b data-pessoa="I712">Manuel Esteves</b><b data-pessoa="I713">Maria Dias</b><b data-pessoa="I714">Manuel José Domingues</b><b data-pessoa="I715">Clara Maria Pereira</b><b data-pessoa="I716">Inácio António de Miranda</b><b data-pessoa="I717">Maria Josefa</b><b data-pessoa="I718">António João Ferreira</b><b data-pessoa="I719">Maria Custódia</b><b data-pessoa="I720">Domingos José de Linhares</b><b data-pessoa="I730">Manuel</b><b data-pessoa="I731">António Varela de Castro</b><b data-pessoa="I732">Florência Josefa de Sousa Malheiro</b><b data-pessoa="I733">João de Sousa</b><b data-pessoa="I734">Maria da Silva Pimenta</b><b data-pessoa="I735">Paulo</b><b data-pessoa="I736">Domingos Gonçalves Picão</b><b data-pessoa="I737">Maria Francisca Duarte</b><b data-pessoa="I738">Francisco João</b><b data-pessoa="I739">Custódia Francisca</b><b data-pessoa="I740">Domingos Martins Correia</b><b data-pessoa="I741">Quitéria Correia</b><b data-pessoa="I742">João Martins Correia</b><b data-pessoa="I743">Maria de Jesus</b><b data-pessoa="I744">Francisco Martins Correia</b><b data-pessoa="I745">Rosa Francisca</b><b data-pessoa="I746">António Vaz</b><b data-pessoa="I747">Catarina Correia</b><b data-pessoa="I748">Francisco Martins Correia</b><b data-pessoa="I749">Maria Teresa Duarte Pias</b><b data-pessoa="I750">Manuel Martins Correia</b><b data-pessoa="I751">Custódia Vieira</b><b data-pessoa="I752">Jerónimo Vaz Dias</b><b data-pessoa="I753">Custódia Duarte de Macedo</b><b data-pessoa="I754">António Francisco Pereira</b><b data-pessoa="I755">Rosália Maria</b><b data-pessoa="I756">José de Sousa Machado</b><b data-pessoa="I757">Grácia Maria de Faria</b><b data-pessoa="I758">Manuel Ferreira Ramos</b><b data-pessoa="I759">Maria Francisca Ferreira</b><b data-pessoa="I760">Custódio de Azevedo</b><b data-pessoa="I761">Custódia Maria</b><b data-pessoa="I780">Vicente Gonçalves da Costa</b><b data-pessoa="I781">Maria Francisca</b><b data-pessoa="I782">Domingos Francisco Serra</b><b data-pessoa="I783">Maria Martins</b><b data-pessoa="I762">António de Matos Faria Barbosa</b><b data-pessoa="I763">António de Jesus</b><b data-pessoa="I764">Doroteia Luísa de Meireles e Sá</b><b data-pessoa="I765">Luís Veloso Pereira Barreto</b><b data-pessoa="I766">Joana Maria de Queirós</b><b data-pessoa="I767">António José de Meireles e Sá</b><b data-pessoa="I768">Maria Josefa de São Paio</b><b data-pessoa="I769">Lucinda Moreira dos Reis</b><b data-pessoa="I770">Antónia</b><b data-pessoa="I771">Félix</b><b data-pessoa="I772">José</b><b data-pessoa="I773">António José de Sá</b><b data-pessoa="I774">António de Meireles da Cunha</b><b data-pessoa="I775">Maria Teresa de Sá Pereira</b><b data-pessoa="I778">Domingos</b><b data-pessoa="I779">Ana</b><b data-pessoa="I784">Manuel</b><b data-pessoa="I785">Domingos Martins Correia</b><b data-pessoa="I786">Laura Teixeira da Silva</b><b data-pessoa="I787">Maria Lúcia</b><b data-pessoa="I788">Luís António</b><b data-pessoa="I810">Manuel Gonçalves da Costa</b><b data-pessoa="I811">Isabel Gonçalves</b><b data-pessoa="I812">Lourenço Manuel</b><b data-pessoa="I813">Maria Francisca Maia</b><b data-pessoa="I814">José Gonçalves</b><b data-pessoa="I815">Maria Francisca Maia</b><b data-pessoa="I816">Domingos Francisco Serra</b><b data-pessoa="I817">Joana Ferreira</b><b data-pessoa="I818">António Martins do Eirado</b><b data-pessoa="I819">Teresa Fernandes</b><b data-pessoa="I830">Gonçalves</b><b data-pessoa="I831">Joana Francisca</b><b data-pessoa="I832">Manuel Gonçalves</b><b data-pessoa="I833">Francisca Antónia</b><b data-pessoa="I834">Manuel Francisco Serra</b><b data-pessoa="I835">Maria Francisca</b><b data-pessoa="I836">Domingos Ferreira</b><b data-pessoa="I837">Maria André</b><b data-pessoa="I838">António Manuel</b><b data-pessoa="I839">Maria Francisca</b><b data-pessoa="I840">José Francisco</b><b data-pessoa="I841">Jerónima Rosa</b><b data-pessoa="I842">Custódio Francisco</b><b data-pessoa="I843">Maria Antónia</b><b data-pessoa="I844">Miguel Fernandes</b><b data-pessoa="I845">Inês Francisca</b><b data-pessoa="I846">Bento Martins Correia</b><b data-pessoa="I847">Rosa da Costa</b><b data-pessoa="I848">Caetano Francisco</b><b data-pessoa="I849">Andreza Francisca Fernandes</b><b data-pessoa="I850">Manuel José Ferreira</b><b data-pessoa="I851">Maria Josefa da Silva</b><b data-pessoa="I852">Ana</b><b data-pessoa="I853">José Maria da Silva</b><b data-pessoa="I854">Ana Luísa</b><b data-pessoa="I855">Esperança Maria</b><b data-pessoa="I856">António José Martins</b><b data-pessoa="I857">Maria Teresa</b><b data-pessoa="I1053">José Gonçalves Leitão</b><b data-pessoa="I1054">Rosa Maria</b><b data-pessoa="I1055">Cipriano José Leitão</b><b data-pessoa="I1056">Antónia Maria</b><b data-pessoa="I1057">Manuel de Oliveira</b><b data-pessoa="I1058">Mariana Martins da Costa</b><b data-pessoa="I1059">António José Leitão</b><b data-pessoa="I1060">Maria Leitão</b><b data-pessoa="I1061">João Gonçalves da Costa Meira</b><b data-pessoa="I1062">Joana Maria Pereira de Araújo</b><b data-pessoa="I1063">Manuel de Oliveira</b><b data-pessoa="I1064">Josefa Martins</b><b data-pessoa="I1065">Maria Martins</b><b data-pessoa="I1066">António Gonçalves</b><b data-pessoa="I1067">Ana Leitão</b><b data-pessoa="I1068">Francisco Gomes</b><b data-pessoa="I1069">Ana Leitão</b><b data-pessoa="I1070">Manuel António Meira</b><b data-pessoa="I1071">Maria Gonçalves</b><b data-pessoa="I1072">João Pereira de Araújo</b><b data-pessoa="I1073">Eufrásia Ferreira da Silva</b><b data-pessoa="I1074">Pedro Gonçalves</b><b data-pessoa="I1075">Ana Ribeira</b><b data-pessoa="I1076">Manuel Lopes</b><b data-pessoa="I1077">Ana Leitão</b><b data-pessoa="I1078">Manuel Martins</b><b data-pessoa="I1079">Maria Gomes</b><b data-pessoa="I1080">Eusébio Francisco de Melo</b><b data-pessoa="I1081">Joana Maria de Vilas Boas</b><b data-pessoa="I1082">Manuel Martins</b><b data-pessoa="I1083">Domingas Francisca</b><b data-pessoa="I1084">Domingos Lopes</b><b data-pessoa="I1085">Custódia Gomes</b><b data-pessoa="I1086">Domingos Lopes</b><b data-pessoa="I1087">Isabel Francisca</b><b data-pessoa="I1088">José Rodrigues</b><b data-pessoa="I1089">Jerónima de Miranda</b><b data-pessoa="I1090">João Francisco de Melo</b><b data-pessoa="I1091">Mariana Francisca</b><b data-pessoa="I1092">António Francisco</b><b data-pessoa="I1093">Maria de Vilas Boas</b><b data-pessoa="I1094">Francisco Martins</b><b data-pessoa="I1095">Maria Francisca</b><b data-pessoa="I1096">Domingos de Vilas Boas</b><b data-pessoa="I1097">Maria Rodrigues</b><b data-pessoa="I1213">António Gonçalves</b><b data-pessoa="I1214">Bernarda Tomé</b><b data-pessoa="I1215">João Francisco</b><b data-pessoa="I1216">Catarina Martins</b><b data-pessoa="I1217">António Gonçalves</b><b data-pessoa="I1218">Isabel Gonçalves</b><b data-pessoa="I1219">Domingos Tomé</b><b data-pessoa="I1220">Maria Velosa</b><b data-pessoa="I1221">Pedro Tomé</b><b data-pessoa="I1222">Maria Gonçalves</b><b data-pessoa="I1223">Manuel de Oliveira</b><b data-pessoa="I1224">Isabel Velosa</b><b data-pessoa="I1225">Custódio Francisco</b><b data-pessoa="I1226">Maria Domingues</b><b data-pessoa="I1227">Gonçalo Martins</b><b data-pessoa="I1228">Maria de Araújo</b><b data-pessoa="I1229">Manuel Gonçalves Pereira</b><b data-pessoa="I1230">Paula de Araújo</b><b data-pessoa="I1231">Manuel João</b><b data-pessoa="I1232">Ângela Ferreira</b><b data-pessoa="I1233">Manuel Borges</b><b data-pessoa="I1234">Francisca Gomes</b><b data-pessoa="I1235">Tomé Domingues</b><b data-pessoa="I1236">Maria Leitão</b><b data-pessoa="I1237">Bento Borges</b><b data-pessoa="I1238">Isabel</b><b data-pessoa="I1239">Francisco Gomes</b><b data-pessoa="I1240">Francisca de Medela</b><b data-pessoa="I1241">João Domingues</b><b data-pessoa="I1242">Maria</b><b data-pessoa="I1243">Gonçalo Domingues</b><b data-pessoa="I1244">Maria Leitão</b><b data-pessoa="I1245">Manuel</b><b data-pessoa="I1246">Domingas Gonçalves</b><b data-pessoa="I1247">António Álvares</b><b data-pessoa="I1248">Maria Ribeira</b><b data-pessoa="I858">José de Miranda</b><b data-pessoa="I859">Maria Pereira</b><b data-pessoa="I860">Francisco Domingues</b><b data-pessoa="I861">Ana Barbosa</b><b data-pessoa="I862">Manuel António Gomes</b><b data-pessoa="I863">Maria Ferreira de Araújo</b><b data-pessoa="I864">Manuel António</b><b data-pessoa="I865">Vitória Domingues</b><b data-pessoa="I866">Simão Álvares</b><b data-pessoa="I867">Domingas Oliveira</b><b data-pessoa="I868">António Francisco</b><b data-pessoa="I869">Graça Maria</b><b data-pessoa="I870">Francisco Martins</b><b data-pessoa="I871">Maria Antónia</b><b data-pessoa="I872">João Esteves</b><b data-pessoa="I873">Maria Francisca</b><b data-pessoa="I874">Domingos Francisco Dias</b><b data-pessoa="I875">Mécia Vaz</b><b data-pessoa="I876">André Duarte</b><b data-pessoa="I877">Ana de Macedo</b><b data-pessoa="I878">Francisco Gonçalves Picão</b><b data-pessoa="I879">Francisca Fernandes</b><b data-pessoa="I880">Manuel António Correia</b><b data-pessoa="I881">Maria Gonçalves</b><b data-pessoa="I882">José Vaz</b><b data-pessoa="I883">Maria Luís</b><b data-pessoa="I884">Bartolomeu Dias Correia</b><b data-pessoa="I885">Gregória Correia</b><b data-pessoa="I886">Bento Gonçalves</b><b data-pessoa="I887">Madalena Francisca</b><b data-pessoa="I888">João Veloso Pereira Barreto Correia Feijó</b><b data-pessoa="I889">José Mendes de Barros</b><b data-pessoa="I890">Domingos João Penteado</b><b data-pessoa="I891">Ana Gonçalves</b><b data-pessoa="I892">Domingos Afonso</b><b data-pessoa="I893">Maria Antónia</b><b data-pessoa="I894">Plácido de Moura</b><b data-pessoa="I895">Maria João</b><b data-pessoa="I896">Manuel de Miranda</b><b data-pessoa="I897">Domingas de Miranda</b><b data-pessoa="I898">Domingos Pereira</b><b data-pessoa="I899">Maria Francisca</b><b data-pessoa="I900">Domingos Afonso</b><b data-pessoa="I901">Isabel de Miranda</b><b data-pessoa="I902">Manuel Carvalho</b><b data-pessoa="I903">Francisca de Miranda</b><b data-pessoa="I904">António Domingues</b><b data-pessoa="I905">Margarida Francisca</b><b data-pessoa="I906">Manuel António</b><b data-pessoa="I907">Maria Francisca</b><b data-pessoa="I908">Manuel Gonçalves</b><b data-pessoa="I909">Ana Fernandes de Macedo</b><b data-pessoa="I910">João Gonçalves</b><b data-pessoa="I911">Vicência da Silva</b><b data-pessoa="I912">Francisco Nunes</b><b data-pessoa="I913">Francisca Gonçalves</b><b data-pessoa="I914">Próspero da Silva</b><b data-pessoa="I915">Joana Coelha Lopes</b><b data-pessoa="I916">Francisco de Faria</b><b data-pessoa="I917">Serafina Francisca</b><b data-pessoa="I918">Manuel Fernandes</b><b data-pessoa="I919">Teresa de Faria</b><b data-pessoa="I920">Manuel Francisco</b><b data-pessoa="I921">Ana da Cunha</b><b data-pessoa="I922">Manuel Ferreira</b><b data-pessoa="I923">Maria Francisca</b><b data-pessoa="I924">Custódio Pereira</b><b data-pessoa="I925">Isabel da Silva</b><b data-pessoa="I926">Manuel Gonçalves Leitão</b><b data-pessoa="I927">Maria Josefa</b><b data-pessoa="I928">António de Araújo</b><b data-pessoa="I929">Maria Luísa</b><b data-pessoa="I930">Manuel Domingues da Costa</b><b data-pessoa="I931">Maria Francisca</b><b data-pessoa="I932">António</b><b data-pessoa="I933">Josefa Pinheira</b><b data-pessoa="I934">António Francisco das Casas</b><b data-pessoa="I935">Maria Barbosa</b><b data-pessoa="I936">António Francisco</b><b data-pessoa="I937">Domingas da Silva</b><b data-pessoa="I938">Manuel António</b><b data-pessoa="I939">Marta Gonçalves</b><b data-pessoa="I940">António Afonso</b><b data-pessoa="I941">Catarina Gonçalves</b><b data-pessoa="I942">Duarte Gonçalves</b><b data-pessoa="I943">Maria Gonçalves</b><b data-pessoa="I944">Domingos Gonçalves</b><b data-pessoa="I945">Maria Gonçalves</b><b data-pessoa="I946">Domingos Martins</b><b data-pessoa="I947">Rufina Domingues</b><b data-pessoa="I948">Francisco Gonçalves</b><b data-pessoa="I949">Margarida Rodrigues</b><b data-pessoa="I950">Manuel Teixeira</b><b data-pessoa="I951">Bernarda Gomes</b><b data-pessoa="I952">Manuel de Sousa Carneiro</b><b data-pessoa="I953">Mariana Dias Nogueira</b><b data-pessoa="I954">Domingos Afonso</b><b data-pessoa="I955">Maria Gonçalves</b><b data-pessoa="I956">António de Miranda</b><b data-pessoa="I957">Gonçalves</b><b data-pessoa="I958">Manuel António</b><b data-pessoa="I959">Maria Francisca</b><b data-pessoa="I960">Manuel Afonso</b><b data-pessoa="I961">Ana Manuel</b><b data-pessoa="I962">Domingos Gonçalves</b><b data-pessoa="I963">Catarina Gonçalves</b><b data-pessoa="I964">Pedro Manuel</b><b data-pessoa="I965">Catarina Gonçalves</b><b data-pessoa="I966">Manuel de Sousa</b><b data-pessoa="I967">Bernarda Carneira</b><b data-pessoa="I968">Domingos Nogueira</b><b data-pessoa="I969">Catarina Dias</b><b data-pessoa="I970">Marcos Varela de Castro</b><b data-pessoa="I971">Vitória Rodrigues</b><b data-pessoa="I972">Bento Lopes de Araújo</b><b data-pessoa="I973">Maria Josefa de Sousa Malheiro</b><b data-pessoa="I974">Domingos Dias</b><b data-pessoa="I975">Custódia Antunes</b><b data-pessoa="I976">Francisco Rodrigues Lima</b><b data-pessoa="I977">Mariana de Sá Pereira</b><b data-pessoa="I978">Bartolomeu João</b><b data-pessoa="I979">Josefa Gonçalves</b><b data-pessoa="I980">João de Carvalho</b><b data-pessoa="I981">Josefa Martins</b><b data-pessoa="I982">João Falcão</b><b data-pessoa="I983">Isabel Manuel</b><b data-pessoa="I984">Mateus Martins</b><b data-pessoa="I985">Ana Gonçalves</b><b data-pessoa="I986">Domingos António Rebaldo</b><b data-pessoa="I987">Maria Gomes</b><b data-pessoa="I988">João António</b><b data-pessoa="I989">Maria Manuel</b><b data-pessoa="I990">Valentim Manuel</b><b data-pessoa="I991">Ana Maria</b><b data-pessoa="I992">José Fernandes</b><b data-pessoa="I993">Mariana Francisca</b><b data-pessoa="I994">Domingos de Sousa</b><b data-pessoa="I995">Joana Gonçalves</b><b data-pessoa="I996">Bernardino Carneiro</b><b data-pessoa="I997">Maria da Silva</b><b data-pessoa="I998">Cosme Nogueira</b><b data-pessoa="I999">Isabel da Costa</b><b data-pessoa="I1000">João Gonçalves</b><b data-pessoa="I1001">Maria Manuel</b><b data-pessoa="I1002">Benta Francisca</b><b data-pessoa="I1003">João António</b><b data-pessoa="I1004">Maria Rodrigues</b><b data-pessoa="I1005">João Pires Franco</b><b data-pessoa="I1006">Maria Gonçalves</b><b data-pessoa="I1007">João Rodrigues</b><b data-pessoa="I1008">Inês Pires</b><b data-pessoa="I1009">Manuel António</b><b data-pessoa="I1010">Ascensão Manuel</b><b data-pessoa="I1011">Manuel Gonçalves</b><b data-pessoa="I1012">Jerónima de Sá</b><b data-pessoa="I1013">Manuel de Sá</b><b data-pessoa="I1014">Isabel de Oliveira</b><b data-pessoa="I1015">Manuel Rodrigues</b><b data-pessoa="I1016">Inês Domingues</b><b data-pessoa="I1017">Manuel António</b><b data-pessoa="I1018">Domingas Gonçalves</b><b data-pessoa="I1019">Domingos Nogueira</b><b data-pessoa="I1020">Maria Francisca</b><b data-pessoa="I1021">António Nogueira</b><b data-pessoa="I1022">Maria Fernandes</b><b data-pessoa="I1023">Jerónimo Gonçalves</b><b data-pessoa="I1024">André Fernandes</b><b data-pessoa="I1025">Helena Pires</b><b data-pessoa="I1026">João Pires do Monte</b><b data-pessoa="I1027">António</b><b data-pessoa="I1028">Francisco Martins</b><b data-pessoa="I1029">Ana Manuel</b><b data-pessoa="I1030">António Manuel</b><b data-pessoa="I1031">Gonçalo Francisco</b><b data-pessoa="I1032">Isabel Gonçalves</b><b data-pessoa="I1033">Domingos da Cunha</b><b data-pessoa="I1034">Ana Gonçalves</b><b data-pessoa="I1035">Domingos Dinis</b><b data-pessoa="I1036">Ana da Cunha</b><b data-pessoa="I1037">Pedro Fernandes</b><b data-pessoa="I1038">Marta Gonçalves</b><b data-pessoa="I1039">João Lopes</b><b data-pessoa="I1040">Maria Coelha</b><b data-pessoa="I1041">Domingos Martins</b><b data-pessoa="I1042">Maria da Silva</b><b data-pessoa="I1043">João Pires</b><b data-pessoa="I1044">Maria Manuel</b><b data-pessoa="I1045">Manuel André</b><b data-pessoa="I1046">Maria Antónia</b><b data-pessoa="I1047">João António</b><b data-pessoa="I1048">Maria Antónia</b><b data-pessoa="I1049">Francisco Rodrigues</b><b data-pessoa="I1050">Isabel Gonçalves</b><b data-pessoa="I1051">Domingos Dias Quintas</b><b data-pessoa="I1052">Francisca Domingues</b><b data-pessoa="I1098">Paulo Moreira da Cunha</b><b data-pessoa="I1099">Jerónima de Meireles Barbosa</b><b data-pessoa="I1100">António Moreira</b><b data-pessoa="I1101">Francisca Vieira</b><b data-pessoa="I1102">Francisco Ferreira de Oliveira</b><b data-pessoa="I1103">Jerónima de Meireles Barbosa</b><b data-pessoa="I1104">Bento Gonçalves</b><b data-pessoa="I1105">Maria Pires</b><b data-pessoa="I1106">Domingos Francisco</b><b data-pessoa="I1107">Isabel Gonçalves</b><b data-pessoa="I1108">Domingos Francisco</b><b data-pessoa="I1109">Maria Antónia</b><b data-pessoa="I1110">Maria Antónia</b><b data-pessoa="I1111">António Gonçalves</b><b data-pessoa="I1112">Ana Francisca</b><b data-pessoa="I1113">Jerónimo de Sá</b><b data-pessoa="I1114">Maria Gonçalves</b><b data-pessoa="I1115">António Álvares da Costa</b><b data-pessoa="I1116">Angélica Machado</b><b data-pessoa="I1121">André João</b><b data-pessoa="I1122">Isabel Gonçalves</b><b data-pessoa="I1123">Miguel Pereira de Sá Sotomaior</b><b data-pessoa="I1124">Maria Fagundes do Lago</b><b data-pessoa="I1125">Jácome Soares Pereira</b><b data-pessoa="I1126">Mariana de Sá Sotomaior</b><b data-pessoa="I1127">Rui de Sá Sotomaior</b><b data-pessoa="I1128">Violante Pereira</b><b data-pessoa="I1129">Belchior de Sá Sotomaior</b><b data-pessoa="I1130">Inês Pereira</b><b data-pessoa="I1131">Rui de Sá Sotomaior</b><b data-pessoa="I1132">Margarida de Barros Bacelar</b><b data-pessoa="I1133">Afonso Vaz Bacelar</b><b data-pessoa="I1134">Maria Carmena de Castro</b><b data-pessoa="I1135">Jerónimo Vaz</b><b data-pessoa="I1136">Isabel Manuel</b><b data-pessoa="I1137">Pedro Gonçalves</b><b data-pessoa="I1138">Marta Francisca</b><b data-pessoa="I1139">Bartolomeu Dias</b><b data-pessoa="I1140">Francisca Dias</b><b data-pessoa="I1141">Manuel António</b><b data-pessoa="I1142">Maria Antónia</b><b data-pessoa="I1143">Manuel Gonçalves</b><b data-pessoa="I1144">Ângela Francisca</b><b data-pessoa="I1145">Gonçalo Fernandes</b><b data-pessoa="I1146">Jerónima Lopes</b><b data-pessoa="I1147">Rui de Sá</b><b data-pessoa="I1148">Leonor de Sá</b><b data-pessoa="I1149">João Teixeira</b><b data-pessoa="I1150">Rosa Ferreira</b><b data-pessoa="I1151">Bernardo Teixeira</b><b data-pessoa="I1152">Teresa Gomes</b><b data-pessoa="I1153">António Teixeira</b><b data-pessoa="I1154">Catarina de Oliveira</b><b data-pessoa="I1155">Bento Fernandes</b><b data-pessoa="I1156">Joana Gomes</b><b data-pessoa="I1157">Jorge Pereira</b><b data-pessoa="I1158">Isabel Pires Malheiro</b><b data-pessoa="I1159">Gonçalo Pires Cerqueira</b><b data-pessoa="I1160">Manuel Fernandes</b><b data-pessoa="I1161">Maria Carvalha</b><b data-pessoa="I1162">Agostinho João</b><b data-pessoa="I1163">Maria Correia</b><b data-pessoa="I1164">Jácome Soares Pereira</b><b data-pessoa="I1165">Senhorinha Gomes</b><b data-pessoa="I1166">Jorge de Abreu Pereira</b><b data-pessoa="I1167">Brites Malheiro</b><b data-pessoa="I1168">João Soares Pereira</b><b data-pessoa="I1169">Maria Carmena</b><b data-pessoa="I1170">Leonor Malheiro</b><b data-pessoa="I1171">Lopo Dias Malheiro</b><b data-pessoa="I1172">Diogo Afonso Malheiro</b><b data-pessoa="I1173">António Soares Pereira</b><b data-pessoa="I1174">Leonor Álvares da Rocha</b><b data-pessoa="I1175">Agostinho João</b><b data-pessoa="I1176">Ana Francisca</b><b data-pessoa="I1177">Gaspar Gomes</b><b data-pessoa="I1178">Domingas Francisca</b><b data-pessoa="I1179">Gaspar Gomes</b><b data-pessoa="I1180">Violante Correia</b><b data-pessoa="I1181">António Gomes</b><b data-pessoa="I1182">Maria Gonçalves</b><b data-pessoa="I1183">Francisco</b><b data-pessoa="I1184">Inês da Silva</b><b data-pessoa="I1185">Manuel Vaz</b><b data-pessoa="I1186">Isabel Francisca</b><b data-pessoa="I1187">Manuel Luís</b><b data-pessoa="I1188">Maria Martins</b><b data-pessoa="I1189">Francisco Gonçalves</b><b data-pessoa="I1190">Ana Gonçalves</b><b data-pessoa="I1191">João Gonçalves</b><b data-pessoa="I1192">Isabel Francisca</b><b data-pessoa="I1193">Manuel Francisco</b><b data-pessoa="I1194">Maria Francisca</b><b data-pessoa="I1195">Bernardo Martins do Vale</b><b data-pessoa="I1196">Domingas Francisca</b><b data-pessoa="I1197">Domingos Martins</b><b data-pessoa="I1198">Marta Serventa</b><b data-pessoa="I1199">Miguel Francisco</b><b data-pessoa="I1200">Jerónima Fernandes</b><b data-pessoa="I1201">Bento Francisco</b><b data-pessoa="I1202">Francisca Domingues</b><b data-pessoa="I1203">Domingos Luís</b><b data-pessoa="I1204">Maria Francisca</b><b data-pessoa="I1205">Bento Martins</b><b data-pessoa="I1206">Marta Francisca</b><b data-pessoa="I1207">Manuel Fernandes</b><b data-pessoa="I1208">Maria Martins</b><b data-pessoa="I1209">Francisco Domingues</b><b data-pessoa="I1210">Ana Francisca</b><b data-pessoa="I1211">Domingos Monteiro</b><b data-pessoa="I1212">Maria Manuel</b><b data-pessoa="I1249">Domingos Martins</b><b data-pessoa="I1250">Maria Francisca</b><b data-pessoa="I1251">Pascoal Francisco</b><b data-pessoa="I1252">Maria Martins</b><b data-pessoa="I1253">Francisco Belchior</b><b data-pessoa="I1254">Maria Luís</b><b data-pessoa="I1255">Domingos Manuel</b><b data-pessoa="I1256">Catarina Fernandes</b><b data-pessoa="I1257">João Gonçalves</b><b data-pessoa="I1258">Maria Vaz</b><b data-pessoa="I1259">Maria Vaz</b><b data-pessoa="I1260">Domingos Francisco</b><b data-pessoa="I1261">Marta Domingues</b><b data-pessoa="I1262">Miguel Martins</b><b data-pessoa="I1263">Maria Luís</b></div></details><p class="ajuda">Os ícones mostram ascendentes, descendentes e freguesias. Na árvore, o ícone <span class="legenda-vias" role="img" aria-label="de dois ramos que voltam a unir-se"></span> indica quantos antepassados se repetem. Na lista, indica por quantas vias se chega à pessoa. Seleciona o ícone para ver os percursos. «Ficha do casal» abre os dois ramos no mapa.<span class="legenda-incerteza">Incerteza na ascendência de Sofia e Pedro</span></p>
 <div class="atalhos"><a href="pesquisa-ramos.html">Pesquisa por ramo</a><a href="pesquisa-familia.html">Registos históricos</a><a href="#alfena">Alfena · 1798</a><a href="#fontes">Fontes e pesquisa</a></div>
 </div>
 
-<nav><a href="pesquisa-ramos.html">Pesquisa por ramo</a><a href="#armindo">Família de Armindo</a><a href="#conceicao">Família de Conceição</a><a href="#constantino">Família de Constantino</a><a href="#outiz">Minhotães e Outiz</a><a href="#alfena">Casamento em Alfena</a><a href="#teresa">Família de Teresa</a><a href="#navais">Família de Luzia</a><a href="#fontes">Fontes e pesquisa</a></nav><div aria-label="Árvore de Artur, dos avós aos filhos" class="tree"><div class="branch"><div class="pair"><div class="person"><small>Avô paterno</small><b data-pessoa="I4">Armindo Rodrigues Leitão</b><span class="place">Negreiros · 1918–1995<br/><a class="jump" href="#armindo">Ver ascendência ↓</a></span></div><div class="person"><small>Avó paterna</small><b data-pessoa="I5">Maria da Conceição Faria Moreira</b><span class="place">Chorente · 1920–2004<br/><a class="jump" href="#conceicao">Ver ascendência ↓</a></span></div></div>
+<nav><a href="#pais-artur">Família de Artur</a><a href="#sara">Família de Sara</a><a href="pesquisa-ramos.html">Pesquisa por ramo</a><a href="#armindo">Família de Armindo</a><a href="#conceicao">Família de Conceição</a><a href="#constantino">Família de Constantino</a><a href="#outiz">Minhotães e Outiz</a><a href="#alfena">Casamento em Alfena</a><a href="#teresa">Família de Teresa</a><a href="#navais">Família de Luzia</a><a href="#fontes">Fontes e pesquisa</a></nav><!-- familia:completa --><div class="tree familia-completa" aria-label="Avós, pais, Sofia e Pedro">
+<div class="branch"><div class="pair"><div class="person"><small>Avô paterno</small><b data-pessoa="I2">Laurindo Faria Rodrigues</b><span class="place">1944</span></div><div class="person"><small>Avó paterna</small><b data-pessoa="I3">Luzia Alves da Costa Pereira</b><span class="place">1945</span></div></div>
+<div class="bridge dated-row" data-uniao="F1"><a aria-label="Casamento em 1970" class="wed" href="#fontes" title="Casamento em 1970">Casamento · <time datetime="1970">1970</time><span></span></a></div>
+<div class="person parent" id="artur"><small>Pai</small><b data-pessoa="I1">Artur Jorge Pereira Rodrigues</b><span class="place">1971</span></div></div>
+<div class="branch"><div class="pair"><div class="person"><small>Avô materno</small><b data-pessoa="I70">Augusto Araújo Machado</b><span class="place">1938</span></div><div class="person"><small>Avó materna</small><b data-pessoa="I77">Ana Baptista Barbosa</b><span class="place">07/07/1942 – 26/03/1978</span></div></div>
+<div class="bridge dated-row" data-uniao="F27"><a aria-label="Casamento em 1968" class="wed" href="#fontes" title="Casamento em 1968">Casamento · <time datetime="1968">1968</time><span></span></a></div>
+<div class="person parent"><small>Mãe</small><b data-pessoa="I24">Sara Cristina Barbosa Machado</b><span class="place">1973</span></div></div>
+<!-- familia:uniao --><div class="bridge dated-row" data-family="F12"><a aria-label="Casamento em 1998" class="wed" href="#fontes" title="Casamento em 1998">Casamento · <time datetime="1998">1998</time><span></span></a></div>
+<div aria-hidden="true" class="siblings"></div>
+<div class="person child"><small>Irmã</small><b data-pessoa="I25">Sofia Machado Rodrigues</b><span class="place">2002</span></div>
+<div class="person child"><small>Irmão</small><b data-pessoa="I26">Pedro Machado Rodrigues</b><span class="place">2004</span></div>
+</div><section class="group" id="pais-artur"><small>Ramo paterno</small><h2>Ascendência de Artur Jorge Pereira Rodrigues</h2><div aria-label="Pais e avós de Artur" class="tree"><div class="branch"><div class="pair"><div class="person"><small>Avô paterno</small><b data-pessoa="I4">Armindo Rodrigues Leitão</b><span class="place">Negreiros · 1918–1995<br/><a class="jump" href="#armindo">Ver ascendência ↓</a></span></div><div class="person"><small>Avó paterna</small><b data-pessoa="I5">Maria da Conceição Faria Moreira</b><span class="place">Chorente · 1920–2004<br/><a class="jump" href="#conceicao">Ver ascendência ↓</a></span></div></div>
 <div class="bridge dated-row" data-family="F2"><a aria-label="Casamento a 29 de abril de 1942 em Chorente. Ver averbamento no nascimento de Armindo" class="wed" href="https://pesquisa.adb.uminho.pt/viewer/descriptions/1679931/1346072?objectType=DisseminationURL" title="29 de abril de 1942 · Chorente">Casamento · <time datetime="1942-04-29">29/04/1942</time><span>Chorente, Barcelos</span></a></div>
 <div class="person parent"><small>Pai</small><b data-pessoa="I2">Laurindo Faria Rodrigues</b><span class="place">1944</span></div></div><div class="branch"><div class="pair"><div class="person"><small>Avô materno</small><b data-pessoa="I6">José da Costa Pereira</b><span class="place">Navais · 14/10/1916 – 1996<br/><a class="jump" href="#navais">Informação familiar ↓</a></span></div><div class="person"><small>Avó materna</small><b data-pessoa="I7">Franquelina Alves Carreira</b><span class="place">Navais · 17/09/1919 – 1992<br/><a class="jump" href="#navais">Informação familiar ↓</a></span></div></div>
 <div class="bridge dated-row" data-family="F3"><a class="wed" href="#navais" title="Local indicado por Artur. Data por confirmar. Pesquisa de 1938 a 1945."><time>Navais</time><span>Início dos anos 1940? · Família</span></a></div>
 <div class="person parent"><small>Mãe</small><b data-pessoa="I3">Luzia Alves da Costa Pereira</b><span class="place">1945</span></div></div>
 <div class="bridge dated-row" data-family="F1"><a aria-label="Casamento em 1970" class="wed" href="#fontes" title="Casamento em 1970">Casamento · <time datetime="1970">1970</time><span></span></a></div>
-<div class="person couple" id="artur"><small>Filho</small><b data-pessoa="I1">Artur Jorge Pereira Rodrigues</b><span class="place">1971</span></div>
-<div class="person couple"><small>Mulher de Artur</small><b data-pessoa="I24">Sara Cristina Barbosa Machado</b><span class="place">1973</span></div>
-<div class="bridge dated-row" data-family="F12"><a aria-label="Casamento em 1998" class="wed" href="#fontes" title="Casamento em 1998">Casamento · <time datetime="1998">1998</time><span></span></a></div>
-<div aria-hidden="true" class="siblings"></div>
-<div class="person child"><small>Filha</small><b data-pessoa="I25">Sofia Machado Rodrigues</b><span class="place">2002</span></div>
-<div class="person child"><small>Filho</small><b data-pessoa="I26">Pedro Machado Rodrigues</b><span class="place">2004</span></div>
-</div><p class="center">Armindo e Maria da Conceição casaram na igreja paroquial de <strong>Chorente, Barcelos</strong>, a <strong>29 de abril de 1942</strong>. Os dois assentos de nascimento remetem para o <a href="https://pesquisa.adb.uminho.pt/viewer/descriptions/1680306/1215225?objectType=DisseminationURL">n.º 115 do livro 1, transcrito a 30 de abril</a>.</p><section class="group" id="armindo"><small>Ramo paterno · Avô de Artur</small><h2>Ascendência de Armindo</h2><div aria-label="Ascendência de Armindo" class="tree"><div class="branch"><div class="pair"><div class="person"><small>Trisavô</small><b data-pessoa="I12">José Rodrigues</b></div><div class="person"><small>Trisavó</small><b data-pessoa="I13">Clementina da Silva</b></div></div>
+<div class="person root"><small>Filho</small><b data-pessoa="I1">Artur Jorge Pereira Rodrigues</b><span class="place">1971</span></div></div><p class="center">Armindo e Maria da Conceição casaram na igreja paroquial de <strong>Chorente, Barcelos</strong>, a <strong>29 de abril de 1942</strong>. Os dois assentos de nascimento remetem para o <a href="https://pesquisa.adb.uminho.pt/viewer/descriptions/1680306/1215225?objectType=DisseminationURL">n.º 115 do livro 1, transcrito a 30 de abril</a>.</p></section><section class="group" id="armindo"><small>Ramo paterno · Avô de Artur</small><h2>Ascendência de Armindo</h2><div aria-label="Ascendência de Armindo" class="tree"><div class="branch"><div class="pair"><div class="person"><small>Trisavô</small><b data-pessoa="I12">José Rodrigues</b></div><div class="person"><small>Trisavó</small><b data-pessoa="I13">Clementina da Silva</b></div></div>
 <div class="bridge" data-family="F6"><span class="unknown">Casamento por confirmar</span></div>
 <div class="person parent"><small>Bisavô</small><b data-pessoa="I8">Luís José Rodrigues</b><span class="place">Carvalhas, Barcelos</span></div></div><div class="branch"><div class="pair"><div class="person"><small>Trisavô</small><b data-pessoa="I14">António José da Silva</b></div><div class="person"><small>Trisavó</small><b data-pessoa="I15">Maria Luísa Leitão</b></div></div>
 <div class="bridge" data-family="F7"><span class="unknown">Casamento por confirmar</span></div>
@@ -2656,13 +2860,13 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.*/
 </article>
 </div>
 </section>
-<footer><span>Árvore de Artur Jorge Pereira Rodrigues · Edição pública</span><a href="#compacta" id="regressar">↩ Vista compacta</a><a class="jump" href="#inicio">Voltar ao início ↑</a></footer></main>
+<footer><span>Sofia e Pedro Machado Rodrigues · Edição pública</span><a href="#compacta" id="regressar">↩ Vista compacta</a><a class="jump" href="#inicio">Voltar ao início ↑</a></footer></main>
 <script>
 (() => {
   // Ler a árvore integral para partilhar os nomes, as datas e as fontes entre as vistas.
   const one = (selector, root=document) => root.querySelector(selector);
   const all = (selector, root=document) => [...root.querySelectorAll(selector)];
-  const direct = one('main > .tree');
+  const direct = one('#pais-artur .tree');
   const explorer = one('#explorar');
   const rings = '<svg aria-hidden="true" viewBox="0 0 28 18" width="21" height="14" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="9" cy="9" r="7"/><circle cx="19" cy="9" r="7"/></svg>';
   const marriage = (id,hero=false) => {
@@ -2680,13 +2884,6 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.*/
     return '<span>'+one('small',person).outerHTML+one('b',person).outerHTML+
       (info?'<span class="sub">'+info+'</span>':'')+'</span>';
   };
-  const [artur,sara] = all('.couple',direct);
-  one('.nucleo',explorer).innerHTML = '<div class="uniao"><span><small>Pessoa de referência</small>'+one('b',artur).outerHTML+'<span class="sub">1971</span></span>'+
-    marriage('F12',true)+entry(sara)+'</div><div class="linhas"></div>'+
-    all('.child',direct).map(p=>'<div class="descendente">'+entry(p)+'</div>').join('');
-  const union = one('.uniaoPais',explorer);
-  union.innerHTML = rings+'<a href="#fontes">Casamento dos pais · '+one('[data-family="F1"] time').textContent+'</a>';
-
   // Cada família aponta para a família dos pais de cada cônjuge, na ordem da vista integral.
   const relatives = {
     F1:['F2','F3'], F2:['F4','F5'], F4:['F6','F7'], F5:['F8','F9'],
@@ -2736,16 +2933,6 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.*/
       '</ul>'+extra+'</div></details>';
   }
   one('.ascendentes',explorer).innerHTML=[0,1].map(i=>'<div class="lado">'+render('F1',i)+'</div>').join('');
-  const nodes=all('details',explorer);
-  function controls(){
-    one('#abrir').disabled=nodes.every(el=>el.open);
-    one('#fechar').disabled=nodes.every(el=>!el.open);
-  }
-  for(const node of nodes)node.addEventListener('toggle',controls);
-  function changeAll(open){nodes.forEach(el=>el.open=open);controls()}
-  one('#abrir').onclick=()=>changeAll(true);
-  one('#fechar').onclick=()=>changeAll(false);
-  controls();
   const html=document.documentElement;
   let previous=null;
   function showView(){
@@ -3440,11 +3627,12 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.*/
     lista.scrollTop=0;
     dialog.scrollTop=0;
   }
-  function atalhosParentesco(nome){
+  const irmaos=['I25','I26'];
+  function atalhosParentesco(nome,via){
     const id=nome.dataset.pessoa, p=pessoas[id];
     const par=document.createElement('span');
     par.className='atalhos-ficha';
-    const asc=resumos.get('I1')?.porId.get(id)||resumos.get('I24')?.porId.get(id);
+    const asc=via||resumos.get(irmaos[0]).porId.get(id);
     if(asc?.incerteza){
       const marca=criar('span',par,'','marca-arvore');
       marcaIncerteza(marca,asc.incerteza,true);
@@ -3494,7 +3682,8 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.*/
         dialog.showModal();
       };
     }
-    if(nome.matches('a'))nome.after(par);
+    if(via)nome.parentElement.append(par);
+    else if(nome.matches('a'))nome.after(par);
     else nome.append(par);
     return par.querySelector('.ver-asc');
   }
@@ -3580,17 +3769,8 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.*/
     b.onclick=()=>abrirCasal(k);
   }
   document.addEventListener('ficha-casal',e=>abrirCasal(e.detail.familia));
-  const enlaceFicha=document.querySelector('#explorar .uniao .enlace');
-  if(enlaceFicha){
-    const centro=document.createElement('div');
-    centro.className='enlace';
-    enlaceFicha.replaceWith(centro);
-    enlaceFicha.classList.remove('enlace');
-    centro.append(enlaceFicha);
-    acessoCasal(centro,'F12');
-  }
   for(const linha of document.querySelectorAll('#explorar .evento')){
-    const k=linha.matches('.uniaoPais')?'F1':linha.closest('[data-ramo]')?.dataset.ramo;
+    const k=linha.closest('[data-ramo]')?.dataset.ramo;
     if(familias[k]?.pais.length===2)acessoCasal(linha,k);
   }
   function prepararFicha(){
@@ -3869,6 +4049,169 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.*/
     atual={id,filtro:-1,vista};
     desenhar();dialog.showModal();
   });
+  /* familia:inicio */
+  // Os irmãos partilham a filiação. Percorrer cada ramo uma vez, conservando
+  // a primeira incerteza de cada percurso, mesmo quando o antepassado se repete.
+  const familiaRaiz=pessoas[irmaos[0]].familia;
+  const progenitores=familias[familiaRaiz].pais;
+  (()=>{
+    const inicio=get('explorar'), ramos=get('familia-ramos');
+    const resumo=resumos.get(irmaos[0]);
+    get('familia-total').textContent=resumo.total+' ascendentes · '+resumo.geracoes.length+' gerações anteriores';
+    const abrirFicha=id=>document.dispatchEvent(new CustomEvent('ficha-mapa',{detail:{id,vista:'vida'}}));
+    function rotulo(id){
+      const p=pessoas[id];
+      const vida=[p.nascimento || (p.batismo && 'Bat. '+p.batismo),p.obito && '† '+p.obito.split(' · ')[0]];
+      return [...vida,p.local?.split(',')[0]].filter(Boolean).join(' · ');
+    }
+    function ficha(pai,via){
+      const {id}=via, p=pessoas[id];
+      const b=criar('button',pai,p.nome,'familia-nome');
+      b.dataset.pessoa=id;
+      b.setAttribute('aria-haspopup','dialog');
+      b.title='Abrir ficha de '+p.nome;
+      b.onclick=()=>abrirFicha(id);
+      const sub=rotulo(id);
+      if(sub)criar('span',pai,sub,'sub');
+      atalhosParentesco(b,via);
+    }
+    function casal(pai,k){
+      const familia=familias[k];
+      const data=familia.casamento;
+      if(familia.pais.length!==2)return;
+      const linha=criar('div',pai,'','familia-casal');
+      const fonte=document.querySelector('[data-family="'+k+'"] .wed');
+      if(fonte){
+        const a=criar('a',linha);
+        a.href=fonte.getAttribute('href');
+        a.title=fonte.title;
+        a.textContent=k==='F3'?'Navais · Início dos anos 1940?':
+          [fonte.querySelector('time')?.textContent,fonte.querySelector('span')?.textContent].filter(Boolean).join(' · ') || data;
+        if(/provável/i.test(data||'') && !/provável/i.test(a.textContent))a.textContent=data;
+        if(/provável/i.test(fonte.title) && !/provável/i.test(a.textContent))a.textContent+=' · Provável';
+      }else if(data)criar('span',linha,data);
+      acessoCasal(linha,k);
+    }
+    const cabeca=inicio.querySelector('.familia-raiz');
+    for(const id of irmaos)ficha(criar('div',cabeca,'','familia-irmao'),{id});
+    casal(inicio.querySelector('.familia-uniao'),familiaRaiz);
+
+    let emLote=true;
+    function pessoa(pai,via,g,lado){
+      const id=via.id,k=pessoas[id].familia;
+      const item=criar('div',pai,'','familia-no');
+      const topo=criar('div',item,'','familia-linha');
+      const caixa=criar('div',topo);
+      const grau=g===1?(lado?'Mãe · Ramo materno':'Pai · Ramo paterno'):
+        g===2?(lado?'Avó':'Avô'):(nomes[g-1]||g+'.ª geração');
+      criar('small',caixa,grau);
+      ficha(caixa,via);
+      if(!familias[k]?.pais.length)return;
+      const abrir=criar('button',topo,'','familia-abrir');
+      abrir.dataset.geracao=g;
+      const filhos=criar('div',item,'','familia-lista');
+      filhos.hidden=true;
+      abrir.onclick=()=>{
+        if(!filhos.childElementCount){
+          if(g===1)criar('small',filhos,lado?'Avós maternos':'Avós paternos','familia-avos');
+          casal(filhos,k);
+          const pais=familias[k].pais;
+          pais.forEach((ref,i)=>{
+            const origem=via.origem||(ligacaoIncerta(via,ref)?id:null);
+            const asc={id:ref,origem,viaJosefa:id==='I17'};
+            asc.incerteza=tipoIncerteza(asc,id);
+            pessoa(filhos,asc,g+1,i);
+          });
+        }
+        filhos.hidden=!filhos.hidden;
+        estado();
+        if(!emLote)controlos();
+      };
+      function estado(){
+        abrir.setAttribute('aria-expanded',String(!filhos.hidden));
+        abrir.textContent=filhos.hidden?'+':'−';
+        abrir.title=(filhos.hidden?'Mostrar':'Ocultar')+' ascendência de '+pessoas[id].nome;
+        abrir.setAttribute('aria-label',abrir.title);
+      }
+      estado();
+      if(g===1)abrir.click();
+    }
+    const mais=get('abrir'),menos=get('fechar'),limite=get('familia-limite');
+    const maximo=resumo.geracoes.length;
+    limite.add(new Option('Ramos escolhidos',''));
+    limite.options[0].disabled=true;
+    for(let g=1;g<=maximo;g++){
+      const titulo=g===1?'Só os pais':g===maximo?'Todas as gerações':
+        nomes[g-1]?'Até aos '+nomes[g-1].toLowerCase():'Até à '+g+'.ª geração';
+      limite.add(new Option(titulo,g));
+    }
+    const visiveis=()=>[...ramos.querySelectorAll('.familia-abrir')].filter(b=>!b.closest('[hidden]'));
+    function controlos(){
+      const botoes=visiveis();
+      const abertos=botoes.filter(b=>b.getAttribute('aria-expanded')==='true');
+      const fechados=botoes.filter(b=>b.getAttribute('aria-expanded')==='false');
+      mais.disabled=!fechados.length;
+      menos.disabled=!abertos.length;
+      const ultimo=Math.max(0,...abertos.map(b=>Number(b.dataset.geracao)));
+      const primeiro=Math.min(maximo,...fechados.map(b=>Number(b.dataset.geracao)));
+      limite.value=ultimo<primeiro?String(ultimo+1):'';
+    }
+    progenitores.forEach((id,i)=>pessoa(ramos,{id},1,i));
+    emLote=false;
+    controlos();
+    function ajustar(acao){
+      emLote=true;
+      try{acao()}finally{emLote=false;controlos()}
+    }
+    function passo(abrir){
+      const alvos=visiveis().filter(b=>b.getAttribute('aria-expanded')===String(!abrir));
+      const g=(abrir?Math.min:Math.max)(...alvos.map(b=>Number(b.dataset.geracao)));
+      for(const b of alvos)if(Number(b.dataset.geracao)===g)b.click();
+    }
+    mais.onclick=()=>ajustar(()=>passo(true));
+    menos.onclick=()=>ajustar(()=>passo(false));
+    limite.onchange=()=>ajustar(()=>{
+      const nivel=Number(limite.value);
+      // A coleção é viva. Ao abrir um ramo, os botões novos entram na visita.
+      for(const b of ramos.getElementsByClassName('familia-abrir')){
+        if((Number(b.dataset.geracao)<nivel)!==(b.getAttribute('aria-expanded')==='true'))b.click();
+      }
+    });
+
+    const busca=get('familia-busca'), lista=get('familia-resultados');
+    const limpar=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+    const indice=Object.keys(pessoas).filter(id=>pessoas[id].nome!=='Privado')
+      .map(id=>({id,nome:limpar([pessoas[id].nome,...(pessoas[id].variantes||[])].join(' '))})).sort((a,b)=>a.nome.localeCompare(b.nome,'pt'));
+    function procurar(){
+      const q=limpar(busca.value);
+      lista.replaceChildren();
+      lista.hidden=!q;
+      if(!q)return;
+      const termos=q.split(/\s+/);
+      const encontrados=indice.filter(p=>termos.every(t=>p.nome.includes(t)));
+      encontrados.sort((a,b)=>Number(b.nome.startsWith(q))-Number(a.nome.startsWith(q)));
+      criar('span',lista,encontrados.length===1?'1 pessoa':encontrados.length+' pessoas');
+      for(const {id} of encontrados){
+        const b=criar('button',lista,pessoas[id].nome);
+        const detalhes=[rotulo(id),familias[pessoas[id].familia]?.pais.map(p=>pessoas[p].nome).join(' e ')].filter(Boolean);
+        if(detalhes.length)criar('span',b,detalhes.join(' · '),'sub');
+        b.onclick=()=>{busca.focus();lista.hidden=true;abrirFicha(id)};
+      }
+    }
+    busca.oninput=busca.onclick=procurar;
+    busca.parentElement.onkeydown=e=>{
+      if(e.key==='Escape'){lista.hidden=true;busca.focus();e.preventDefault()}
+      if(lista.hidden)return;
+      if(e.key==='Enter'&&e.target===busca)lista.querySelector('button')?.click();
+      if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+        e.preventDefault();
+        const botoes=[busca,...lista.querySelectorAll('button')];
+        botoes[(botoes.indexOf(e.target)+(e.key==='ArrowDown'?1:-1)+botoes.length)%botoes.length].focus();
+      }
+    };
+    busca.parentElement.onfocusout=e=>{if(!busca.parentElement.contains(e.relatedTarget))lista.hidden=true};
+  })();
+/* familia:fim */
   /* ascendente:inicio */
   // Aqui cada lugar pertence a um percurso, mesmo quando o antepassado se repete.
   function lugaresAscendentes(raiz, limite, soMae){
@@ -3950,8 +4293,10 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.*/
       return b;
     };
     const estado=l=>l.id?l.tipo||'registado':'vazio';
-    const nome=l=>pessoas[l.id].nome;
+    const conjunto=irmaos.map(id=>pessoas[id].nome.split(' ')[0]).join(' e ');
+    const nome=l=>l.conjunto?conjunto:pessoas[l.id].nome;
     const curto=l=>{
+      if(l.conjunto)return conjunto;
       const partes=nome(l).split(' ');
       return partes.length>2?partes[0]+' '+partes.at(-1):nome(l);
     };
@@ -3961,7 +4306,10 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.*/
       for(let p=l;p;p=p.filho)via.unshift(titulo(p));
       return via.join(' → ');
     };
-    const historicoRamos=[[{id:'I1'}]];
+    // A raiz comum percorre a mesma família uma só vez. Os dois irmãos
+    // têm botões próprios, sem duplicar os lugares dos pais ou dos avós.
+    const partida=id=>id==='ambos'?{id:irmaos[0],conjunto:true}:{id};
+    const historicoRamos=[[partida('ambos')]];
     const raiz=()=>historicoRamos.at(-1)[0];
     const largura=()=>innerWidth>=1060?5:innerWidth>=630?4:3;
     let automatico=true;
@@ -3973,9 +4321,9 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.*/
         if(location.hash==='#ascendente')renderizar();
       }
     });
-    for(const id of ['I1','I24']){
-      const b=botao(get('aa-raizes'),pessoas[id].nome.split(' ')[0],()=>{
-        historicoRamos.splice(0,historicoRamos.length,[{id}]);
+    for(const id of ['ambos',...irmaos,...progenitores]){
+      const b=botao(get('aa-raizes'),id==='ambos'?conjunto:pessoas[id].nome.split(' ')[0],()=>{
+        historicoRamos.splice(0,historicoRamos.length,[partida(id)]);
         renderizar();
       });
       b.dataset.raiz=id;
@@ -4099,7 +4447,8 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.*/
     function renderizar(){
       const caminho=get('aa-caminho');
       caminho.replaceChildren();
-      for(const b of get('aa-raizes').children)b.setAttribute('aria-pressed',String(b.dataset.raiz===historicoRamos[0][0].id));
+      const inicial=historicoRamos[0][0];
+      for(const b of get('aa-raizes').children)b.setAttribute('aria-pressed',String(b.dataset.raiz===(inicial.conjunto?'ambos':inicial.id)));
       if(historicoRamos.length>1){
         historicoRamos.forEach(([l],i)=>{
           if(i)caminho.append(' › ');
@@ -4115,6 +4464,14 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.*/
       grafo=grafoAscendente(historicoRamos.at(-1),limite,soMae);
       const {linhas,lugares:posicoes,total}=grafo;
       const partilha=linhas.some((fila,g)=>fila.length<posicoes[g].length);
+      if(raiz().conjunto){
+        const inicio=linhas[0][0];
+        inicio.vias=[{id:irmaos[0]}];
+        const segundo={...inicio,id:irmaos[1],vias:[{id:irmaos[1]}],indice:1};
+        linhas[0].push(segundo);
+        grafo.unioes.find(u=>u.filhos.includes(inicio)).filhos.push(segundo);
+      }
+      folha.classList.toggle('aa-irmaos',!!raiz().conjunto);
       folha.replaceChildren();
       folha.dataset.niveis=limite;
       folha.classList.toggle('aa-grafo',partilha);
@@ -4175,7 +4532,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.*/
         (folha.querySelector('.aa-mista')?' O sinal ± indica estados diferentes.':'');
       desenharLigacoes();
       const janela=get('aa-janela');
-      janela.scrollLeft=0;
+      janela.scrollLeft=(janela.scrollWidth-janela.clientWidth)/2;
     }
     function mostrar(){if(location.hash==='#ascendente')renderizar()}
     window.addEventListener('hashchange',mostrar);
