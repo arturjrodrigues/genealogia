@@ -609,8 +609,111 @@ main>.center{margin-bottom:0}
 :is(#silva1735,#silva1704,#silva1672,#silva1607) .person{min-height:60px;padding:4px}
 :is(#silva1735,#silva1704,#silva1672,#silva1607) .evidence{margin:4px auto;font-size:12px;line-height:1.2}
 :is(#silva1735,#silva1704,#silva1672,#silva1607) .note{margin-bottom:10px}
-}</style><header><div><h1>Árvore genealógica</h1><small id="familia-total">Sofia e Pedro Machado Rodrigues</small></div><div aria-label="Vista da árvore" id="modos" role="navigation"><a href="#compacta">Compacta</a><a href="#ascendente">Ascendência</a><a href="#inicio">Completa</a><a href="#mapa">Mapa</a><a href="#parentesco">Parentesco</a></div>
+}</style><header><div><h1>Árvore genealógica</h1><small id="familia-total">Sofia e Pedro Machado Rodrigues</small></div><div aria-label="Vista da árvore" id="modos" role="navigation"><a href="#compacta">Compacta</a><a href="#ascendente">Ascendência</a><a href="#bermudo-ii">Linha até Bermudo II</a><a href="#inicio">Completa</a><a href="#mapa">Mapa</a><a href="#parentesco">Parentesco</a></div>
 <button onclick="window.print()" title="Imprimir a árvore completa"><svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-width="1.6" viewBox="0 0 20 20" width="16"><path d="M5 6V2h10v4M5 15H2V6h16v9h-3M5 11h10v7H5zM14 8.5h2"></path></svg>Imprimir</button></header>
+<!-- linha-regia:inicio -->
+<style>
+  #bermudo-ii{display:none}
+  @media screen{
+    .vista-linha-regia :is(#explorar,header>button,.nota-publica){display:none}
+    .vista-linha-regia #bermudo-ii{display:block}
+    #bermudo-ii{padding-top:18px;font:14px/1.5 system-ui,sans-serif}
+    #bermudo-ii h2{margin:0 0 8px;font:clamp(23px,3vw,32px)/1.2 Georgia,serif}
+    #bermudo-ii .lr-intro{max-width:72ch;margin:0 0 16px}
+    #bermudo-ii .lr-quadro{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fffefa}
+    #bermudo-ii table{border-collapse:collapse;table-layout:fixed;width:100%;margin:0}
+    #bermudo-ii :is(th,td){padding:9px 14px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+    #bermudo-ii thead{background:#e8eee7;color:var(--ink)}
+    #bermudo-ii thead th:first-child{width:7ch}
+    #bermudo-ii thead th:nth-child(2){width:43%}
+    #bermudo-ii tbody tr{border-top:1px solid var(--line)}
+    #bermudo-ii tbody tr:nth-child(even){background:#f8f8f1}
+    #bermudo-ii tbody tr:last-child{background:#e8eee7}
+    #bermudo-ii :is(.lr-grau,.lr-anos){color:var(--muted);font-variant-numeric:tabular-nums}
+    #bermudo-ii .lr-grau{text-align:center}
+    #bermudo-ii .lr-anos{display:block;font-size:.92em;font-weight:400}
+    #bermudo-ii .lr-anos + .lr-ficha{margin-top:5px}
+    #bermudo-ii .lr-ficha{padding:0;border:0;border-radius:0;background:transparent;color:var(--ink);
+      font:600 1em/1.45 system-ui;text-align:left;text-decoration:underline;text-underline-offset:3px}
+    #bermudo-ii .lr-ficha:hover{color:#176452}
+    #bermudo-ii .lr-estado{display:block;color:#285d4f;font-size:.92em}
+    #bermudo-ii :is(.lr-provavel,.lr-muito-provavel,.lr-indireta){color:#8b451b}
+    #bermudo-ii details,#bermudo-ii .lr-fontes{margin:14px 0;padding:12px 15px;border:1px solid var(--line);border-radius:12px}
+    #bermudo-ii summary{cursor:pointer;font-weight:600}
+    #bermudo-ii :is(ul,ol){padding-left:22px;margin:6px 0}
+    #bermudo-ii li + li{margin-top:5px}
+    #bermudo-ii h3{margin:0;font:600 14px/1.5 system-ui}
+    @media(max-width:600px){
+      #bermudo-ii{font-size:13px}
+      #bermudo-ii :is(th,td){padding:8px 6px}
+      #bermudo-ii thead th:first-child{width:5ch}
+    }
+  }
+</style>
+<section id="bermudo-ii" aria-labelledby="lr-titulo">
+  <h2 id="lr-titulo">De Sofia e Pedro a Bermudo II de Leão</h2>
+  <p class="lr-intro" id="lr-intro">A linha materna passa por Sara e tem 34 gerações até Bermudo II. Cada estatuto refere-se à filiação da pessoa da linha anterior. As ligações prováveis deixam a descendência do rei por confirmar.</p>
+  <div class="lr-quadro">
+    <table aria-labelledby="lr-titulo" aria-describedby="lr-intro">
+      <thead><tr><th scope="col"><abbr title="Geração">Ger.</abbr></th><th scope="col">Pessoa e anos</th><th scope="col">Filiação e evidência</th></tr></thead>
+      <tbody>
+      <tr><td class="lr-grau">0</td><th scope="row"><button type="button" class="lr-ficha" data-ficha="I25">Sofia Machado Rodrigues</button><span class="lr-anos">2002</span><button type="button" class="lr-ficha" data-ficha="I26">Pedro Machado Rodrigues</button><span class="lr-anos">2004</span></th><td>Ponto de partida.</td></tr>
+<tr><td class="lr-grau">1</td><th scope="row"><button type="button" class="lr-ficha" data-ficha="I24">Sara Cristina Barbosa Machado</button><span class="lr-anos">1973</span></th><td><strong class="lr-estado lr-familiar">Registo familiar</strong>Mãe de Sofia e Pedro.</td></tr>
+<tr><td class="lr-grau">2</td><th scope="row"><button type="button" class="lr-ficha" data-ficha="I77">Ana Baptista Barbosa</button><span class="lr-anos">1942–1978</span></th><td><strong class="lr-estado lr-familiar">Registo familiar</strong>Mãe de Sara.</td></tr>
+<tr><td class="lr-grau">3</td><th scope="row"><button type="button" class="lr-ficha" data-ficha="I93">Rosa Martins Baptista</button><span class="lr-anos">1906–1957</span></th><td><strong class="lr-estado lr-muito-provavel">Muito provável</strong>Identificação de Rosa, no casamento de 1923, com a mãe de Ana.</td></tr>
+<tr><td class="lr-grau">4</td><th scope="row"><button type="button" class="lr-ficha" data-ficha="I183">Maria Pereira de Brito</button><span class="lr-anos">Mencionada em 1906 e 1923. Batismo de 1878 por confirmar.</span></th><td><strong class="lr-estado lr-documentada">Documentada</strong>O batismo de Rosa nomeia Maria como mãe.</td></tr>
+<tr><td class="lr-grau">5</td><th scope="row"><button type="button" class="lr-ficha" data-ficha="I188">António Pereira de Brito</button><span class="lr-anos">Nasc. provável em 1846.</span></th><td><strong class="lr-estado lr-documentada">Documentada</strong>Nomeado como avô materno de Rosa. A identificação com o batizado de 1846 é provável.</td></tr>
+<tr><td class="lr-grau">6</td><th scope="row"><button type="button" class="lr-ficha" data-ficha="I281">Maria Rita</button><span class="lr-anos">Mencionada em 1846 e 1853.</span></th><td><strong class="lr-estado lr-provavel">Provável</strong>O batismo de 1846 nomeia a mãe de António, cuja identificação é provável.</td></tr>
+<tr><td class="lr-grau">7</td><th scope="row"><button type="button" class="lr-ficha" data-ficha="I283">Francisco Veloso de Sá Barreto</button><span class="lr-anos">Nasc. muito provável em 1791. Casou em 1820.</span></th><td><strong class="lr-estado lr-provavel">Provável</strong>O mesmo batismo nomeia Francisco como avô materno de António.</td></tr>
+<tr><td class="lr-grau">8</td><th scope="row"><button type="button" class="lr-ficha" data-ficha="I764">Doroteia Luísa de Meireles e Sá</button><span class="lr-anos">Nasc. em 1770.</span></th><td><strong class="lr-estado lr-muito-provavel">Muito provável</strong>A ligação depende da identificação de Francisco com o batizado como Francisco Xavier.</td></tr>
+<tr><td class="lr-grau">9</td><th scope="row"><button type="button" class="lr-ficha" data-ficha="I767">António José de Meireles e Sá</button><span class="lr-anos">Nasc. muito provável em 1718.</span></th><td><strong class="lr-estado lr-documentada">Documentada</strong>Nomeado como pai de Doroteia.</td></tr>
+<tr><td class="lr-grau">10</td><th scope="row"><button type="button" class="lr-ficha" data-ficha="I775">Maria Teresa de Sá Pereira</button><span class="lr-anos">Casou em 1716. Mencionada como viúva em 1742.</span></th><td><strong class="lr-estado lr-documentada">Documentada</strong>Nomeada como mãe de António José.</td></tr>
+<tr><td class="lr-grau">11</td><th scope="row"><button type="button" class="lr-ficha" data-ficha="I977">Mariana de Sá Pereira</button><span class="lr-anos">Mencionada em 1686. † 1742.</span></th><td><strong class="lr-estado lr-muito-provavel">Muito provável</strong>Depende da identificação de Maria Teresa com Maria Josefa.</td></tr>
+<tr><td class="lr-grau">12</td><th scope="row"><button type="button" class="lr-ficha" data-ficha="I1123">Miguel Pereira de Sá Sotomaior</button><span class="lr-anos">Citado como pai de João num alvará de 1699.</span></th><td><strong class="lr-estado lr-provavel">Provável</strong>Pai natural de Mariana segundo Felgueiras Gaio.</td></tr>
+<tr><td class="lr-grau">13</td><th scope="row"><button type="button" class="lr-ficha" data-ficha="I1125">Jácome Soares Pereira</button><span class="lr-anos">Referido em 1672 e 1674.</span></th><td><strong class="lr-estado lr-indireta">Apoio indireto</strong>Casou com Mariana de Sá Sotomaior. A filiação de Miguel é apoiada por Gaio e pela documentação da sucessão.</td></tr>
+<tr><td class="lr-grau">14</td><th scope="row"><button type="button" class="lr-ficha" data-ficha="I1164">Jácome Soares Pereira</button><span class="lr-anos">Ano por apurar.</span></th><td><strong class="lr-estado lr-provavel">Provável</strong>Casou com Senhorinha Gomes. Distingue-se do filho homónimo.</td></tr>
+<tr><td class="lr-grau">15</td><th scope="row"><button type="button" class="lr-ficha" data-ficha="I1173">António Soares Pereira</button><span class="lr-anos">Mencionado na habilitação de Gaspar Soares de 1631.</span></th><td><strong class="lr-estado lr-provavel">Provável</strong>A habilitação confirma uma linha colateral. António é conhecido como «o Grande».</td></tr>
+<tr><td class="lr-grau">16</td><th scope="row"><button type="button" class="lr-ficha" data-ficha="I1663">Diogo Soares Pereira</button><span class="lr-anos">Ano por apurar.</span></th><td><strong class="lr-estado lr-provavel">Provável</strong></td></tr>
+<tr><td class="lr-grau">17</td><th scope="row"><button type="button" class="lr-ficha" data-ficha="I1665">Isabel Barbosa</button><span class="lr-anos">Ano por apurar.</span></th><td><strong class="lr-estado lr-provavel">Provável</strong></td></tr>
+<tr><td class="lr-grau">18</td><th scope="row"><button type="button" class="lr-ficha" data-ficha="I1669">Brites Barbosa</button><span class="lr-anos">Século XV, pela cronologia familiar.</span></th><td><strong class="lr-estado lr-provavel">Provável</strong></td></tr>
+<tr><td class="lr-grau">19</td><th scope="row"><button type="button" class="lr-ficha" data-ficha="I1753">Brites Afonso Correia</button><span class="lr-anos">Nasc. c. 1383. Casou c. 1397, segundo Soveral.</span></th><td><strong class="lr-estado lr-provavel">Provável</strong></td></tr>
+<tr><td class="lr-grau">20</td><th scope="row"><button type="button" class="lr-ficha" data-ficha="I1758">Fernão Afonso Correia</button><span class="lr-anos">Carta de 1385. Testamento de 1405.</span></th><td><strong class="lr-estado lr-provavel">Provável</strong></td></tr>
+<tr><td class="lr-grau">21</td><th scope="row"><button type="button" class="lr-ficha" data-ficha="I1759">Afonso Vasques Correia</button><span class="lr-anos">Mercês de 1380 e 1384. † antes de outubro de 1385.</span></th><td><strong class="lr-estado lr-provavel">Provável</strong>A carta nomeia o pai como Afonso Correia. A identificação com Afonso Vasques, o mais novo, é provável.</td></tr>
+<tr><td class="lr-grau">22</td><th scope="row"><button type="button" class="lr-ficha" data-ficha="I1760">Vasco Afonso Correia</button><span class="lr-anos">Nasc. c. 1307, por estimativa de Soveral.</span></th><td><strong class="lr-estado lr-provavel">Provável</strong></td></tr>
+<tr><td class="lr-grau">23</td><th scope="row"><button type="button" class="lr-ficha" data-ficha="I1761">Afonso Vasques Correia</button><span class="lr-anos">Mencionado em 1318, 1328 e 1331.</span></th><td><strong class="lr-estado lr-provavel">Provável</strong>O meirinho-mor. A cronologia, os patronímicos e a sucessão de Fralães apoiam a filiação.</td></tr>
+<tr><td class="lr-grau">24</td><th scope="row"><button type="button" class="lr-ficha" data-ficha="I1762">Vasco Gomes Correia</button><span class="lr-anos">Finais do século XIII ou início do XIV. Referido no Livro Velho.</span></th><td><strong class="lr-estado lr-provavel">Provável</strong></td></tr>
+<tr><td class="lr-grau">25</td><th scope="row"><button type="button" class="lr-ficha" data-ficha="I1765">Maria Anes Redondo</button><span class="lr-anos">Partilha de 1272. Doação de 1297.</span></th><td><strong class="lr-estado lr-provavel">Provável</strong></td></tr>
+<tr><td class="lr-grau">26</td><th scope="row"><button type="button" class="lr-ficha" data-ficha="I1772">João Pires Redondo</button><span class="lr-anos">Mencionado desde 1232. † antes de 1272.</span></th><td><strong class="lr-estado lr-provavel">Provável</strong></td></tr>
+<tr><td class="lr-grau">27</td><th scope="row"><button type="button" class="lr-ficha" data-ficha="I1774">Pero Soares Velho</button><span class="lr-anos">Bens referidos nas Inquirições de 1258 e 1288.</span></th><td><strong class="lr-estado lr-provavel">Provável</strong>Conhecido como «o Escaldado».</td></tr>
+<tr><td class="lr-grau">28</td><th scope="row"><button type="button" class="lr-ficha" data-ficha="I1917">Soeiro Nunes Velho</button><span class="lr-anos">Séculos XII–XIII, por contexto. Bens referidos nas Inquirições de 1258.</span></th><td><strong class="lr-estado lr-provavel">Provável</strong></td></tr>
+<tr><td class="lr-grau">29</td><th scope="row"><button type="button" class="lr-ficha" data-ficha="I1906">Mor Pires Perna</button><span class="lr-anos">Século XII, pela cronologia familiar.</span></th><td><strong class="lr-estado lr-provavel">Provável</strong></td></tr>
+<tr><td class="lr-grau">30</td><th scope="row"><button type="button" class="lr-ficha" data-ficha="I2193">Elvira Nunes de Celanova</button><span class="lr-anos">Mencionada em 1104, 1121 e 1126.</span></th><td><strong class="lr-estado lr-provavel">Provável</strong>A carta de Lorvão de 1121 confirma o casamento de Elvira. A atribuição da maternidade de Mor segue Gaio e Ferreira.</td></tr>
+<tr><td class="lr-grau">31</td><th scope="row"><button type="button" class="lr-ficha" data-ficha="I2195">Fronilde Sánchez</button><span class="lr-anos">Mencionada em 1104. Já falecida em 1108 se for a irmã de Oveco.</span></th><td><strong class="lr-estado lr-documentada">Documentada</strong>Nomeada como mãe de Elvira na doação de Sahagún.</td></tr>
+<tr><td class="lr-grau">32</td><th scope="row"><button type="button" class="lr-ficha" data-ficha="I2196">Sancho Ordóñez</button><span class="lr-anos">Documentado entre 1042 e 1081.</span></th><td><strong class="lr-estado lr-provavel">Provável</strong>Depende de identificar a mulher de Nuno Vasques com a irmã de Oveco. Villagrá e o Tombo de Samos sustentam a hipótese.</td></tr>
+<tr><td class="lr-grau">33</td><th scope="row"><button type="button" class="lr-ficha" data-ficha="I2198">Ordoño Bermúdez</button><span class="lr-anos">Nasc. c. 980. † antes de novembro de 1044.</span></th><td><strong class="lr-estado lr-documentada">Documentada</strong>Nomeado como pai de Sancho.</td></tr>
+<tr><td class="lr-grau">34</td><th scope="row"><button type="button" class="lr-ficha" data-ficha="I2200">Bermudo II de Leão</button><span class="lr-anos">c. 952–999.</span></th><td><strong class="lr-estado lr-documentada">Documentada</strong>Ordoño identifica Bermudo como pai na doação datada de 1042.</td></tr>
+
+      </tbody>
+    </table>
+  </div>
+  <details><summary>Outra linha entre Vasco Gomes Correia e Mor Pires Perna</summary><p>Esta via substitui as gerações 25 a 28. As cinco filiações deste troço são prováveis.</p><ol start="25"><li><button type="button" class="lr-ficha" data-ficha="I1764">Gomes Pires Correia</button><span class="lr-anos">Toledo, 1243. Bens dos filhos referidos em 1258.</span></li><li><button type="button" class="lr-ficha" data-ficha="I1766">Pero Pais Correia</button><span class="lr-anos">Bens referidos nas Inquirições de 1258.</span></li><li><button type="button" class="lr-ficha" data-ficha="I1769">Maria Gomes da Silva</button><span class="lr-anos">Séculos XII–XIII, por contexto.</span></li><li><button type="button" class="lr-ficha" data-ficha="I1900">Urraca Nunes Velho</button><span class="lr-anos">Século XII, por contexto.</span></li></ol></details>
+  <div class="lr-fontes">
+    <h3>Fontes para seguir a linha</h3>
+    <ul>
+      <li><a href="https://www.soveral.info/mas/Correia.htm">Manuel Abranches de Soveral, estudo dos Correias</a></li>
+      <li><a href="https://digitarq.arquivos.pt/fileViewer/7657274d933444b0812f9e8d6957a036?isRepresentation=false&amp;selectedFile=22335532&amp;fileType=IMAGE">Carta de Lorvão de 1121, Torre do Tombo</a></li>
+      <li><a href="https://corpus.cirp.gal/codolga/buscas">Tombo de Samos, doc. 54, registo 355 no CODOLGA</a></li>
+      <li><a href="https://www.boe.es/biblioteca_juridica/pdf/PUB-DH-2021-233.pdf#page=70">Jaime de Salazar y Acha, estudo das filiações na casa real de Leão</a></li>
+    </ul>
+  </div>
+</section>
+<script>
+  document.getElementById('bermudo-ii').addEventListener('click', event => {
+    const ficha = event.target.closest('button[data-ficha]');
+    if(ficha)document.dispatchEvent(new CustomEvent('ficha-mapa',{detail:{id:ficha.dataset.ficha,vista:'vida'}}));
+  });
+</script>
+<!-- linha-regia:fim -->
 <!-- ascendente:inicio -->
 <style>
 #ascendente{display:none;scroll-margin-top:240px}
@@ -2941,19 +3044,21 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.*/
   let previous=null;
   function showView(){
     const hash=location.hash;
+    const linhaRegia=hash==='#bermudo-ii';
+    html.classList.toggle('vista-linha-regia',linhaRegia);
     const ascendente=hash==='#ascendente';
     html.classList.toggle('vista-ascendente',ascendente);
     const parentesco=hash==='#parentesco';
     html.classList.toggle('vista-primos',parentesco);
     const mapa=hash==='#mapa';
     html.classList.toggle('vista-mapa',mapa);
-    const compact=!hash||hash==='#compacta'||mapa||parentesco||ascendente;
+    const compact=!hash||hash==='#compacta'||mapa||parentesco||ascendente||linhaRegia;
     html.classList.toggle('compacta',compact);
     for(const a of all('#modos a')){
-      if(a.hash===(ascendente?'#ascendente':parentesco?'#parentesco':mapa?'#mapa':compact?'#compacta':'#inicio'))a.setAttribute('aria-current','page');
+      if(a.hash===(linhaRegia?'#bermudo-ii':ascendente?'#ascendente':parentesco?'#parentesco':mapa?'#mapa':compact?'#compacta':'#inicio'))a.setAttribute('aria-current','page');
       else a.removeAttribute('aria-current');
     }
-    if(mapa||parentesco||ascendente){window.scrollTo(0,0);return;}
+    if(mapa||parentesco||ascendente||linhaRegia){window.scrollTo(0,0);return;}
     const target=compact?previous:document.getElementById(hash.slice(1));
     if(compact && previous){
       previous.focus({preventScroll:true});
