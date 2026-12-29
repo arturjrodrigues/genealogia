@@ -609,7 +609,7 @@ main>.center{margin-bottom:0}
 :is(#silva1735,#silva1704,#silva1672,#silva1607) .person{min-height:60px;padding:4px}
 :is(#silva1735,#silva1704,#silva1672,#silva1607) .evidence{margin:4px auto;font-size:12px;line-height:1.2}
 :is(#silva1735,#silva1704,#silva1672,#silva1607) .note{margin-bottom:10px}
-}</style><header><div><h1>Árvore genealógica</h1><small id="familia-total">Sofia e Pedro Machado Rodrigues</small></div><div aria-label="Vista da árvore" id="modos" role="navigation"><a href="#compacta">Compacta</a><a href="#ascendente">Ascendência</a><a href="#bermudo-ii">Linha até Bermudo II</a><a href="#inicio">Completa</a><a href="#mapa">Mapa</a><a href="#parentesco">Parentesco</a></div>
+}</style><header><div><h1>Árvore genealógica</h1><small id="familia-total">Sofia e Pedro Machado Rodrigues</small></div><div aria-label="Vista da árvore" id="modos" role="navigation"><a href="#compacta">Compacta</a><a href="#ascendente">Ascendência</a><a href="#bermudo-ii">Linhas régias</a><a href="#inicio">Completa</a><a href="#mapa">Mapa</a><a href="#parentesco">Parentesco</a></div>
 <button onclick="window.print()" title="Imprimir a árvore completa"><svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-width="1.6" viewBox="0 0 20 20" width="16"><path d="M5 6V2h10v4M5 15H2V6h16v9h-3M5 11h10v7H5zM14 8.5h2"></path></svg>Imprimir</button></header>
 <!-- linha-regia:inicio -->
 <style>
@@ -629,6 +629,8 @@ main>.center{margin-bottom:0}
     #bermudo-ii tbody tr{border-top:1px solid var(--line)}
     #bermudo-ii tbody tr:nth-child(even){background:#f8f8f1}
     #bermudo-ii tbody tr:last-child{background:#e8eee7}
+    #bermudo-ii tr[id]{scroll-margin-top:16px}
+    #bermudo-ii tr[id]:focus{outline:2px solid #285d4f;outline-offset:-2px}
     #bermudo-ii :is(.lr-grau,.lr-anos){color:var(--muted);font-variant-numeric:tabular-nums}
     #bermudo-ii .lr-grau{text-align:center}
     #bermudo-ii .lr-anos{display:block;font-size:.92em;font-weight:400}
@@ -643,6 +645,13 @@ main>.center{margin-bottom:0}
     #bermudo-ii :is(ul,ol){padding-left:22px;margin:6px 0}
     #bermudo-ii li + li{margin-top:5px}
     #bermudo-ii h3{margin:0;font:600 14px/1.5 system-ui}
+    #bermudo-ii .lr-indice{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;
+      margin:0 0 16px;padding:0;list-style:none}
+    #bermudo-ii .lr-indice li{margin:0}
+    #bermudo-ii .lr-indice button{width:100%;height:100%;padding:8px 10px;text-align:left;background:#f8f8f1;
+      border:1px solid var(--line);border-radius:8px;color:var(--ink);font:600 .94em/1.35 system-ui}
+    #bermudo-ii .lr-indice button:hover{background:#e8eee7}
+    #bermudo-ii .lr-indice span{display:block;color:var(--muted);font-size:.92em;font-weight:400}
     @media(max-width:600px){
       #bermudo-ii{font-size:13px}
       #bermudo-ii :is(th,td){padding:8px 6px}
@@ -651,8 +660,10 @@ main>.center{margin-bottom:0}
   }
 </style>
 <section id="bermudo-ii" aria-labelledby="lr-titulo">
-  <h2 id="lr-titulo">De Sofia e Pedro a Bermudo II de Leão</h2>
-  <p class="lr-intro" id="lr-intro">A linha materna passa por Sara e tem 34 gerações até Bermudo II. Cada estatuto refere-se à filiação da pessoa da linha anterior. As ligações prováveis deixam a descendência do rei por confirmar.</p>
+  <h2 id="lr-titulo">Linhas régias de Sofia e Pedro</h2>
+  <p class="lr-intro" id="lr-intro">As linhas passam por Sara e incluem filiações por confirmar. Na tabela, cada estatuto refere-se à ligação entre a pessoa da linha anterior e o progenitor apresentado.</p>
+  <ul class="lr-indice" aria-label="Ir para um rei"><li><button type="button" data-lr-destino="lr-I2200">Bermudo II de Leão<span>Geração 34</span></button></li><li><button type="button" data-lr-destino="lr-I2201">Ordonho III de Leão<span>Geração 35</span></button></li><li><button type="button" data-lr-destino="lr-I2202">Ramiro II de Leão<span>Geração 36</span></button></li><li><button type="button" data-lr-destino="lr-I2204">Ordonho II de Leão<span>Geração 37</span></button></li><li><button type="button" data-lr-destino="lr-I2209">Afonso III das Astúrias<span>Geração 38</span></button></li><li><button type="button" data-lr-destino="lr-I2211">Ordonho I das Astúrias<span>Geração 39</span></button></li><li><button type="button" data-lr-destino="lr-I2213">Ramiro I das Astúrias<span>Geração 40</span></button></li><li><button type="button" data-lr-destino="lr-I2214">Bermudo I das Astúrias<span>Geração 41</span></button></li></ul>
+  <details><summary>Via alternativa até Ramiro I das Astúrias</summary><p>São 37 gerações desde Sofia ou Pedro. O percurso coincide com a linha principal até Brites Barbosa e segue por Aborim, Moles, Várzea e Baião. A linha tem filiações prováveis, incluindo a identificação de Gatão do Bierzo como filho de Ramiro I.</p><ol start="19"><li><button type="button" class="lr-ficha" data-ficha="I1752">Gonçalo Fernandes Barbosa</button></li><li><button type="button" class="lr-ficha" data-ficha="I1755">Chamoa Martins de Aborim</button></li><li><button type="button" class="lr-ficha" data-ficha="I1756">Martim Rodrigues de Aborim</button></li><li><button type="button" class="lr-ficha" data-ficha="I2171">Rui Lourenço de Aborim</button></li><li><button type="button" class="lr-ficha" data-ficha="I2172">Lourenço Fernandes de Aborim</button></li><li><button type="button" class="lr-ficha" data-ficha="I2174">Urraca Gomes</button></li><li><button type="button" class="lr-ficha" data-ficha="I2175">Gomes Ramires</button></li><li><button type="button" class="lr-ficha" data-ficha="I2044">Teresa Pires de Durrães</button></li><li><button type="button" class="lr-ficha" data-ficha="I2047">Gontinha Oeriz de Moles</button></li><li><button type="button" class="lr-ficha" data-ficha="I2049">Ouroana Soares da Várzea</button></li><li><button type="button" class="lr-ficha" data-ficha="I1915">Soeiro Guedaz</button></li><li><button type="button" class="lr-ficha" data-ficha="I1916">Goido Araldes</button></li><li><button type="button" class="lr-ficha" data-ficha="I2156">Arualdo Gondesendes de Baião</button></li><li><button type="button" class="lr-ficha" data-ficha="I2158">Gondesendo Soares</button></li><li><button type="button" class="lr-ficha" data-ficha="I2159">Soeiro Gondesendes</button></li><li><button type="button" class="lr-ficha" data-ficha="I2162">Enderquina Mendes Pala</button></li><li><button type="button" class="lr-ficha" data-ficha="I2166">Ermesinda Gatones</button></li><li><button type="button" class="lr-ficha" data-ficha="I2167">Gatão do Bierzo</button></li><li><button type="button" class="lr-ficha" data-ficha="I2213">Ramiro I das Astúrias</button></li></ol></details>
   <div class="lr-quadro">
     <table aria-labelledby="lr-titulo" aria-describedby="lr-intro">
       <thead><tr><th scope="col"><abbr title="Geração">Ger.</abbr></th><th scope="col">Pessoa e anos</th><th scope="col">Filiação e evidência</th></tr></thead>
@@ -691,7 +702,14 @@ main>.center{margin-bottom:0}
 <tr><td class="lr-grau">31</td><th scope="row"><button type="button" class="lr-ficha" data-ficha="I2195">Fronilde Sánchez</button><span class="lr-anos">Mencionada em 1104. Já falecida em 1108 se for a irmã de Oveco.</span></th><td><strong class="lr-estado lr-documentada">Documentada</strong>Nomeada como mãe de Elvira na doação de Sahagún.</td></tr>
 <tr><td class="lr-grau">32</td><th scope="row"><button type="button" class="lr-ficha" data-ficha="I2196">Sancho Ordóñez</button><span class="lr-anos">Documentado entre 1042 e 1081.</span></th><td><strong class="lr-estado lr-provavel">Provável</strong>Depende de identificar a mulher de Nuno Vasques com a irmã de Oveco. Villagrá e o Tombo de Samos sustentam a hipótese.</td></tr>
 <tr><td class="lr-grau">33</td><th scope="row"><button type="button" class="lr-ficha" data-ficha="I2198">Ordoño Bermúdez</button><span class="lr-anos">Nasc. c. 980. † antes de novembro de 1044.</span></th><td><strong class="lr-estado lr-documentada">Documentada</strong>Nomeado como pai de Sancho.</td></tr>
-<tr><td class="lr-grau">34</td><th scope="row"><button type="button" class="lr-ficha" data-ficha="I2200">Bermudo II de Leão</button><span class="lr-anos">c. 952–999.</span></th><td><strong class="lr-estado lr-documentada">Documentada</strong>Ordoño identifica Bermudo como pai na doação datada de 1042.</td></tr>
+<tr id="lr-I2200" tabindex="-1"><td class="lr-grau">34</td><th scope="row"><button type="button" class="lr-ficha" data-ficha="I2200">Bermudo II de Leão</button><span class="lr-anos">c. 952–999.</span><span class="lr-anos">Reinado 982–999</span></th><td><strong class="lr-estado lr-documentada">Documentada</strong>Ordoño identifica Bermudo como pai na doação datada de 1042.</td></tr>
+<tr id="lr-I2201" tabindex="-1"><td class="lr-grau">35</td><th scope="row"><button type="button" class="lr-ficha" data-ficha="I2201">Ordonho III de Leão</button><span class="lr-anos">† 956.</span><span class="lr-anos">Reinado 951–956</span></th><td><strong class="lr-estado lr-provavel">Provável</strong>O diploma de 985 nomeia o rei Ordonho como pai de Bermudo II. A menção de Ramiro como avô favorece Ordonho III. Carriedo Tejedo propõe Ordonho IV.</td></tr>
+<tr id="lr-I2202" tabindex="-1"><td class="lr-grau">36</td><th scope="row"><button type="button" class="lr-ficha" data-ficha="I2202">Ramiro II de Leão</button><span class="lr-anos">c. 900–951.</span><span class="lr-anos">Reinado 931–951</span></th><td><strong class="lr-estado lr-documentada">Documentada</strong>As cartas da década de 930 estabelecem a paternidade de Ramiro II.</td></tr>
+<tr id="lr-I2204" tabindex="-1"><td class="lr-grau">37</td><th scope="row"><button type="button" class="lr-ficha" data-ficha="I2204">Ordonho II de Leão</button><span class="lr-anos">† 924.</span><span class="lr-anos">Reinado 914–924</span></th><td><strong class="lr-estado lr-documentada">Documentada</strong>A confirmação de Afonso V de agosto de 1007 identifica Ramiro II como filho de Ordonho II.</td></tr>
+<tr id="lr-I2209" tabindex="-1"><td class="lr-grau">38</td><th scope="row"><button type="button" class="lr-ficha" data-ficha="I2209">Afonso III das Astúrias</button><span class="lr-anos">† 910.</span><span class="lr-anos">Reinado 866–910</span></th><td><strong class="lr-estado lr-documentada">Documentada</strong>A confirmação de Afonso V a Celanova de fevereiro de 1007 recorda Afonso III como pai de Ordonho II.</td></tr>
+<tr id="lr-I2211" tabindex="-1"><td class="lr-grau">39</td><th scope="row"><button type="button" class="lr-ficha" data-ficha="I2211">Ordonho I das Astúrias</button><span class="lr-anos">† 866.</span><span class="lr-anos">Reinado 850–866</span></th><td><strong class="lr-estado lr-documentada">Documentada</strong>As crónicas identificam Afonso III como filho e sucessor de Ordonho I.</td></tr>
+<tr id="lr-I2213" tabindex="-1"><td class="lr-grau">40</td><th scope="row"><button type="button" class="lr-ficha" data-ficha="I2213">Ramiro I das Astúrias</button><span class="lr-anos">† 850.</span><span class="lr-anos">Reinado 842–850</span></th><td><strong class="lr-estado lr-documentada">Documentada</strong>A Crónica de Afonso III identifica Ordonho I como filho do rei Ramiro.</td></tr>
+<tr id="lr-I2214" tabindex="-1"><td class="lr-grau">41</td><th scope="row"><button type="button" class="lr-ficha" data-ficha="I2214">Bermudo I das Astúrias</button><span class="lr-anos">Reinado 788–791</span></th><td><strong class="lr-estado lr-muito-provavel">Muito provável</strong>A Crónica de Afonso III dá Ramiro como filho do príncipe Bermudo. O nome, o estatuto e a cronologia sustentam a identificação com Bermudo I.</td></tr>
 
       </tbody>
     </table>
@@ -709,6 +727,13 @@ main>.center{margin-bottom:0}
 </section>
 <script>
   document.getElementById('bermudo-ii').addEventListener('click', event => {
+    const salto = event.target.closest('button[data-lr-destino]');
+    if(salto){
+      const linha = document.getElementById(salto.dataset.lrDestino);
+      linha.focus({preventScroll:true});
+      linha.scrollIntoView({block:'start'});
+      return;
+    }
     const ficha = event.target.closest('button[data-ficha]');
     if(ficha)document.dispatchEvent(new CustomEvent('ficha-mapa',{detail:{id:ficha.dataset.ficha,vista:'vida'}}));
   });
