@@ -609,7 +609,7 @@ main>.center{margin-bottom:0}
 :is(#silva1735,#silva1704,#silva1672,#silva1607) .person{min-height:60px;padding:4px}
 :is(#silva1735,#silva1704,#silva1672,#silva1607) .evidence{margin:4px auto;font-size:12px;line-height:1.2}
 :is(#silva1735,#silva1704,#silva1672,#silva1607) .note{margin-bottom:10px}
-}</style><header><div><h1>Árvore genealógica</h1><small id="familia-total">Sofia e Pedro Machado Rodrigues</small></div><div aria-label="Vista da árvore" id="modos" role="navigation"><a href="#compacta">Compacta</a><a href="#ascendente">Ascendência</a><a href="#bermudo-ii">Linhas régias</a><a href="#inicio">Completa</a><a href="#mapa">Mapa</a><a href="#parentesco">Parentesco</a></div>
+}</style><header><div><h1>Árvore genealógica</h1><small id="familia-total">Sofia e Pedro Machado Rodrigues</small></div><div aria-label="Vista da árvore" id="modos" role="navigation"><a href="#leque">Leque</a><a href="#compacta">Compacta</a><a href="#bermudo-ii">Linhas régias</a><a href="#inicio">Completa</a><a href="#datas">Datas</a><a href="#mapa">Mapa</a><a href="#parentesco">Parentesco</a></div>
 <button onclick="window.print()" title="Imprimir a árvore completa"><svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-width="1.6" viewBox="0 0 20 20" width="16"><path d="M5 6V2h10v4M5 15H2V6h16v9h-3M5 11h10v7H5zM14 8.5h2"></path></svg>Imprimir</button></header>
 <!-- linha-regia:inicio -->
 <style>
@@ -869,11 +869,24 @@ main>.center{margin-bottom:0}
   <div class="aa-barra">
     <h2 id="aa-titulo">Ascendência</h2>
     <div id="aa-raizes" role="group" aria-label="Ponto de partida"></div>
+    <button id="aa-ligar" type="button" aria-controls="aa-comuns" aria-expanded="false">Ver ligações</button>
+    <a id="aa-voltar" href="#leque">Voltar ao leque</a>
     <label>Gerações
       <select id="aa-niveis">
-        <option>3</option><option>4</option><option>5</option>
+        <option>3</option><option>4</option><option>5</option><option>6</option>
       </select>
     </label>
+    <div id="aa-zoom" role="group" aria-label="Ampliação do leque">
+      <button id="aa-reduzir" type="button" aria-label="Reduzir o leque">−</button>
+      <button id="aa-ajustar" type="button" aria-label="Ajustar o leque à largura">100%</button>
+      <button id="aa-ampliar" type="button" aria-label="Ampliar o leque">+</button>
+    </div>
+  </div>
+  <div id="aa-comuns" hidden>
+    <label for="aa-partilhado" id="aa-contagem"></label>
+    <select id="aa-partilhado"></select>
+    <button id="aa-percursos" type="button" aria-haspopup="dialog"></button>
+    <span id="aa-nota" role="status"></span>
   </div>
   <div id="aa-caminho" aria-label="Subárvores visitadas"></div>
   <div class="aa-folha">
@@ -882,9 +895,14 @@ main>.center{margin-bottom:0}
     <div id="aa-janela" role="region" aria-label="Árvore ascendente" tabindex="0">
       <div id="aa-arvore"></div>
     </div>
+    <div id="aa-sinais">
+      <span><b>?</b> Filiação incerta</span><span><b>↗</b> Incerteza herdada</span>
+      <span><b>≈</b> Dado biográfico incerto</span><span><i></i> Por identificar</span>
+    </div>
+    <div id="aa-lista" aria-label="Pessoas por geração"></div>
     <div class="aa-rodape">
       <strong id="aa-resumo" role="status"></strong>
-      <span>Seleciona um ícone para ver os detalhes. A seta ↑ abre uma subárvore.</span>
+      <span id="aa-instrucao">Seleciona um ícone para ver os detalhes. A seta ↑ abre uma subárvore.</span>
     </div>
   </div>
   <dialog id="aa-detalhe" aria-labelledby="aa-nome">
@@ -895,6 +913,32 @@ main>.center{margin-bottom:0}
     <div id="aa-acoes"></div>
   </dialog>
 </section>
+<div id="arquivo-nav" role="navigation" aria-label="Arquivo da família">
+  <a href="#historias"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Histórias</a>
+  <a href="#documentos"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h10l4 4v16H5zM14 2v5h5M9 11h6M9 15h6"/></svg>Documentos</a>
+  <a href="#duvidas"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 5 2c-2 1-2 2-2 2.5M12 17v.1"/></svg>Dúvidas</a>
+  <a href="#resumo"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3v18h18M8 16v-5M13 16V5M18 16V8"/></svg>Resumo</a>
+</div>
+<div id="arquivo" role="region" aria-labelledby="ar-titulo">
+  <div class="ar-barra">
+    <h2 id="ar-titulo"></h2>
+    <select id="ar-ramo" aria-label="Ramo da família">
+      <option value="ambos">Ambos os ramos</option>
+      <option value="paterno">Ramo paterno</option>
+      <option value="materno">Ramo materno</option>
+    </select>
+    <select id="ar-duvida" aria-label="Tipo de reserva" hidden>
+      <option value="">Todas as reservas</option>
+      <option value="direta">Filiação incerta</option>
+      <option value="herdada">Incerteza herdada</option>
+      <option value="biografica">Incerteza biográfica</option>
+      <option value="nota">Nota de investigação</option>
+    </select>
+    <input id="ar-busca" type="search" aria-label="Filtrar o arquivo" placeholder="Filtrar por nome ou texto">
+  </div>
+  <div id="ar-descricao"></div>
+  <div id="ar-linhas"></div>
+</div>
 <!-- ascendente:fim -->
 <div class="nota-publica"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><rect height="11" rx="2" width="14" x="5" y="10"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"></path></svg>
 <span>Para as pessoas vivas, indicam-se apenas o nome e os anos de nascimento e casamento. Os menores são identificados como «Privado».</span></div>
@@ -2034,6 +2078,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
 <div id="mapa" aria-label="Mapa da família" role="region">
   <div class="geo-top">
     <h2 id="geo-titulo">Origens de Sofia e Pedro</h2>
+    <div class="geo-switch" id="geo-unidade" role="group" aria-label="Escala temporal">
+      <button data-unidade="geracao" aria-pressed="true">Gerações</button><button data-unidade="ano">Anos</button>
+    </div>
     <div class="geo-switch" id="geo-ramos" role="group" aria-label="Comparar ramos">
       <button data-ramo="ambos" aria-pressed="true">Ambos os ramos</button>
       <button data-ramo="I1"><i class="geo-pt"></i>Paterno</button>
@@ -2042,6 +2089,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     <select id="geo-pessoa" aria-label="Ver a ascendência de outra pessoa"><option value="">Outra pessoa…</option></select>
   </div>
   <div class="geo-tempo">
+    <p id="geo-explica-ano" hidden>O mapa por ano inclui apenas acontecimentos com ano e localidade identificados.</p>
     <div class="geo-linha">
       <button id="geo-play" title="Reproduzir gerações" aria-label="Reproduzir gerações"><svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2L14 8L4 14Z"/></svg></button>
       <button id="geo-ant" aria-label="Geração anterior">‹</button>
@@ -2141,6 +2189,9 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.*/
   let map,camada,marcas,ramo='ambos',modo='todas',geracao=1,limite=1,minimo=1;
   let tab='locais',selecao=[],timer=null,linhas=[],visiveis=[],porLocal=new Map();
   let ligar=false, iniciado=false, manual=false;
+  let porAno=false,anoPedido=null,anos=[];
+  const periodo=e=>porAno?e.ano:e.g;
+  const rotulo=n=>porAno?String(n):grau(n);
   const filtro=new Set(['n','b','c','a','r','o','l']);
   const cidades={'160931':'Viana do Castelo','160735':'Ponte de Lima','030214':'Barcelos','030352':'Braga','131214':'Porto','131310':'Póvoa de Varzim',
     '131628':'Vila do Conde','131422':'Santo Tirso','030605':'Esposende','130607':'Maia',
@@ -2261,7 +2312,8 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.*/
       for(const [k,t,ano,ids,incerto] of eventos){
         for(const id of ids){
           if(!ger.has(id)||ger.get(id)<minimo)continue;
-          linhas.push({id,g:ger.get(id),k,t,ano,incerto,ramo:raiz==='I24'?'sara':'art',ids});
+          if(porAno&&!/^\d{4}$/.test(ano))continue;
+          linhas.push({id,g:ger.get(id),k,t,ano:porAno?Number(ano):ano,incerto,ramo:raiz==='I24'?'sara':'art',ids});
         }
       }
     }
@@ -2269,12 +2321,30 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.*/
     el('geo-titulo').textContent='Origens de '+(livre?pessoas[ramo].nome:'Sofia e Pedro');
     modos('geo-ramos','ramo',ramo);
     el('geo-perto').disabled=ramo!=='ambos';
+    modos('geo-unidade','unidade',porAno?'ano':'geracao');
+    el('geo-explica-ano').hidden=!porAno;
+    el('geo-modo').firstElementChild.textContent=porAno?'Só este ano':'Só esta geração';
+    el('geo-ant').setAttribute('aria-label',porAno?'Ano anterior':'Geração anterior');
+    el('geo-seg').setAttribute('aria-label',porAno?'Ano seguinte':'Geração seguinte');
+    escala.setAttribute('aria-label',porAno?'Ano':'Geração');
+    if(porAno){
+      anos=[...new Set(linhas.map(e=>e.ano))].sort((a,b)=>a-b);
+      minimo=anos[0]??anoPedido??new Date().getFullYear();
+      limite=anos.at(-1)??minimo;
+      if(anoPedido!==null){
+        minimo=Math.min(minimo,anoPedido);
+        limite=Math.max(limite,anoPedido);
+      }
+    }
     tab='locais';selecao=[];
     escala.min=minimo;escala.max=limite;escala.disabled=minimo===limite;
     const marcas=el('geo-marcas');marcas.replaceChildren();
+    const passo=Math.max(1,Math.ceil((limite-minimo)/(porAno?5:12)));
     for(let i=minimo;i<=limite;i++){
+      if((i-minimo)%passo&&i!==limite)continue;
       const b=acao(marcas,i+'', '',()=>{parar();ir(i)});
-      b.title=grau(i);b.setAttribute('aria-label',grau(i));
+      b.dataset.valor=i;
+      b.title=rotulo(i);b.setAttribute('aria-label',rotulo(i));
     }
     const legenda=el('geo-legenda');legenda.replaceChildren();
     if(ramo!=='I24'){criar(legenda,'i','','geo-pt');legenda.append(livre?'Ramo selecionado':'Artur')}
@@ -2283,21 +2353,22 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.*/
       const m=criar(legenda,'i','','geo-pt');
       m.style.background='linear-gradient(115deg,#126655 50%,#a35019 50%)';legenda.append('Ambos');
     }
-    ir(limite,true);
+    ir(anoPedido??limite,true);
+    anoPedido=null;
   }
   function ir(n,ajustar=false){
     geracao=Math.min(limite,Math.max(minimo,n));
     escala.value=geracao;
-    escala.setAttribute('aria-valuetext',grau(geracao));
-    el('geo-grau').textContent=geracao===0?'Pessoa inicial':grau(geracao);
+    escala.setAttribute('aria-valuetext',rotulo(geracao));
+    el('geo-grau').textContent=geracao===0?'Pessoa inicial':rotulo(geracao);
     el('geo-ant').disabled=geracao===minimo;
     el('geo-seg').disabled=geracao===limite;
     el('geo-play').disabled=minimo===limite;
-    [...el('geo-marcas').children].forEach((b,i)=>{
-      if(i+minimo===geracao)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');
+    [...el('geo-marcas').children].forEach(b=>{
+      if(+b.dataset.valor===geracao)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');
     });
     modos('geo-modo','modo',modo);
-    visiveis=linhas.filter(e=>filtro.has(e.t)&&(modo==='uma'?e.g===geracao:e.g<=geracao));
+    visiveis=linhas.filter(e=>filtro.has(e.t)&&(modo==='uma'?periodo(e)===geracao:periodo(e)<=geracao));
     const grupos=new Map();
     for(const e of visiveis){
       if(!grupos.has(e.k))grupos.set(e.k,[]);
@@ -2305,7 +2376,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.*/
     }
     porLocal=new Map([...grupos].sort(([a,x],[b,y])=>contar(y)-contar(x)||ordem(locais[a][0],locais[b][0])));
     el('geo-total').textContent=plural(contar(visiveis),'pessoa','pessoas')+' · '+plural(porLocal.size,'localidade','localidades')+
-      ' · '+(modo==='uma'?grau(geracao):geracao===0?'Pessoa inicial':'Até à '+geracao+'.ª geração');
+      ' · '+(modo==='uma'?rotulo(geracao):porAno?'Até '+geracao:geracao===0?'Pessoa inicial':'Até à '+geracao+'.ª geração');
     selecao=[];ligar=false;
     if(ajustar)enquadrar();
     else if(manual||[...porLocal.keys()].some(k=>!map.getBounds().pad(-.05).contains(pontos[k])))enquadrar(true);
@@ -2314,19 +2385,22 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.*/
   }
   function parar(){
     clearInterval(timer);timer=null;
-    const b=el('geo-play');b.title='Reproduzir gerações';b.setAttribute('aria-label',b.title);
+    const b=el('geo-play');b.title=porAno?'Reproduzir anos':'Reproduzir gerações';b.setAttribute('aria-label',b.title);
     b.querySelector('path').setAttribute('d','M4 2L14 8L4 14Z');
   }
   function animar(){
     if(timer){parar();return}
     enquadrar(true);
     if(geracao===limite){
-      const disponiveis=linhas.filter(e=>filtro.has(e.t)).map(e=>e.g);
+      const disponiveis=linhas.filter(e=>filtro.has(e.t)).map(periodo);
       ir(disponiveis.length?Math.min(...disponiveis):minimo);
     }
     const b=el('geo-play');b.title='Pausar';b.setAttribute('aria-label',b.title);
     b.querySelector('path').setAttribute('d','M3 2H7V14H3ZM9 2H13V14H9Z');
-    timer=setInterval(()=>{ir(geracao+1);if(geracao===limite)parar()},2400);
+    timer=setInterval(()=>{
+      ir(porAno?(anos.find(a=>a>geracao)??limite):geracao+1);
+      if(geracao===limite)parar();
+    },porAno?950:2400);
   }
   function escolher(keys,centrar=true,par=false){
     parar();selecao=keys;ligar=par;
@@ -2412,7 +2486,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.*/
     if(!porLocal.size){
       criar(regiao,'h3','Sem locais visíveis');
       criar(regiao,'p',!filtro.size?'Seleciona pelo menos um tipo de acontecimento.':
-        'Não há locais divulgáveis para esta seleção. Experimenta outra geração ou o modo acumulado.');
+        'Não há locais divulgáveis para esta seleção. Experimenta outro período ou o modo acumulado.');
     }else if(selecao.length){
       acao(regiao,tab==='perto'?'← Proximidade':'← Todos os locais','geo-link geo-voltar',()=>{selecao=[];ligar=false;enquadrar();painel()});
       if(selecao.length===1)detalhe(selecao[0]);
@@ -2438,6 +2512,12 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.*/
       sel.add(new Option(rotulo,id));
     }
     sel.onchange=()=>{ramo=sel.value||'ambos';preparar()};
+    el('geo-unidade').onclick=e=>{
+      const b=e.target.closest('button');
+      if(!b)return;
+      porAno=b.dataset.unidade==='ano';
+      preparar();
+    };
     el('geo-ramos').onclick=e=>{const b=e.target.closest('button');if(b){ramo=b.dataset.ramo;preparar()}};
     el('geo-modo').onclick=e=>{const b=e.target.closest('button');if(b){parar();modo=b.dataset.modo;ir(geracao,true)}};
     el('geo-ant').onclick=()=>{parar();ir(geracao-1)};
@@ -2445,7 +2525,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.*/
     escala.oninput=()=>{parar();ir(+escala.value)};
     el('geo-play').onclick=animar;
     el('geo-limpar').onclick=()=>{
-      ramo='ambos';modo='todas';filtro.clear();
+      ramo='ambos';modo='todas';porAno=false;filtro.clear();
       for(const b of el('geo-tipos').querySelectorAll('input')){
         b.checked=b.value!=='s';if(b.checked)filtro.add(b.value);
       }
@@ -2457,8 +2537,18 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.*/
     if(location.hash!=='#mapa'){parar();return}
     if(!iniciado){
       iniciarMapa();criarControlos();preparar();iniciado=true;
-    }else{map.invalidateSize();desenharPontos()}
+    }else{
+      map.invalidateSize();
+      if(anoPedido!==null)preparar();else desenharPontos();
+    }
   }
+  document.addEventListener('mapa-ano',e=>{
+    anoPedido=e.detail.ano;
+    ramo={paterno:'I1',materno:'I24',ambos:'ambos'}[e.detail.ramo];
+    porAno=true;
+    modo='todas';
+    location.hash='#mapa';
+  });
   window.addEventListener('hashchange',abrir);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)parar()});
   abrir();
@@ -2608,6 +2698,255 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.*/
     .familia-uniao .familia-casal{max-width:96%}
     #inicio>.familia-completa .person{min-width:0;padding:10px 3px}
     #inicio>.familia-completa .person b{max-width:100%}
+  }
+}
+#aa-sinais,#aa-zoom,#aa-lista,#aa-ligar,#arquivo-nav,#arquivo{display:none}
+@media print{
+  header .procurar{display:none}
+}
+@media screen{
+  .interativa.compacta{--ink:#1d3736;--muted:#566565;--paper:#fbfbf9;--gold:#806337}
+  .interativa.compacta #inicio{width:min(1360px,95%);padding-top:16px}
+  .interativa.vista-leque #inicio,.interativa.vista-arquivo #inicio{max-width:1320px}
+  .interativa #inicio>header{gap:16px;padding-bottom:15px;flex-wrap:wrap;border-bottom:1px solid #dfe4e0}
+  .interativa #inicio>header>div:first-child{flex:1 1 auto}
+  .interativa #inicio>header h1{font-size:clamp(23px,2.1vw,30px);letter-spacing:-.035em}
+  .interativa #inicio>header #familia-total{margin-top:5px;font-size:10px;letter-spacing:.08em;color:#62736f}
+  .interativa #inicio>header #modos{gap:3px;background:#eff1ef;border-radius:22px;padding:4px;flex-wrap:nowrap}
+  .interativa #inicio>header #modos a,.interativa #inicio .ar-mais summary{
+    font:550 13px/1.3 system-ui;color:#465452;letter-spacing:0;padding:8px 14px;cursor:pointer}
+  .interativa #inicio>header #modos a[aria-current],.interativa #inicio .ar-mais:has(a[aria-current]) summary{
+    color:var(--ink);background:#fff;box-shadow:0 1px 5px #112c2720;border-radius:20px}
+  #inicio .ar-mais{position:relative;margin:0;font:13px system-ui}
+  #inicio .ar-mais summary{display:flex;align-items:center;gap:8px;list-style:none}
+  .ar-mais summary::-webkit-details-marker{display:none}
+  .ar-mais summary:after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.4px 1.4px 0;transform:translateY(-2px) rotate(45deg)}
+  .ar-mais>div{position:absolute;z-index:1100;right:0;top:calc(100% + 9px);display:grid;min-width:174px;border:1px solid #e6e9e5;
+    background:white;border-radius:14px;box-shadow:0 10px 24px #1a332a1a;padding:6px}
+  .ar-mais a svg{display:none}
+  #inicio .ar-mais a{display:block;text-align:left}
+  #inicio header .procurar{display:flex;position:relative;align-items:center;width:clamp(180px,16vw,240px);font:13px/1.4 system-ui}
+  #inicio header .procurar svg{width:16px;left:13px}
+  #inicio header .procurar input{width:100%;font:inherit;border:1px solid #d8dfdb;border-radius:30px;background:white;color:var(--ink);padding:10px 10px 10px 36px}
+  #inicio header #familia-resultados:not([hidden]){position:absolute;z-index:1100;right:0;top:calc(100% + 7px);width:min(440px,94vw);max-height:58vh;
+    overflow:auto;background:#fff;border:1px solid #e6e9e5;border-radius:14px;box-shadow:0 10px 32px #1a332a1a;padding:10px}
+  #inicio header #familia-resultados button{display:block;width:100%;font-size:14px;text-align:left;border:none;border-radius:9px}
+  #inicio header #familia-resultados .sub{display:block;font:12px/1.4 system-ui;color:var(--muted);margin:3px 0}
+  .interativa.vista-leque #ascendente{padding:0;border:0}
+  .vista-leque #ascendente .aa-barra{padding:13px 0 0;margin:0;gap:12px}
+  .vista-leque #ascendente #aa-titulo,.vista-leque #ascendente #aa-legenda,.vista-arquivo #inicio #ascendente{display:none}
+  .vista-leque #ascendente #aa-raizes,.vista-leque #aa-niveis,.vista-leque #aa-zoom{background:#fff;border:1px solid #dce1dc;border-radius:24px}
+  .vista-leque #ascendente #aa-raizes{padding:3px}
+  .vista-leque #ascendente #aa-raizes button{font-weight:500;padding:7px 15px}
+  #aa-voltar,.vista-leque #ascendente #aa-ligar:not([hidden]){display:inline-flex;align-items:center;font-size:13px;
+    font-weight:550;text-underline-offset:4px;padding:7px 5px;border:0;text-decoration:underline}
+  .vista-leque #ascendente #aa-voltar{display:none}
+  .vista-leque #aa-ligar[aria-expanded=true]{color:#8c5711}
+  .vista-leque #aa-comuns:not([hidden]){display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 14px;
+    background:#f7f2e7;border-radius:14px;padding:12px;margin:12px 0}
+  #ascendente #aa-comuns label{margin:0}
+  #aa-comuns select,#aa-comuns button{border:1px solid #d5c7a6;border-radius:18px;background:white;font:inherit;color:inherit;padding:7px 11px;max-width:100%}
+  #aa-comuns #aa-percursos{background:#694516;color:white}
+  #aa-nota{flex-basis:100%;text-align:center;font-size:12px}
+  .vista-leque #aa-niveis{padding:8px}
+  .vista-leque #aa-zoom{display:flex;padding:2px;align-items:center}
+  .vista-leque #aa-zoom button{font-size:19px;line-height:1;height:32px;min-width:32px;padding:0 6px;border:0}
+  .vista-leque #aa-zoom #aa-ajustar{font-size:12px;font-variant-numeric:tabular-nums}
+  .vista-leque #aa-zoom button:disabled{opacity:.35;cursor:default}
+  .vista-leque #aa-caminho:not(:empty){margin:12px 0 0}
+  .vista-leque #ascendente .aa-folha{background:transparent;border:0}
+  .vista-leque #aa-janela{position:relative;width:min(100%,max(990px,calc((100dvh - 288px) * 2)));margin:0 auto;
+    max-height:max(505px,calc(100dvh - 270px));overflow:auto;overscroll-behavior-x:contain}
+  .vista-leque #ascendente #aa-arvore{display:block;min-width:0;padding:0;margin:0 auto}
+  .lq-desenho{width:100%;display:block;overflow:visible;font:normal 16px Georgia,serif;user-select:none;-webkit-user-select:none}
+  .lq-desenho text{fill:var(--texto,#203e3b);text-anchor:middle;pointer-events:none}
+  .lq-ramo-pais{--cor:#e4e9e9;--texto:#263d43;--forte:#bccbce}
+  .lq-ramo-0{--cor:#c9e2f5;--texto:#163d59;--forte:#71b1dc;--acento:#367baf}
+  .lq-ramo-1{--cor:#c1e6d9;--texto:#124c41;--forte:#71c5ac;--acento:#25816e}
+  .lq-ramo-2{--cor:#f6dfb6;--texto:#61401a;--forte:#ecba74;--acento:#b6792f}
+  .lq-ramo-3{--cor:#e4d7f0;--texto:#4e3567;--forte:#c2a3df;--acento:#9268b3}
+  .lq-sector{--mistura:0%}
+  .lq-sector[data-geracao="3"]{--mistura:10%}
+  .lq-sector[data-geracao="4"]{--mistura:22%}
+  .lq-sector[data-geracao="5"]{--mistura:34%}
+  .lq-sector[data-geracao="6"]{--mistura:43%}
+  .lq-sector>path{fill:var(--cor);fill:color-mix(in srgb,var(--cor),white var(--mistura));stroke:var(--paper);stroke-width:2.6px;stroke-linejoin:round}
+  .lq-desenho [role=button]{cursor:pointer;outline:none}
+  .lq-sector.lq-repetido>path{stroke:#aa742d;stroke-width:2px}
+  .lq-sector.lq-lacuna>path{fill:#eff1ee}
+  .lq-lacuna circle{stroke:#8b9b97;stroke-width:1.6;stroke-dasharray:3 2;fill:none}
+  .lq-sector.lq-destaque>path{fill:var(--forte)}
+  .lq-ativo .lq-sector:not(.lq-destaque){opacity:.55}
+  .lq-ativo .lq-destaque>path{stroke:#fff;stroke-width:3}
+  .lq-ativo .lq-rotulo path{opacity:.23}
+  .lq-fios{pointer-events:none;fill:none;stroke:#9b6111;stroke-width:3.5;stroke-linecap:round}
+  .lq-fios circle{fill:#9b6111;stroke:#fff;stroke-width:1.75}
+  .lq-fios circle.lq-continua{fill:#fff;stroke:#9b6111;stroke-width:3}
+  .lq-sector[role=button]:is(:focus-visible,:hover)>path{stroke:var(--texto);stroke-width:3px}
+  .lq-desenho .lq-ano{opacity:.87;font-family:system-ui,sans-serif;font-variant-numeric:tabular-nums}
+  .lq-desenho .lq-sinal{font-family:system-ui,sans-serif;font-weight:700}
+  .lq-rotulo path{fill:none;stroke:var(--acento);stroke-width:2.5;stroke-linecap:round}
+  .lq-rotulo text{letter-spacing:.08em;font-style:italic}
+  .lq-centro path{fill:#1e403d}
+  .lq-desenho .lq-centro text{fill:#fffefa}
+  .lq-centro .lq-e{font-style:italic}
+  .lq-desenho .lq-centro .lq-ano{fill:#d7e8df;opacity:1}
+  .lq-irmao:is(:focus-visible,:hover) text{text-decoration:underline}
+  .vista-leque #aa-sinais,.vista-leque #aa-sinais span{display:flex;align-items:center;justify-content:center}
+  .vista-leque #aa-sinais{flex-wrap:wrap;gap:4px 23px;font:12px/1.4 system-ui;color:var(--muted);margin:14px 0 9px}
+  #aa-sinais span{gap:6px}
+  #aa-sinais b,#aa-sinais i{display:block;margin:0;color:var(--ink);font:650 15px/1.4 system-ui}
+  #aa-sinais i{width:12px;height:12px;border:1px dashed #7e8f8b;border-radius:50%}
+  .vista-leque #ascendente .aa-rodape{border-color:#e1e5df;padding:11px 0}
+  .vista-leque #aa-detalhe{position:fixed;inset:12px 12px 12px auto;margin:0;max-height:calc(100dvh - 24px);width:min(425px,94vw);
+    padding:26px 23px;background:#fff;color:var(--ink);box-shadow:0 8px 35px #0e31222b}
+  .vista-leque #aa-detalhe::backdrop{background:#243c3b2b}
+  .vista-leque #aa-detalhe h2{font-size:30px;letter-spacing:-.03em}
+  .vista-leque #aa-detalhe h3{margin:18px 0 7px;font-size:21px}
+  .vista-leque #aa-detalhe #aa-info{font-size:14px;line-height:1.55}
+  .vista-leque #aa-detalhe .aa-percurso{margin-bottom:13px}
+  .vista-leque #aa-detalhe .lq-datas{display:flex;gap:16px;flex-wrap:wrap;margin:23px 0 15px}
+  .lq-datas>div{min-width:72px;max-width:100%;border-top:2px solid #518e7b;padding-top:9px;position:relative}
+  .lq-datas strong{font-size:13px;font-variant-numeric:tabular-nums}
+  .lq-datas>div:before{content:"";position:absolute;left:0;top:-5px;width:8px;height:8px;border-radius:50%;background:#337966}
+  .lq-datas span,.lq-familia strong{display:block;font-size:12px;color:var(--muted)}
+  .lq-familia{display:grid;gap:9px;border-top:1px solid #e5e9e5;margin-top:16px;padding-top:15px}
+  #aa-detalhe .lq-familia button{display:block;text-align:left;border:0;padding:2px 0;text-decoration:underline;text-underline-offset:3px}
+  .vista-leque #aa-acoes{position:sticky;bottom:-26px;margin:14px -6px -5px;padding:14px 6px;background:white;border-top:1px solid #e5e9e5}
+  .vista-leque #aa-acoes button{padding:8px 13px;font-size:13px}
+  .vista-leque #arquivo-nav,.vista-arquivo #arquivo-nav{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;
+    background:white;padding:5px;border:1px solid #e3e7e2;border-radius:28px;width:fit-content;margin:6px auto 15px;box-shadow:0 3px 16px #2b3b3709}
+  #arquivo-nav a{display:flex;gap:8px;align-items:center;text-decoration:none;font:550 13px/1.4 system-ui;padding:9px 16px;border-radius:20px;color:var(--ink)}
+  #arquivo-nav a:is([aria-current],:hover){background:#e5eee9}
+  #arquivo-nav svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .vista-arquivo #arquivo{display:block;max-width:1100px;margin:20px auto 40px;font:14px/1.55 system-ui}
+  .vista-arquivo #arquivo-nav{margin-top:20px}
+  .ar-barra{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+  .ar-barra h2{font:normal 34px/1.3 Georgia,serif;letter-spacing:-.03em;margin-right:auto}
+  #arquivo select,#arquivo input[type=search],#arquivo button{border:1px solid #d5dcd5;border-radius:30px;padding:9px 14px;font:13px system-ui;color:var(--ink);max-width:100%}
+  #arquivo select,#arquivo input[type=search]{background:white}
+  #ar-descricao{margin:9px 0 18px;font-size:13px;color:var(--muted)}
+  #ar-linhas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+  .ar-item{background:white;border:1px solid #e3e7e2;padding:22px;border-radius:15px;overflow-wrap:anywhere}
+  #arquivo small{display:block;font-size:11px;letter-spacing:.075em;margin-bottom:7px}
+  #arquivo .ar-pessoa{font:normal 22px/1.25 Georgia,serif;display:block;padding:0;border:0;text-align:left;border-radius:4px;overflow-wrap:anywhere}
+  #arquivo .ar-pessoa:hover{background:transparent;text-decoration:underline;text-underline-offset:3px}
+  #arquivo .ar-nomes{margin-top:10px}
+  #arquivo .ar-nomes .ar-pessoa{display:inline-block;font:13px/1.5 system-ui;margin:0 12px 4px 0;text-decoration:underline;text-underline-offset:3px}
+  .ar-item details,.ar-item p{margin:10px 0 0}
+  .ar-item a,.ar-item>button:not(.ar-pessoa){display:inline-block;font-size:13px;margin:10px 8px 0 0}
+  #arquivo .ar-proxima,.ar-totais,.ar-geracao,.ar-tempo,.ar-painel{grid-column:1/-1}
+  #arquivo .ar-proxima{margin:auto;padding-inline:24px}
+  .ar-totais,.ar-tempo{display:flex;align-items:center;justify-content:space-around;gap:12px;border-radius:18px;
+    padding:20px;background:#e8f0ed;margin-bottom:8px}
+  .ar-totais strong,.ar-tempo>strong{display:block;font:normal 39px/1.25 Georgia,serif;letter-spacing:-.03em}
+  .ar-geracao{margin:0 10px}
+  .ar-geracao summary{display:grid;grid-template-columns:130px 1fr 50px;align-items:center;padding:2px;gap:12px}
+  .ar-geracao summary span:before{content:"›";display:inline-block;width:16px}
+  .ar-geracao[open] summary span:before{content:"⌄"}
+  .ar-geracao summary strong{text-align:right;font-variant-numeric:tabular-nums}
+  .ar-barra-total,.ar-periodo{border-radius:8px;background:#e4e9e6}
+  .ar-barra-total div,.ar-periodo div{background:#528a7c;border-radius:8px;height:12px;min-width:3px}
+  .ar-tempo{position:sticky;top:8px;z-index:2;padding:12px 20px;box-shadow:0 4px 8px #223a3408}
+  .ar-tempo input{flex:1;min-width:60px;accent-color:var(--ink)}
+  #arquivo .ar-tempo button{background:white}
+  #arquivo .ar-tempo #ar-play{min-width:104px;background:var(--ink);color:white}
+  .ar-painel{display:grid;grid-template-columns:2fr 3fr;gap:30px}
+  .ar-painel h3{font-size:24px;margin:8px 0 18px}
+  .ar-registo,.ar-vida{padding:12px 0;border-top:1px solid #dce3db}
+  .ar-vida{display:grid;grid-template-columns:45% 1fr;gap:10px;align-items:center}
+  #arquivo .ar-vida .ar-pessoa{font-size:17px}
+  .ar-vida span{font-size:12px;color:var(--muted)}
+  .ar-periodo{position:relative}
+  .ar-periodo div{position:relative;height:7px}
+  .ar-periodo:after{content:"";position:absolute;left:50%;top:-12px;height:31px;width:1px;background:#a06223}
+  #geo-explica-ano{margin:0 0 8px;font-size:12px;color:var(--muted)}
+  #mapa .geo-top{flex-wrap:wrap}
+  #mapa #geo-marcas button{width:auto;min-width:14px}
+  @media(max-width:1140px){
+    .interativa #inicio>header #modos a,.interativa #inicio .ar-mais summary{padding:8px 10px;font-size:12px}
+    .interativa #inicio>header{gap:10px}
+  }
+  @media(max-width:1030px){
+    .interativa #inicio>header #modos{order:3;max-width:100%;width:fit-content;margin:auto}
+    .interativa #inicio>header>div:first-child{flex-basis:auto}
+    #inicio header .procurar{width:min(38%,290px)}
+    .vista-leque #aa-janela{max-height:max(75vh,49vw)}
+  }
+  @media(max-width:760px){
+    .interativa #inicio>header #modos{gap:0;justify-content:space-between;width:100%}
+    .interativa #inicio>header #modos a,.interativa #inicio .ar-mais summary{padding:8px 1.6vw;font-size:clamp(10px,2.8vw,13px)}
+    .interativa #inicio>header #modos .ar-mais a{padding:10px 13px;font-size:13px}
+    .interativa #inicio>header>div:first-child{flex:1 1 auto}
+    .interativa #inicio>header #familia-total{font-size:9px;letter-spacing:.04em}
+    .interativa #inicio>header h1{font-size:23px}
+    .interativa #inicio>header{padding-bottom:10px}
+    #inicio header .procurar{width:36%}
+    #inicio header .procurar input{font-size:14px;padding-left:29px;padding-right:2px}
+    #inicio header .procurar svg{left:9px;width:14px}
+    #inicio .ar-mais summary{gap:4px}
+    .vista-leque #ascendente .aa-barra{gap:9px;justify-content:space-between;margin-bottom:10px}
+    .vista-leque #ascendente #aa-raizes{width:100%;display:flex;justify-content:space-between}
+    .vista-leque #ascendente #aa-raizes button{font-size:12px;padding:8px 1.8vw}
+    .vista-leque #ascendente .aa-barra label{margin-left:0;font-size:12px}
+    #aa-voltar,.vista-leque #ascendente #aa-ligar:not([hidden]){font-size:12px;padding:5px 0}
+    .vista-leque #aa-sinais{font-size:11px;gap:3px 14px}
+    .vista-leque #aa-lista{display:block;margin:14px 0}
+    .lq-niveis{display:flex;flex-wrap:wrap;gap:4px;padding-bottom:7px}
+    #ascendente .lq-niveis button{padding:7px 12px;border:0;font:550 12px system-ui}
+    #ascendente .lq-niveis button:not([aria-pressed=true]){background:#eef1ee}
+    .lq-nomes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+    #ascendente .lq-nomes button{display:flex;align-items:center;text-align:left;gap:8px;justify-content:space-between;
+      border:0;border-left:4px solid var(--cor);background:white;color:var(--texto);border-radius:5px;padding:8px 11px;font:16px/1.2 Georgia,serif}
+    .lq-nomes button span+span{font:12px system-ui;color:var(--muted)}
+    .lq-nomes button span:first-child{overflow-wrap:anywhere}
+    .vista-leque #ascendente .aa-rodape{justify-content:center;text-align:center;padding:10px 0;gap:4px}
+    #arquivo-nav a{font-size:12px;padding:8px 10px;gap:5px}
+    .ar-barra h2{width:100%;font-size:29px}
+    .ar-barra{gap:8px}
+    #ar-busca{flex:1;min-width:120px}
+    #ar-linhas,.ar-painel{grid-template-columns:1fr}
+    .ar-totais{display:grid;grid-template-columns:1fr 1fr;padding:16px}
+    .ar-totais strong,.ar-tempo>strong{font-size:30px}
+    .ar-geracao{margin:0}
+    .ar-geracao summary{grid-template-columns:115px 1fr 35px;font-size:13px}
+    .ar-tempo{display:grid;grid-template-columns:32px 1fr 32px;gap:7px;padding:12px}
+    .ar-tempo>strong{grid-column:1/3;grid-row:1}
+    .ar-tempo input{grid-row:2;grid-column:2;width:100%}
+    #arquivo .ar-tempo #ar-play{grid-column:2/-1;grid-row:1;justify-self:end}
+    #arquivo .ar-tempo button{padding:8px 6px}
+    #arquivo .ar-tempo button:last-child{grid-column:1/-1}
+    .ar-painel{gap:10px}
+    .ar-item{padding:17px}
+  }
+  @media(max-width:525px){
+    .lq-nomes{grid-template-columns:1fr}
+    #ascendente .lq-nomes button{min-height:40px}
+    .interativa #inicio>header:has(.procurar)>button{display:none}
+    .vista-leque #arquivo-nav,.vista-arquivo #arquivo-nav{width:100%;gap:0;justify-content:space-between;border-radius:16px;padding:4px}
+    #arquivo-nav a{flex-direction:column;gap:4px;padding:7px 1.7vw;font-size:11px;border-radius:10px}
+    .vista-leque #aa-detalhe{inset:auto 0 0;margin:auto;max-height:86dvh;width:100%;max-width:100%;border-radius:20px 20px 0 0;padding:20px}
+    .vista-leque #aa-acoes{bottom:-20px}
+    .vista-leque #aa-sinais{display:grid;grid-template-columns:auto auto;gap:3px 15px}
+    .vista-leque #aa-sinais span{justify-content:start}
+    .interativa #inicio>header #modos a,.interativa #inicio .ar-mais summary{padding:8px 1.15vw}
+    #inicio .ar-mais:has(a[aria-current]) summary{max-width:18vw;overflow:hidden;text-overflow:ellipsis}
+    .interativa #inicio>header>div:first-child{max-width:100%}
+    #inicio header .procurar{width:31%;margin-left:auto}
+    .interativa #inicio>header #familia-total{font-size:8px;letter-spacing:0}
+    .interativa #inicio>header h1{font-size:21px}
+    #inicio header .procurar input{font-size:14px}
+    #inicio header .procurar:focus-within{position:absolute;z-index:1101;left:2.5%;width:95%;background:var(--paper)}
+    #inicio header .procurar:focus-within input{font-size:16px}
+  }
+  @media(max-width:365px){
+    .interativa #inicio>header #modos a,.interativa #inicio .ar-mais summary{font-size:9.5px;padding:8px 1vw}
+    .vista-leque #ascendente #aa-raizes button{font-size:11px;padding:8px 5px}
+    .vista-leque #ascendente .aa-barra{gap:4px}
+    .vista-leque #aa-zoom button{min-width:27px;padding:0 3px}
+    .vista-leque #aa-niveis{padding:7px 4px;margin-left:2px}
+    .interativa #inicio>header #familia-total{font-size:7.5px}
+    #arquivo-nav a{font-size:10px}
   }
 }
 </style>
@@ -3068,7 +3407,12 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.*/
   const html=document.documentElement;
   let previous=null;
   function showView(){
-    const hash=location.hash;
+    const pagina=location.hash||'#leque';
+    const leque=pagina==='#leque';
+    const arquivo=['#datas','#historias','#documentos','#duvidas','#resumo'].includes(pagina);
+    html.classList.toggle('vista-leque',leque);
+    html.classList.toggle('vista-arquivo',arquivo);
+    const hash=leque||arquivo?'#ascendente':pagina;
     const linhaRegia=hash==='#bermudo-ii';
     html.classList.toggle('vista-linha-regia',linhaRegia);
     const ascendente=hash==='#ascendente';
@@ -3080,7 +3424,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.*/
     const compact=!hash||hash==='#compacta'||mapa||parentesco||ascendente||linhaRegia;
     html.classList.toggle('compacta',compact);
     for(const a of all('#modos a')){
-      if(a.hash===(linhaRegia?'#bermudo-ii':ascendente?'#ascendente':parentesco?'#parentesco':mapa?'#mapa':compact?'#compacta':'#inicio'))a.setAttribute('aria-current','page');
+      if(a.hash===(linhaRegia?'#bermudo-ii':ascendente?(arquivo?pagina:'#leque'):parentesco?'#parentesco':mapa?'#mapa':compact?'#compacta':'#inicio'))a.setAttribute('aria-current','page');
       else a.removeAttribute('aria-current');
     }
     if(mapa||parentesco||ascendente||linhaRegia){window.scrollTo(0,0);return;}
@@ -3553,6 +3897,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.*/
           .filter(f=>pessoas[f].familia===pessoas[filho].familia))];
         if(!casal.filhos.length)casal.filhos=[filho];
         for(const pai of pais){
+          pai.filho=filho;
           pai.vias=repetidos.get(pai.id);
           const vias=caminhos.get(pai.id);
           pai.origem=origens.get(vias.find(v=>v.length===i+2));
@@ -3935,6 +4280,10 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.*/
     }
     const pais=pessoas[id].familia;
     if(F[pais]?.pais.length===2)acessoCasal(paresFicha,pais,'Casal dos pais');
+    if(resumos.get(id).total){
+      const centrar=criar('button',paresFicha,'Ver no leque');
+      centrar.onclick=()=>document.dispatchEvent(new CustomEvent('centrar-leque',{detail:{id}}));
+    }
     return false;
   }
   function limparMapaFicha(){
@@ -4189,6 +4538,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.*/
   // a primeira incerteza de cada percurso, mesmo quando o antepassado se repete.
   const familiaRaiz=pessoas[irmaos[0]].familia;
   const progenitores=familias[familiaRaiz].pais;
+  const limparNome=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
   (()=>{
     const inicio=get('explorar'), ramos=get('familia-ramos');
     const resumo=resumos.get(irmaos[0]);
@@ -4315,11 +4665,10 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.*/
     });
 
     const busca=get('familia-busca'), lista=get('familia-resultados');
-    const limpar=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
     const indice=Object.keys(pessoas).filter(id=>pessoas[id].nome!=='Privado')
-      .map(id=>({id,nome:limpar([pessoas[id].nome,...(pessoas[id].variantes||[])].join(' '))})).sort((a,b)=>a.nome.localeCompare(b.nome,'pt'));
+      .map(id=>({id,nome:limparNome([pessoas[id].nome,...(pessoas[id].variantes||[])].join(' '))})).sort((a,b)=>a.nome.localeCompare(b.nome,'pt'));
     function procurar(){
-      const q=limpar(busca.value);
+      const q=limparNome(busca.value);
       lista.replaceChildren();
       lista.hidden=!q;
       if(!q)return;
@@ -4446,19 +4795,28 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.*/
     // têm botões próprios, sem duplicar os lugares dos pais ou dos avós.
     const partida=id=>id==='ambos'?{id:irmaos[0],conjunto:true}:{id};
     const historicoRamos=[[partida('ambos')]];
-    const raiz=()=>historicoRamos.at(-1)[0];
+    let ligacao=null;
+    const partidaAtual=()=>historicoRamos.at(-1)[0];
+    const raiz=()=>ligacao?.centro||partidaAtual();
     const largura=()=>innerWidth>=1060?5:innerWidth>=630?4:3;
-    let automatico=true;
-    niveis.value=largura();
-    niveis.onchange=()=>{automatico=false;renderizar()};
+    const leque=()=>document.documentElement.classList.contains('vista-leque');
+    let nivelEscolhido;
+    function ajustarNiveis(){
+      const emLeque=leque();
+      niveis.lastElementChild.disabled=!emLeque;
+      niveis.lastElementChild.hidden=!emLeque;
+      niveis.value=Math.min(nivelEscolhido||largura(),emLeque?6:5);
+    }
+    niveis.onchange=()=>{nivelEscolhido=Number(niveis.value);renderizar()};
     window.addEventListener('resize',()=>{
-      if(automatico && Number(niveis.value)!==largura()){
-        niveis.value=largura();
-        if(location.hash==='#ascendente')renderizar();
+      if((leque()||location.hash==='#ascendente')&&!nivelEscolhido&&Number(niveis.value)!==largura()){
+        ajustarNiveis();
+        renderizar();
       }
     });
     for(const id of ['ambos',...irmaos,...progenitores]){
       const b=botao(get('aa-raizes'),id==='ambos'?conjunto:pessoas[id].nome.split(' ')[0],()=>{
+        ligacao=null;
         historicoRamos.splice(0,historicoRamos.length,[partida(id)]);
         renderizar();
       });
@@ -4472,6 +4830,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.*/
     }
     function focar(no){
       if(detalhe.open)detalhe.close();
+      ligacao=null;
       historicoRamos.push(no.vias);
       renderizar();
       get('aa-caminho').querySelector('button').focus({preventScroll:true});
@@ -4482,6 +4841,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.*/
       info.replaceChildren();
       acoes.replaceChildren();
       get('aa-grau').textContent=grau?nomes[grau-1]+' de '+curto(raiz()):'Pessoa de partida';
+      if(vias.length>1)get('aa-grau').textContent='Percursos a partir de '+curto(raiz());
       get('aa-nome').textContent=titulo(l);
       if(vias.length>1)criar('strong',info,vias.length+' percursos até este lugar');
       for(const via of vias){
@@ -4495,10 +4855,11 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.*/
         if(via.filho)criar('p',info,percurso(via),'aa-percurso');
       }
       if(l.id){
-        dados(l.id,criar('div',info,'','aa-dados'));
+        if(!leque())dados(l.id,criar('div',info,'','aa-dados'));
         const total=resumos.get(l.id).total;
         criar('p',info,total?quantidade(total):'Ainda não há progenitores registados.');
-        if(grau && total)botao(acoes,'Abrir subárvore',()=>focar(no),'aa-primario');
+        if(grau && total)botao(acoes,leque()?'Centrar o leque aqui':'Abrir subárvore',()=>focar(no),'aa-primario');
+        if(leque())perfilLeque(l.id,info,acoes);
       }else{
         let falta=l;
         while(!falta.filho.id)falta=falta.filho;
@@ -4520,6 +4881,380 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.*/
       const r=detalhe.getBoundingClientRect();
       if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)detalhe.close();
     };
+    // Cada sector corresponde a um percurso. As repetições conservam o seu lugar e as suas reservas.
+    const janelaLeque=get('aa-janela');
+    const sinais={direta:'?',herdada:'↗',biografica:'≈'};
+    function anoLeque(data){
+      const anos=data?.match(/\b\d{4}\b/g);
+      if(!anos||anos.length!==1)return '';
+      if(/antes/i.test(data))return '<'+anos[0];
+      if(/depois/i.test(data))return '>'+anos[0];
+      if(/provável|\?/i.test(data))return anos[0]+'?';
+      if(/estimativa|cerca|^c\./i.test(data))return 'c. '+anos[0];
+      return anos[0];
+    }
+    const escalas=[100,125,150,200,250,300,400];
+    let escala=0;
+    function ampliar(indice){
+      const fracX=(janelaLeque.scrollLeft+janelaLeque.clientWidth/2)/janelaLeque.scrollWidth;
+      const fracY=(janelaLeque.scrollTop+janelaLeque.clientHeight/2)/janelaLeque.scrollHeight;
+      escala=indice;
+      const percentagem=escalas[indice]+'%';
+      folha.style.width=percentagem;
+      get('aa-ajustar').textContent=percentagem;
+      get('aa-reduzir').disabled=indice===0;
+      get('aa-ampliar').disabled=indice===escalas.length-1;
+      janelaLeque.scrollLeft=fracX*janelaLeque.scrollWidth-janelaLeque.clientWidth/2;
+      janelaLeque.scrollTop=fracY*janelaLeque.scrollHeight-janelaLeque.clientHeight/2;
+    }
+    get('aa-ampliar').onclick=()=>ampliar(escala+1);
+    get('aa-reduzir').onclick=()=>ampliar(escala-1);
+    get('aa-ajustar').onclick=()=>ampliar(0);
+
+    function perfilLeque(id,info,acoes){
+      const ficha=fichas[id];
+      if(!ficha)return;
+      const p=pessoas[id];
+      const casamentos=ficha.factos.filter(([tema,data])=>tema==='Casamento'&&data);
+      const factos=[['Nascimento',p.nascimento],['Batismo',p.batismo],...casamentos,['Óbito',p.obito]];
+      const datas=criar('div',info,'','lq-datas');
+      for(const [tema,data] of factos){
+        if(!data)continue;
+        const linha=criar('div',datas);
+        criar('strong',linha,data);
+        criar('span',linha,tema);
+      }
+      if(datas.childElementCount)info.prepend(datas);
+      if(p.local)criar('p',info,p.local);
+      if(avisos[id])criar('p',info,avisos[id],'incerto');
+      const abrirVista=vista=>{
+        detalhe.close();
+        document.dispatchEvent(new CustomEvent('ficha-mapa',{detail:{id,vista}}));
+      };
+      if(ficha.fontes.length)botao(acoes,'Fontes · '+ficha.fontes.length,()=>abrirVista('fontes'));
+      if(totalLocaisFicha(id))botao(acoes,'Mapa',()=>abrirVista('mapa'));
+      const nota=ficha.factos.find(([, ,texto,refs])=>texto.length>=80&&refs.length);
+      if(nota){
+        criar('h3',info,nota[0]+(nota[1]?' · '+nota[1]:''));
+        criar('p',info,nota[2]);
+      }
+      const familia=criar('div',info,'','lq-familia');
+      for(const [grupo,ids] of Object.entries(ficha.familia)){
+        if(!ids.length)continue;
+        const linha=criar('div',familia);
+        criar('strong',linha,grupo);
+        for(const ref of ids){
+          botao(linha,pessoas[ref].nome,()=>{
+            detalhe.close();
+            document.dispatchEvent(new CustomEvent('ficha-mapa',{detail:{id:ref,vista:'vida'}}));
+          });
+        }
+      }
+    }
+
+    // Reconstituir o percurso mais curto a partir dos irmãos ao saltar de uma ficha para o leque.
+    function centrarPessoa(id){
+      ligacao=null;
+      const passos=[];
+      const resumo=resumos.get(irmaos[0]);
+      for(let ref=id;resumo.porId.has(ref);ref=resumo.porId.get(ref).filho){
+        passos.unshift(ref);
+      }
+      const inicio=partida('ambos');
+      let alvo=inicio;
+      for(const ref of passos){
+        const proximo=lugaresAscendentes(alvo,1,soMae)[1].find(l=>l.id===ref);
+        if(!proximo)break;
+        alvo=proximo;
+      }
+      if(alvo.id!==id||alvo.conjunto)alvo=partida(id);
+      historicoRamos.splice(0,historicoRamos.length,[inicio],[alvo]);
+      if(irmaos.includes(id))historicoRamos.splice(0,1);
+      if(dialog.open)dialog.close();
+      if(leque()){
+        renderizar();
+        janelaLeque.scrollIntoView({block:'nearest'});
+      }else location.hash='#leque';
+    }
+    document.addEventListener('centrar-leque',e=>centrarPessoa(e.detail.id));
+
+    // O primeiro cruzamento pode estar para lá da última geração do leque.
+    // Centrar na bifurcação conserva o percurso e a incerteza anteriores.
+    const ligar=get('aa-ligar'),escolherComum=get('aa-partilhado');
+    let origemLista;
+    function prepararLigacoes(limite){
+      const inicio=partidaAtual();
+      const repetidos=resumos.get(inicio.id).repetidos;
+      ligar.hidden=!repetidos.size;
+      ligar.setAttribute('aria-expanded',String(!!ligacao));
+      ligar.textContent=ligacao?'Ocultar ligações':'Ver ligações';
+      get('aa-comuns').hidden=!ligacao;
+      if(!ligacao)return;
+      if(origemLista!==inicio.id){
+        origemLista=inicio.id;
+        escolherComum.replaceChildren();
+        const grupos=[...repetidos].map(([id,vias])=>{
+          const niveis=vias.map(v=>v.length-1).sort((a,b)=>a-b);
+          return {id,niveis};
+        }).sort((a,b)=>a.niveis[1]-b.niveis[1]||pessoas[a.id].nome.localeCompare(pessoas[b.id].nome,'pt'));
+        const rotulos=new Set();
+        for(const {id,niveis} of grupos){
+          const p=pessoas[id];
+          const ano=anoLeque(p.nascimento);
+          const intervalo=niveis[0]===niveis.at(-1)?niveis[0]+'.ª geração':niveis[0]+'.ª a '+niveis.at(-1)+'.ª geração';
+          let texto=p.nome+(ano?' · '+ano:'')+' · '+intervalo;
+          if(rotulos.has(texto))texto+=' · '+id;
+          rotulos.add(texto);
+          escolherComum.add(new Option(texto,id));
+        }
+        get('aa-contagem').textContent=grupos.length+(grupos.length===1?' ascendente em vários ramos':' ascendentes em vários ramos');
+      }
+      const vias=repetidos.get(escolherComum.value);
+      let comum=0;
+      if(vias.some(v=>v.length-1>limite)){
+        while(vias[0][comum+1]&&vias.every(v=>v[comum+1]===vias[0][comum+1]))comum++;
+      }
+      let centro=inicio;
+      for(const id of vias[0].slice(1,comum+1)){
+        centro=lugaresAscendentes(centro,1,soMae)[1].find(l=>l.id===id);
+      }
+      ligacao={centro,vias:vias.map(v=>v.slice(comum+1))};
+    }
+    ligar.onclick=()=>{
+      ligacao=ligacao?null:{};
+      renderizar();
+    };
+    escolherComum.onchange=renderizar;
+
+    function listaLeque(arvore,selecionar){
+      const lista=get('aa-lista');
+      lista.replaceChildren();
+      const niveis=criar('div',lista,'','lq-niveis');
+      const nomesVisiveis=criar('div',lista,'','lq-nomes');
+      function escolher(g){
+        nomesVisiveis.replaceChildren();
+        for(const b of niveis.children)b.setAttribute('aria-pressed',String(+b.dataset.g===g));
+        for(const [i,l] of arvore[g].entries()){
+          if(!l.id&&!l.filho.id)continue;
+          const ramo=g===1?'pais':Math.floor(4*i/arvore[g].length);
+          const b=botao(nomesVisiveis,'',()=>selecionar(l,g),'lq-ramo-'+ramo);
+          criar('span',b,titulo(l)+(l.tipo?' '+sinais[l.tipo]:''));
+          if(l.id)criar('span',b,anoLeque(pessoas[l.id].nascimento));
+        }
+      }
+      for(let g=1;g<arvore.length;g++){
+        if(!arvore[g].some(l=>l.filho.id))break;
+        const b=botao(niveis,nomes[g-1],()=>escolher(g));
+        b.dataset.g=g;
+      }
+      escolher(Math.min(2,niveis.childElementCount));
+    }
+
+    function desenharLeque(limite){
+      folha.replaceChildren();
+      folha.classList.remove('aa-grafo','aa-irmaos');
+      folha.removeAttribute('data-niveis');
+      get('aa-chave').hidden=true;
+      get('aa-titulo').textContent='Leque';
+      get('aa-instrucao').textContent='Seleciona uma pessoa para ver a ficha ou explorar o ramo.';
+      const arvore=lugaresAscendentes(raiz(),limite,soMae);
+      const lista=arvore.slice(1).flat().filter(l=>l.id);
+      const total=new Set(lista.map(l=>l.id)).size;
+      get('aa-resumo').textContent=lista.length+' de '+(2**(limite+1)-2)+' lugares preenchidos'+
+        (total<lista.length?' · '+total+' pessoas distintas':'');
+      const raios=[138,218,316,427,546,670,801];
+      const raio=raios[limite], margem=raio+40;
+      const pi=Math.PI;
+      const ponto=(r,a)=>[-r*Math.cos(a),-r*Math.sin(a)];
+      const arco=(r,a,b)=>'M'+ponto(r,a)+' A'+r+' '+r+' 0 0 1 '+ponto(r,b);
+      const el=(pai,tag,attrs={},texto='')=>{
+        const item=document.createElementNS('http://www.w3.org/2000/svg',tag);
+        for(const [k,v] of Object.entries(attrs))item.setAttribute(k,v);
+        if(texto)item.textContent=texto;
+        pai.append(item);
+        return item;
+      };
+      const svg=el(folha,'svg',{viewBox:[-margem,-margem,margem*2,margem+4].join(' '),
+        role:'group','aria-label':'Leque de '+nome(raiz()),class:'lq-desenho'});
+      const defs=el(svg,'defs');
+      const circulos=new Map(), sectores=new Map();
+      const ctx=document.createElement('canvas').getContext('2d');
+      function linha(grupo,txt,x,y,tamanho,maximo,classe=''){
+        ctx.font=tamanho+'px Georgia, serif';
+        const largura=ctx.measureText(txt).width;
+        const ajustado=largura>maximo?tamanho*maximo/largura:tamanho;
+        return el(grupo,'text',{x,y,'font-size':ajustado,class:classe},txt);
+      }
+      function curvo(grupo,txt,r,a,b,tamanho,classe=''){
+        const id='lq-arco-'+defs.childElementCount;
+        el(defs,'path',{id,d:arco(r,a,b)});
+        const texto=linha(grupo,txt,0,0,tamanho,r*(b-a)-16,classe);
+        texto.replaceChildren();
+        el(texto,'textPath',{href:'#'+id,startOffset:'50%'},txt);
+      }
+      const fios=el(svg,'g',{class:'lq-fios','aria-hidden':'true'});
+      let selecao=[];
+      function destacar(vias){
+        const caminho=new Set();
+        const extremos=new Map();
+        for(const alvo of vias){
+          let l=alvo;
+          while(l&&!sectores.has(l))l=l.filho;
+          if(!l)continue;
+          extremos.set(l,l!==alvo);
+          for(;sectores.has(l);l=l.filho)caminho.add(l);
+        }
+        svg.classList.toggle('lq-ativo',!!caminho.size);
+        for(const [l,s] of sectores)s.grupo.classList.toggle('lq-destaque',caminho.has(l));
+        fios.replaceChildren();
+        // A bissetriz de um sector separa os seus dois progenitores em todos os anéis exteriores.
+        // Usá-la deixa livres os nomes. Um ponto aberto indica a continuação fora do leque.
+        const angulos=[];
+        for(const [l,continua] of extremos){
+          const {g,angulo}=sectores.get(l);
+          const [cx,cy]=ponto(raios[g],angulo);
+          if(vias.length>1){
+            el(fios,'path',{d:'M'+[cx,cy]+' L'+ponto(raio+6,angulo)});
+            angulos.push(angulo);
+          }
+          el(fios,'circle',{cx,cy,r:continua?7:5,class:continua?'lq-continua':''});
+        }
+        if(angulos.length>1)el(fios,'path',{d:arco(raio+6,Math.min(...angulos),Math.max(...angulos))});
+      }
+      function viasVisiveis(l){
+        return circulos.get(l.id)||[l];
+      }
+      function selecionar(lugar,g){
+        const vias=viasVisiveis(lugar);
+        destacar(vias);
+        abrir({g,vias:[lugar,...vias.filter(l=>l!==lugar)]});
+      }
+      detalhe.onclose=()=>destacar(selecao);
+      function interativo(grupo,lugar,g){
+        const descricao=titulo(lugar)+(g?' · '+nomes[g-1]+' · '+estados[estado(lugar)][0]:'');
+        grupo.setAttribute('role','button');
+        grupo.setAttribute('tabindex','0');
+        grupo.setAttribute('aria-haspopup','dialog');
+        grupo.setAttribute('aria-label',descricao);
+        if(lugar.id)grupo.dataset.aaId=lugar.id;
+        el(grupo,'title',{},descricao+(lugar.filho?' · '+percurso(lugar.filho):''));
+        grupo.onmouseenter=grupo.onfocus=()=>{if(!detalhe.open&&!ligacao)destacar(viasVisiveis(lugar))};
+        grupo.onmouseleave=grupo.onblur=()=>{if(!detalhe.open&&!ligacao)destacar([])};
+        grupo.onclick=()=>selecionar(lugar,g);
+        grupo.onkeydown=e=>{
+          if(e.key==='Enter'||e.key===' '){e.preventDefault();grupo.onclick()}
+        };
+      }
+      function rotular(grupo,l,g,i,a,b,r){
+        const p=pessoas[l.id], nomeCurto=curto(l);
+        const nascimento=anoLeque(p.nascimento);
+        const obito=anoLeque(p.obito);
+        const anos=nascimento&&obito?nascimento+' – '+obito:nascimento|| (obito?'† '+obito:'');
+        const sinal=sinais[l.tipo]||'';
+        if(g<=2){
+          curvo(grupo,nomeCurto,r+(anos?4:-6),a,b,g===1?23:21);
+          if(anos)curvo(grupo,anos,r-20,a,b,15,'lq-ano');
+          if(sinal)curvo(grupo,sinal,r+25,a,b,16,'lq-sinal');
+          return;
+        }
+        const angulo=(a+b)/2;
+        const [x,y]=ponto(r,angulo);
+        const rotacao=angulo*180/pi-(angulo>pi/2?180:0);
+        const textos=el(grupo,'g',{transform:'translate('+x+' '+y+') rotate('+rotacao+')'});
+        const espaco=raios[g]-raios[g-1]-14;
+        const partes=nomeCurto.split(' ');
+        const largo=g<6&&partes.length>1;
+        const tamanho=g===3?19:g===4?17:g===5?16:15;
+        if(largo){
+          linha(textos,partes[0],0,anos?-11:-3,tamanho,espaco-(sinal?22:0));
+          linha(textos,partes.slice(1).join(' '),0,anos?7:15,tamanho,espaco);
+          if(anos)linha(textos,anos,0,24,13.5,espaco,'lq-ano');
+        }else{
+          linha(textos,nomeCurto,0,anos&&g<6?-2:5,tamanho,espaco-(sinal?14:0));
+          if(anos&&g<6)linha(textos,anos,0,17,14,espaco,'lq-ano');
+        }
+        if(sinal){
+          const lateral=(i<2**(g-1)?-1:1);
+          linha(textos,sinal,lateral*(espaco/2-1),g===6?5:-14,14,14,'lq-sinal');
+        }
+      }
+      for(let g=1;g<=limite;g++){
+        const fila=arvore[g];
+        for(const [i,l] of fila.entries()){
+          const a=pi*i/fila.length,b=pi*(i+1)/fila.length;
+          const interior=raios[g-1],exterior=raios[g];
+          const ramo=g===1?'pais':Math.floor(4*i/fila.length);
+          const grupo=el(svg,'g',{class:'lq-sector lq-ramo-'+ramo+(l.id?'':' lq-lacuna'),'data-geracao':g});
+          const d=arco(exterior,a,b)+' L'+ponto(interior,b)+' A'+interior+' '+interior+' 0 0 0 '+ponto(interior,a)+'Z';
+          el(grupo,'path',{d});
+          sectores.set(l,{grupo,g,angulo:(a+b)/2});
+          if(l.id){
+            rotular(grupo,l,g,i,a,b,(interior+exterior)/2);
+            if(!circulos.has(l.id))circulos.set(l.id,[]);
+            circulos.get(l.id).push(l);
+          }else if(l.filho.id){
+            const [x,y]=ponto((interior+exterior)/2,(a+b)/2);
+            el(grupo,'circle',{cx:x,cy:y,r:6});
+          }
+          if(l.id||l.filho.id)interativo(grupo,l,g);
+        }
+      }
+      for(const grupo of circulos.values()){
+        if(grupo.length>1)for(const l of grupo)sectores.get(l).grupo.classList.add('lq-repetido');
+      }
+      if([...circulos.values()].some(g=>g.length>1)){
+        get('aa-instrucao').textContent='O contorno dourado assinala a mesma pessoa em vários lugares.';
+      }
+      for(const [i,l] of arvore[2].entries()){
+        if(!l.id)continue;
+        const a=i*pi/4,b=a+pi/4;
+        const grupo=el(svg,'g',{class:'lq-rotulo lq-ramo-'+i});
+        el(grupo,'path',{d:arco(raio+5,a+.008,b-.008)});
+        curvo(grupo,nome(l).split(' ').at(-1),raio+16,a,b,19);
+      }
+      const centro=el(svg,'g',{class:'lq-centro'});
+      el(centro,'path',{d:arco(raios[0]-4,0,pi)+'Z'});
+      if(raiz().conjunto){
+        for(const [i,id] of irmaos.entries()){
+          const link=el(centro,'g',{class:'lq-irmao'});
+          const x=i?50:-50;
+          el(link,'rect',{x:x-40,y:-88,width:80,height:42,fill:'transparent'});
+          linha(link,pessoas[id].nome.split(' ')[0],x,-58,30,78);
+          interativo(link,{id},0);
+        }
+        linha(centro,'e',0,-58,20,20,'lq-e');
+        linha(centro,'Machado Rodrigues',0,-33,17,205);
+      }else{
+        const link=el(centro,'g',{class:'lq-irmao'});
+        el(link,'rect',{x:-99,y:-84,width:198,height:52,fill:'transparent'});
+        linha(link,curto(raiz()),0,-54,28,187);
+        interativo(link,raiz(),0);
+      }
+      const n=resumos.get(raiz().id).total;
+      linha(centro,n+(n===1?' ascendente':' ascendentes'),0,-10,14,210,'lq-ano');
+      svg.append(fios);
+      listaLeque(arvore,selecionar);
+      if(ligacao){
+        selecao=ligacao.vias.map(via=>{
+          let l=raiz();
+          for(const [i,id] of via.entries()){
+            const fila=arvore[i+1]||lugaresAscendentes(l,1,soMae)[1];
+            l=fila.find(p=>p.filho===l&&p.id===id);
+          }
+          return l;
+        });
+        const ver=get('aa-percursos');
+        ver.textContent='Ver '+selecao.length+' percursos';
+        ver.onclick=()=>abrir({g:ligacao.vias[0].length,vias:selecao});
+        const continua=selecao.some(l=>!sectores.has(l));
+        get('aa-nota').textContent=(raiz()!==partidaAtual()?'Leque centrado em '+nome(raiz())+'. ':'')+
+          (continua?'Os círculos abertos assinalam percursos que continuam para além do leque.':
+            'A linha dourada une os lugares de '+nome(selecao[0])+'.');
+        destacar(selecao);
+      }
+      ampliar(0);
+    }
+
     // O centro de cada união liga os dois progenitores a todos os filhos.
     // Medir os ícones já colocados permite ajustar o desenho ao ecrã e ao zoom.
     let grafo;
@@ -4581,22 +5316,33 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.*/
       }
     }
     function renderizar(){
+      const limite=Number(niveis.value);
+      if(leque())prepararLigacoes(limite);
       const caminho=get('aa-caminho');
       caminho.replaceChildren();
       const inicial=historicoRamos[0][0];
       for(const b of get('aa-raizes').children)b.setAttribute('aria-pressed',String(b.dataset.raiz===(inicial.conjunto?'ambos':inicial.id)));
-      if(historicoRamos.length>1){
-        historicoRamos.forEach(([l],i)=>{
+      const etapas=raiz()===partidaAtual()?historicoRamos:[...historicoRamos,[raiz()]];
+      if(etapas.length>1){
+        etapas.forEach(([l],i)=>{
           if(i)caminho.append(' › ');
           if(l===raiz())criar('strong',caminho,nome(l));
           else botao(caminho,curto(l),()=>{
+            ligacao=null;
             historicoRamos.length=i+1;
             renderizar();
-            folha.querySelector('button').focus({preventScroll:true});
+            folha.querySelector('button,[role=button]')?.focus({preventScroll:true});
           }).title='Voltar a '+nome(l);
         });
       }
-      const limite=Number(niveis.value);
+      if(leque()){
+        grafo=null;
+        desenharLeque(limite);
+        return;
+      }
+      folha.style.removeProperty('width');
+      get('aa-titulo').textContent='Ligações';
+      get('aa-instrucao').textContent='Seleciona um ícone para ver os detalhes. A seta ↑ abre uma subárvore.';
       grafo=grafoAscendente(historicoRamos.at(-1),limite,soMae);
       const {linhas,lugares:posicoes,total}=grafo;
       const partilha=linhas.some((fila,g)=>fila.length<posicoes[g].length);
@@ -4670,9 +5416,319 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.*/
       const janela=get('aa-janela');
       janela.scrollLeft=(janela.scrollWidth-janela.clientWidth)/2;
     }
-    function mostrar(){if(location.hash==='#ascendente')renderizar()}
+    function mostrar(){
+      if(detalhe.open)detalhe.close();
+      if(leque()||location.hash==='#ascendente'){
+        if(!leque()){
+          ligacao=null;
+          get('aa-comuns').hidden=true;
+        }
+        ajustarNiveis();
+        renderizar();
+      }
+    }
     window.addEventListener('hashchange',mostrar);
     mostrar();
+  })();
+  (()=>{
+    const menu=get('modos'), cabecalho=menu.parentElement;
+    const pesquisa=get('familia-busca').parentElement;
+    const mais=criar('details',menu,'','ar-mais');
+    const tituloMais=criar('summary',mais,'Mais');
+    const opcoes=criar('div',mais);
+    criar('a',opcoes,'Diagrama de ligações').href='#ascendente';
+    for(const alvo of ['#bermudo-ii','#parentesco','#inicio']){
+      const link=menu.querySelector('a[href="'+alvo+'"]');
+      if(link)opcoes.append(link);
+    }
+    for(const link of get('arquivo-nav').children)opcoes.append(link.cloneNode(true));
+    mais.addEventListener('keydown',e=>{
+      if(e.key==='Escape'){mais.open=false;tituloMais.focus()}
+    });
+    mais.addEventListener('click',e=>{if(e.target.closest('a'))mais.open=false});
+    document.addEventListener('click',e=>{if(!mais.contains(e.target))mais.open=false});
+    document.addEventListener('keydown',e=>{
+      if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'&&!document.querySelector('dialog[open]')){
+        e.preventDefault();
+        get('familia-busca').focus();
+      }
+    });
+    const titulos={historias:'Histórias',documentos:'Documentos',duvidas:'Dúvidas',resumo:'Resumo',datas:'Ano a ano'};
+    const corpo=get('ar-linhas'), descricao=get('ar-descricao'), pesquisaArquivo=get('ar-busca');
+    const ramo=get('ar-ramo'), tipoReserva=get('ar-duvida');
+    const resumo=resumos.get(irmaos[0]);
+    const todos=[...resumo.porId.keys()];
+    const ramos=progenitores.map(id=>new Set([id,...resumos.get(id).porId.keys()]));
+    const grau=new Map();
+    for(const [i,nivel] of resumo.geracoes.entries()){
+      for(const grupo of nivel.grupos)for(const p of grupo.pais)grau.set(p.id,i+1);
+    }
+    const tituloGrau=g=>nomes[g-1]||g+'.ª geração';
+    const nome=id=>pessoas[id].nome;
+    const contagem=(n,um,varios)=>n+' '+(n===1?um:varios);
+    const ano=data=>Number(data?.match(/^(?:\d{1,2}\/){0,2}(\d{4})(?: · |$)/)?.[1])||null;
+    let pagina,temporizador,anoAtual;
+    function abrirFicha(id,vista='vida'){
+      parar();
+      document.dispatchEvent(new CustomEvent('ficha-mapa',{detail:{id,vista}}));
+    }
+    function acao(pai,texto,fn,classe){
+      const b=criar('button',pai,texto,classe);
+      b.type='button';
+      b.onclick=fn;
+      return b;
+    }
+    function pessoa(pai,id){
+      return acao(pai,nome(id),()=>abrirFicha(id),'ar-pessoa');
+    }
+    function fonte(pai,s){
+      const [titulo,urls]=fontes[s];
+      const url=urls.find(([url])=>url)?.[0];
+      if(!url){criar('span',pai,titulo);return}
+      const link=criar('a',pai,titulo);
+      link.href=url;
+      link.rel='noreferrer';
+      link.target='_blank';
+    }
+    function listar(linhas,desenhar){
+      let i=0;
+      const mais=acao(corpo,'Ver mais',proxima,'ar-proxima');
+      function proxima(){
+        const fim=Math.min(i+24,linhas.length);
+        for(;i<fim;i++){
+          const item=criar('div',corpo,'','ar-item');
+          desenhar(item,linhas[i]);
+        }
+        if(i<linhas.length)corpo.append(mais);
+        else mais.remove();
+      }
+      proxima();
+    }
+    function historias(ids,inclui){
+      const notas=new Map();
+      for(const id of ids){
+        for(const [tema,data,texto,refs] of fichas[id].factos){
+          if(!refs.length||!texto.trim())continue;
+          if(['Nascimento','Batismo','Casamento','Óbito','Sepultura','Residência'].includes(tema)&&texto.length<80)continue;
+          const chave=JSON.stringify([tema,data,texto,refs]);
+          if(!notas.has(chave))notas.set(chave,{tema,data,texto,refs,ids:[]});
+          notas.get(chave).ids.push(id);
+        }
+      }
+      const linhas=[...notas.values()].filter(n=>inclui(n.ids.map(nome),n.tema,n.texto,n.data));
+      descricao.textContent=contagem(linhas.length,'apontamento biográfico','apontamentos biográficos')+' com fontes.';
+      listar(linhas,(item,n)=>{
+        criar('small',item,[n.tema,n.data].filter(Boolean).join(' · '));
+        for(const id of n.ids)pessoa(item,id);
+        criar('p',item,n.texto);
+        const detalhes=criar('details',item);
+        criar('summary',detalhes,contagem(n.refs.length,'fonte','fontes'));
+        for(const ref of n.refs)fonte(criar('div',detalhes),ref);
+      });
+    }
+    function documentos(ids,inclui){
+      const docs=new Map();
+      for(const id of ids)for(const ref of fichas[id].fontes){
+        if(!fontes[ref][1].some(([url,imagem])=>url||imagem))continue;
+        if(!docs.has(ref))docs.set(ref,new Set());
+        docs.get(ref).add(id);
+      }
+      const linhas=[...docs].filter(([ref,grupo])=>inclui(ref,fontes[ref][0],[...grupo].map(nome)));
+      descricao.textContent=contagem(linhas.length,'referência com ligação','referências com ligação')+' nos registos de ascendentes.';
+      listar(linhas,(item,[ref,grupo])=>{
+        criar('small',item,ref);
+        criar('h3',item,fontes[ref][0]);
+        for(const [i,[url,imagem]] of fontes[ref][1].entries()){
+          for(const [destino,texto] of [[url,'Consultar fonte'],[imagem,'Ver imagem']]){
+            if(!destino)continue;
+            const a=criar('a',item,texto+(fontes[ref][1].length>1?' '+(i+1):'')+' ↗');
+            a.href=destino;
+            a.target='_blank';
+            a.rel='noreferrer';
+          }
+        }
+        const pessoas=criar('div',item,'','ar-nomes');
+        for(const id of grupo)pessoa(pessoas,id);
+      });
+    }
+    function duvidas(ids,inclui){
+      const linhas=[];
+      for(const id of ids){
+        const p=resumo.porId.get(id);
+        if(!p.incerteza&&!avisos[id])continue;
+        if(tipoReserva.value&&tipoReserva.value!==(p.incerteza||'nota'))continue;
+        const texto=[avisos[id],p.origem&&'Filiação de '+nome(p.origem)+' por confirmar.'].filter(Boolean).join(' ');
+        const tipo=p.incerteza?'Incerteza '+incertezas[p.incerteza].nome.toLowerCase():'Nota de investigação';
+        if(inclui(nome(id),tipo,texto))linhas.push({id,tipo,texto});
+      }
+      descricao.textContent=contagem(linhas.length,'ficha com reservas','fichas com reservas')+
+        '. Uma só filiação por confirmar pode afetar vários ascendentes. A classificação segue o percurso mais curto a partir de Sofia e Pedro.';
+      listar(linhas,(item,{id,tipo,texto})=>{
+        criar('small',item,tipo+' · '+tituloGrau(grau.get(id)));
+        pessoa(item,id);
+        criar('p',item,texto||incertezas[resumo.porId.get(id).incerteza].corpo);
+        acao(item,'Ver os ascendentes',()=>abrirFicha(id,'asc'));
+        if(fichas[id].fontes.length)acao(item,'Fontes',()=>abrirFicha(id,'fontes'));
+      });
+    }
+    function estatisticas(ids){
+      const niveis=new Map(),refs=new Set();
+      for(const id of ids){
+        const g=grau.get(id);
+        if(!niveis.has(g))niveis.set(g,[]);
+        niveis.get(g).push(id);
+        for(const ref of fichas[id].fontes)refs.add(ref);
+      }
+      descricao.textContent='Cada ascendente conta uma vez, na geração mais próxima de Sofia e Pedro. Incluem-se os percursos com reservas.';
+      const faixa=criar('div',corpo,'','ar-totais');
+      for(const [valor,titulo] of [[ids.length,'Ascendentes'],[niveis.size,'Gerações'],[refs.size,'Fontes distintas'],
+        [ids.filter(id=>resumo.repetidos.has(id)).length,'Em vários percursos']]){
+        const caixa=criar('div',faixa);
+        criar('strong',caixa,String(valor));
+        criar('span',caixa,titulo);
+      }
+      const maximo=Math.max(...[...niveis.values()].map(l=>l.length));
+      for(const [g,membros] of niveis){
+        const grupo=criar('details',corpo,'','ar-geracao');
+        const linha=criar('summary',grupo);
+        criar('span',linha,tituloGrau(g));
+        const barra=criar('div',linha,'','ar-barra-total');
+        criar('div',barra).style.width=(membros.length/maximo*100)+'%';
+        criar('strong',linha,String(membros.length));
+        grupo.ontoggle=()=>{
+          if(grupo.open&&grupo.childElementCount===1){
+            const lista=criar('div',grupo,'','ar-nomes');
+            for(const id of membros)pessoa(lista,id);
+          }
+        };
+      }
+    }
+    function parar(){
+      clearInterval(temporizador);
+      temporizador=null;
+      if(get('ar-play'))get('ar-play').textContent='Reproduzir';
+    }
+    function cronologia(ids,inclui){
+      const vidas=[],porAno=new Map();
+      for(const id of ids){
+        const p=pessoas[id];
+        const inicio=ano(p.nascimento),fim=ano(p.obito);
+        if(inicio&&fim&&fim>=inicio&&inclui(nome(id),p.local))vidas.push({id,inicio,fim});
+        for(const [tema,data,texto] of fichas[id].factos){
+          const y=ano(data);
+          if(!y||!inclui(nome(id),p.local,tema,texto))continue;
+          if(!porAno.has(y))porAno.set(y,[]);
+          porAno.get(y).push({id,tema,data,texto});
+        }
+      }
+      const anos=[...porAno.keys()].sort((a,b)=>a-b);
+      if(!anos.length){descricao.textContent='Sem acontecimentos datados nesta seleção.';return}
+      const min=anos[0],max=anos.at(-1);
+      const anoInicial=anos.filter(a=>a<=1900).at(-1)||min;
+      if(!anoAtual||anoAtual<min||anoAtual>max)anoAtual=anoInicial;
+      descricao.textContent='A escala usa anos explícitos. As barras vão do nascimento ao óbito registados e incluem os dois anos.';
+      const controlo=criar('div',corpo,'','ar-tempo');
+      const anoVisivel=criar('strong',controlo);
+      const play=acao(controlo,'Reproduzir',()=>{
+        if(temporizador){parar();return}
+        if(anoAtual===max)ver(min);
+        play.textContent='Pausa';
+        temporizador=setInterval(()=>{
+          const seguinte=anos.find(a=>a>anoAtual);
+          if(seguinte)ver(seguinte);
+          if(anoAtual===max)parar();
+        },1100);
+      });
+      play.id='ar-play';
+      play.disabled=min===max;
+      const anterior=acao(controlo,'‹',()=>{parar();ver(anoAtual-1)});
+      anterior.setAttribute('aria-label','Ano anterior');
+      const escala=criar('input',controlo);
+      escala.type='range';escala.min=min;escala.max=max;
+      escala.setAttribute('aria-label','Ano da cronologia');
+      escala.oninput=()=>{parar();ver(+escala.value)};
+      const seguinte=acao(controlo,'›',()=>{parar();ver(anoAtual+1)});
+      seguinte.setAttribute('aria-label','Ano seguinte');
+      const mapa=acao(controlo,'Ver no mapa',()=>{
+        parar();
+        document.dispatchEvent(new CustomEvent('mapa-ano',{detail:{ano:anoAtual,ramo:ramo.value}}));
+      });
+      mapa.title='Acontecimentos com localidade até ao ano selecionado';
+      const painel=criar('div',corpo,'','ar-painel');
+      function ver(y){
+        anoAtual=y;
+        anoVisivel.textContent=String(y);
+        escala.value=y;
+        anterior.disabled=y===min;seguinte.disabled=y===max;
+        painel.replaceChildren();
+        const eventos=criar('div',painel),lista=criar('div',painel);
+        const linhas=porAno.get(y)||[];
+        criar('h3',eventos,'Registos de '+y+' · '+linhas.length);
+        if(!linhas.length){
+          const proximo=anos.find(a=>a>y);
+          if(proximo)acao(eventos,'Avançar para '+proximo,()=>{parar();ver(proximo)});
+        }
+        for(const e of linhas){
+          const item=criar('div',eventos,'','ar-registo');
+          criar('small',item,e.tema+' · '+e.data);
+          pessoa(item,e.id);
+          if(e.texto)criar('p',item,e.texto);
+        }
+        const ativos=vidas.filter(v=>v.inicio<=y&&v.fim>=y).sort((a,b)=>a.inicio-b.inicio);
+        criar('h3',lista,'Vidas que incluem '+y+' · '+ativos.length);
+        if(!ativos.length)criar('p',lista,'Sem intervalos de vida completos para este ano.');
+        const largura=Math.max(50,...ativos.flatMap(v=>[y-v.inicio,v.fim-y]));
+        for(const v of ativos){
+          const linha=criar('div',lista,'','ar-vida');
+          const texto=criar('div',linha);
+          pessoa(texto,v.id);
+          criar('span',texto,v.inicio+' – '+v.fim);
+          const barra=criar('div',linha,'','ar-periodo');
+          const vida=criar('div',barra);
+          vida.style.left=50+(v.inicio-y)*50/largura+'%';
+          vida.style.width=(v.fim-v.inicio)*50/largura+'%';
+        }
+      }
+      ver(anoAtual);
+    }
+    function preencher(){
+      parar();
+      corpo.replaceChildren();
+      const termos=limparNome(pesquisaArquivo.value).split(/\s+/);
+      const inclui=(...campos)=>{
+        const texto=limparNome(campos.flat().join(' '));
+        return termos.every(t=>texto.includes(t));
+      };
+      const filtro=ramo.value==='paterno'?ramos[0]:ramos[1];
+      const ids=ramo.value==='ambos'?todos:todos.filter(id=>filtro.has(id));
+      const render={historias,documentos,duvidas,resumo:estatisticas,datas:cronologia};
+      render[pagina](ids,inclui);
+    }
+    function abrir(){
+      parar();
+      pagina=location.hash.slice(1);
+      const compacta=pagina==='compacta';
+      if(compacta)get('familia-barra').prepend(pesquisa);
+      else cabecalho.append(pesquisa);
+      get('familia-busca').placeholder=compacta?'Procurar uma pessoa':'Procurar';
+      get('familia-resultados').hidden=true;
+      for(const link of document.querySelectorAll('#arquivo-nav a,.ar-mais a')){
+        if(link.hash===location.hash)link.setAttribute('aria-current','page');
+        else link.removeAttribute('aria-current');
+      }
+      mais.open=false;
+      if(!Object.hasOwn(titulos,pagina))return;
+      get('ar-titulo').textContent=titulos[pagina];
+      tipoReserva.hidden=pagina!=='duvidas';
+      pesquisaArquivo.hidden=pagina==='resumo';
+      pesquisaArquivo.value='';
+      preencher();
+    }
+    ramo.onchange=tipoReserva.onchange=pesquisaArquivo.oninput=preencher;
+    window.addEventListener('hashchange',abrir);
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)parar()});
+    document.addEventListener('ficha-mapa',parar);
+    abrir();
   })();
 /* ascendente:fim */
   abrirBiografia();
