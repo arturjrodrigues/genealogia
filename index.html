@@ -604,6 +604,17 @@ main>.center{margin-bottom:0}
   #inicio>.tree .bridge[data-family="F12"] .wed time{font-size:13px}
 }
 
+#cemiterio-navais{margin:24px 0;scroll-margin-top:72px}
+#cemiterio-navais h3{margin:0;font:normal 26px/1.2 Georgia,serif}
+.lapides{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:20px}
+.lapides figure,.lapide-ficha{margin:0;min-width:0;font:14px/1.45 system-ui;color:#264741}
+.lapides a,.lapide-ficha a:first-child{position:relative;display:block}
+.lapides img,.lapide-ficha img{display:block;width:100%;height:auto;border-radius:10px}
+.lapides a span,.lapide-ficha a span{position:absolute;top:8px;right:8px;padding:4px 10px;background:#143a33ed;color:white;border-radius:14px;font:500 12px/1.45 system-ui}
+.lapides a:hover span,.lapide-ficha a:hover span{text-decoration:underline}
+.lapides figcaption,.lapide-ficha figcaption{margin:7px 0 4px;font-weight:600}
+.lapide-ficha{max-width:340px;margin:16px 0;font-size:13px}
+.lapide-ficha a:last-child{color:#146155;text-decoration:underline}
 </style>
 <main id="inicio">
 <style>
@@ -3563,6 +3574,34 @@ document.addEventListener('DOMContentLoaded',()=>{
 <div class="person"><small>Avó materna</small><b data-pessoa="I7">Franquelina Alves Carreira</b><span class="place">Navais · 17/09/1919 – 23/03/1992</span></div>
 <div class="bridge dated-row" data-family="F3"><a class="wed" href="#navais" title="Local indicado por Artur. Data por confirmar. Pesquisa de 1938 a 1945."><time>Navais</time><span>Início dos anos 1940? · Família</span></a></div>
 <div class="person root"><small>Mãe de Artur</small><b data-pessoa="I3">Luzia Alves da Costa Pereira</b><span class="place">1945</span></div></div>
+<div id="cemiterio-navais">
+  <h3>Cemitério de Navais</h3>
+  <p>As três fotografias mostram as inscrições das lápides. Selecione uma imagem para a ampliar.</p>
+  <div class="lapides">
+    <figure data-fichas="I6 I7">
+      <a href="navais-2537.jpg" target="_blank" rel="noopener">
+        <img src="navais-2537.jpg" width="1800" height="1350" loading="lazy" alt="Lápide em forma de livro, com Franquelina à esquerda e José à direita">
+        <span>Ampliar fotografia</span>
+      </a>
+      <figcaption>Franquelina Alves Carreira e José da Costa Pereira</figcaption>
+    </figure>
+    <figure data-fichas="I326 I327">
+      <a href="navais-2536.jpg" target="_blank" rel="noopener">
+        <img src="navais-2536.jpg" width="1800" height="1350" loading="lazy" alt="Lápide com o retrato de José António e Maria à esquerda e o de Edemundo à direita">
+        <span>Ampliar fotografia</span>
+      </a>
+      <figcaption>José António da Costa Pereira, Maria da C. Morais e Edemundo da Costa Pereira</figcaption>
+    </figure>
+    <figure>
+      <a href="navais-2535.jpg" target="_blank" rel="noopener">
+        <img src="navais-2535.jpg" width="1800" height="1350" loading="lazy" alt="Lápide de pedra escura com os retratos de Luís e Luzia e as inscrições a dourado">
+        <span>Ampliar fotografia</span>
+      </a>
+      <figcaption>Luís da Silva Ribeiro e Luzia da Costa Pereira</figcaption>
+    </figure>
+  </div>
+  <p class="note">A inscrição de Franquelina indica 18 de setembro de 1919. A família indica o nascimento a 17 e o registo a 19. A presença de vários nomes na mesma lápide, por si só, não confirma o parentesco.</p>
+</div>
 <div class="archives"><article><h3>Onde termina a pesquisa online</h3>
 <p>Os <a href="https://digitarq.arquivos.pt/fileViewer/8cfb95c5147b455e899ec20f5cc9c99f?isRepresentation=false">casamentos de Navais</a> no catálogo paroquial terminam em 30/04/1911. Pesquisei os nomes e os anos de 1938 a 1945 no Digitarq. Não encontrei um assento ou índice que identifique o casal. Os livros desses anos não foram consultados.</p></article>
 <article><h3>Os pais de José</h3><p>A família confirmou José António da Costa Pereira e Maria da Costa Morais como pais de José. Falta a confirmação pelo assento civil do filho.</p>
@@ -4157,6 +4196,7 @@ document.addEventListener('DOMContentLoaded',()=>{
         listaDeFactos(name,other.filter(e=>keys.includes(e[0])),help);
         other=other.filter(e=>!keys.includes(e[0]));
       }
+      mostrarLapide(id,perfil);
       listaDeFactos('Identificação e notas',other);
       if(reservados.has(id))criar('p',perfil,'Nesta edição, os dados biográficos das pessoas vivas limitam-se aos anos de nascimento e casamento confirmados.','intro');
       else if(!f.factos.length)criar('p',perfil,'Ainda não há acontecimentos biográficos registados para esta pessoa.');
@@ -4166,6 +4206,18 @@ document.addEventListener('DOMContentLoaded',()=>{
   }
   modos.onclick=e=>{const b=e.target.closest('button');if(b)mudar(b.dataset.vista)};
   perfil.onclick=e=>{const b=e.target.closest('[data-ref]');if(b)mudar('fontes',b.dataset.ref)};
+  function mostrarLapide(id, destino){
+    if(reservados.has(id))return;
+    const foto=document.querySelector('#cemiterio-navais figure[data-fichas~="'+id+'"]');
+    if(!foto)return;
+    const copia=foto.cloneNode(true);
+    copia.className='lapide-ficha';
+    const galeria=criar('a',copia,'Ver as três fotografias do cemitério de Navais');
+    galeria.href='#cemiterio-navais';
+    galeria.target='_blank';
+    galeria.rel='noopener';
+    destino.append(copia);
+  }
   function abrirBiografia(){
     const match=location.hash.match(/^#bio-(I\d+)$/);
     if(!match||!pessoas[match[1]])return;
@@ -5382,6 +5434,7 @@ document.addEventListener('DOMContentLoaded',()=>{
         criar('h3',info,nota[0]+(nota[1]?' · '+nota[1]:''));
         criar('p',info,nota[2]);
       }
+      mostrarLapide(id,info);
       const familia=criar('div',info,'','lq-familia');
       for(const [grupo,ids] of gruposFamiliaLeque(ficha.familia,unioes.get(id))){
         if(!ids.length)continue;
