@@ -2047,7 +2047,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 @media screen{
   .vista-mapa.compacta :is(#explorar,.nota-publica){display:none}
   .vista-mapa #mapa{display:block;--art:#25816e;--sara:#b6792f;--rule:#dde4df;--card:white;--sage:#e7f0ec;
-    --avo-0:#367baf;--avo-1:#25816e;--avo-2:#b6792f;--avo-3:#9268b3;font:13px/1.45 system-ui,sans-serif}
+    --avo-0:#105bbe;--avo-1:#007548;--avo-2:#b94a06;--avo-3:#8429ac;font:13px/1.45 system-ui,sans-serif}
   #mapa [hidden]{display:none}
   #mapa :where(button,select,input){font:inherit;color:inherit;cursor:pointer}
   #mapa :where(button,select):hover{background:#edf3f0}
@@ -2099,15 +2099,15 @@ svg.leaflet-image-layer.leaflet-interactive path {
   #geo-legenda{position:absolute;bottom:27px;left:50%;transform:translateX(-50%);justify-content:center;
     padding:4px;box-shadow:0 3px 12px #163a3015;border:1px solid #dce5df;background:#fffffff5;border-radius:25px;gap:1px;max-width:98%}
   #geo-legenda button{font-weight:550;padding:7px 10px;color:var(--texto)}
-  #geo-legenda button:before{content:'';width:10px;height:10px;border-radius:100%;background:var(--acento)}
+  #geo-legenda .geo-inicial{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--acento);color:white;font:750 11px/1 system-ui}
   #geo-legenda button:is(:hover,[aria-pressed=true]){background:var(--cor)}
   #geo-legenda button[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--acento)}
-  #geo-legenda span{padding:5px 12px;white-space:nowrap}
-  @container(max-width:415px){
+  #geo-legenda>span{padding:5px 12px;white-space:nowrap}
+  @container(max-width:445px){
     #geo-legenda button{font-size:11px;padding:7px 5px;gap:4px}
-    #geo-legenda button:before{width:8px;height:8px}
+    #geo-legenda .geo-inicial{width:17px;height:17px;font-size:10px}
   }
-  @container(max-width:335px){
+  @container(max-width:365px){
     #geo-legenda{display:grid;grid-template-columns:repeat(2,1fr);padding:3px;border-radius:14px}
     #geo-legenda button{padding:5px 9px;justify-content:start}
   }
@@ -2118,14 +2118,16 @@ svg.leaflet-image-layer.leaflet-interactive path {
   #geo-folha .geo-cidade{font:600 10px/1.2 system-ui;letter-spacing:1.4px;color:#617d74;text-transform:uppercase}
   #geo-folha .geo-oceano{color:#538092;text-shadow:none;letter-spacing:3px;font:italic 16px Georgia;transform-origin:center}
   .leaflet-container .geo-label{color:#203f3c;font:600 12px/1.2 system-ui}
-  .geo-marca,.geo-badge{display:grid;place-items:center;border-radius:50%;color:var(--ink);font:700 12px/1 system-ui}
-  .leaflet-container .geo-marca{background:var(--cores);box-sizing:border-box;padding:4px;outline:1.5px solid white;box-shadow:0 2px 5px #1c3e3a35}
-  .geo-marca span{background:#fff;height:100%;width:100%;display:grid;place-items:center;border-radius:50%}
-  @container(max-width:380px){.geo-marca span{font-size:11px}}
-  .geo-marca.geo-incerta{outline:1px dashed #6f5638;outline-offset:2px}
-  .leaflet-container .geo-marca:is(:hover,.geo-realce,.geo-foco,:focus-visible){outline:2px solid #a36925;outline-offset:2px;box-shadow:0 0 0 7px #dca45355}
+  .leaflet-container .geo-marca,.geo-badge{display:grid;place-items:center;border-radius:50%;background:var(--cores);
+    color:white;font:750 13px/1 system-ui;font-variant-numeric:tabular-nums;text-shadow:0 1px 2px #00132c80}
+  .leaflet-container .geo-marca{box-sizing:border-box;box-shadow:0 0 0 2px white,0 2px 7px #1c3e3a50}
+  .geo-marca>span{display:grid;justify-items:center;gap:1px}
+  .geo-marca .geo-sigla{font:750 10px/1 system-ui;letter-spacing:.03em}
+  .geo-marca.geo-incerta{outline:1px dashed #58452a;outline-offset:2px}
+  .leaflet-container .geo-marca:is(:hover,.geo-realce,.geo-foco,:focus-visible){outline:2px solid #153f3d;outline-offset:2px;box-shadow:0 0 0 2px white,0 0 0 7px #163a3026}
   #geo-folha .geo-dica{font:600 12px/1.4 system-ui;color:var(--ink);padding:9px 12px;border:0;box-shadow:0 2px 10px #18352e22;border-radius:10px;white-space:normal;width:max-content;max-width:min(215px,50vw)}
   .geo-dica small{display:block;font:12px/1.5 system-ui;color:var(--muted);text-transform:none;letter-spacing:0}
+  .geo-apelidos{display:flex;flex-wrap:wrap;gap:2px 9px;margin-top:3px;font:650 11px/1.35 system-ui}
   .geo-col{display:flex;flex-direction:column;min-height:0}
   .geo-tabs{padding:8px;gap:4px;border-bottom:1px solid var(--rule)}
   #mapa .geo-tabs button{font-weight:550;flex:1;color:#586b61;font-size:13px;border:0;border-radius:20px;padding:8px 4px}
@@ -2140,8 +2142,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   .geo-item:after{content:"›";font:21px/1 Georgia;color:#728678}
   .geo-item strong{display:block;font:normal 18px/1.2 Georgia,serif;letter-spacing:-.02em}
   .geo-item em,.geo-mut{display:block;font:12px/1.45 system-ui;color:#58695f;margin-top:3px}
-  .geo-badge{position:relative;width:34px;height:34px;flex:none;background:white}
-  .geo-badge:before{content:'';position:absolute;inset:0;border-radius:50%;background:var(--cores);mask:radial-gradient(closest-side,transparent 77%,black 82%)}
+  .geo-badge{width:36px;height:36px;flex:none}
   #geo-conteudo h3{margin:8px 0 0;font:24px/1.2 Georgia,serif}
   #geo-conteudo p{margin:12px 0;line-height:1.5}
   #geo-conteudo .geo-link,#mapa #geo-limpar{color:#196154;font-size:12px;border:0;border-radius:4px;padding:3px 4px;text-decoration:underline;text-underline-offset:3px}
@@ -2201,7 +2202,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     #mapa #geo-total{font-size:11px}
     #mapa #geo-tipos{grid-template-columns:1fr 1fr}
     #mapa .geo-tempo #geo-grau{min-width:70px}
-    #mapa #geo-legenda span{grid-column:1/-1}
+    #mapa #geo-legenda>span{grid-column:1/-1}
     #geo-folha .leaflet-control-attribution{font-size:8px}
     #mapa #geo-ramos button{flex:1}
     #mapa #geo-pessoa{max-width:none;padding:6px 10px}
@@ -2279,10 +2280,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
       <div id="geo-conteudo" tabindex="0" aria-label="Resultados do mapa"></div>
     </div>
   </div>
-  <div class="geo-rodape"><span>Os círculos contam pessoas distintas. O tracejado assinala dados por confirmar.</span><button id="geo-limpar">Repor filtros</button></div>
+  <div class="geo-rodape"><span>O número indica pessoas distintas. As iniciais identificam os ramos. O tracejado assinala dados por confirmar.</span><button id="geo-limpar">Repor filtros</button></div>
   <div class="geo-info">Os locais de pessoas vivas estão excluídos.
     <details><summary>Como ler o mapa e consultar as fontes</summary>
-      <p>Nos dois ramos, as gerações contam-se a partir de Sofia e Pedro. A escala começa nos avós porque os locais dos pais estão protegidos. Ao escolher outra pessoa, a escala começa nela. O mapa reúne localidades conhecidas a partir de acontecimentos e fichas. O acumulado reúne as gerações até à selecionada. Um casamento pode abranger dois ascendentes. Cada pessoa conta uma vez por localidade e uma vez no total, mesmo se aparecer em vários ramos. A cor de cada avô segue a do leque. Cada segmento assinala a presença desse ramo no círculo, independentemente do número de pessoas. Seleciona o apelido para isolar o ramo e volta a selecioná-lo para regressar à vista anterior.</p>
+      <p>Nos dois ramos, as gerações contam-se a partir de Sofia e Pedro. A escala começa nos avós porque os locais dos pais estão protegidos. Ao escolher outra pessoa, a escala começa nela. O mapa reúne localidades conhecidas a partir de acontecimentos e fichas. O acumulado reúne as gerações até à selecionada. Um casamento pode abranger dois ascendentes. Cada pessoa conta uma vez por localidade e uma vez no total, mesmo se aparecer em vários ramos. As iniciais R, P, M e B correspondem a Rodrigues, Pereira, Machado e Barbosa. Quando há vários ramos, o círculo divide-se em setores iguais. As cores indicam quais os ramos presentes, independentemente do número de pessoas de cada ramo. Seleciona o apelido para isolar o ramo e volta a selecioná-lo para regressar à vista anterior.</p>
       <p>Os pontos representam freguesias de referência em 2012 ou concelhos quando só é possível localizar a pessoa com esse grau de precisão. A localização é aproximada e os limites podem ter mudado. Nos grupos, o nome é o da localidade com mais pessoas e o sinal + indica quantas outras estão agrupadas. Seleciona o círculo para as separar.</p>
       <p>Cartografia simplificada a partir da <a href="https://www.dgterritorio.gov.pt/cartografia/cartografia-tematica/caop#20121" target="_blank" rel="noreferrer">CAOP 2012.1, Direção-Geral do Território</a>. Rios principais aproximados a partir de <a href="https://www.hydrosheds.org/products/hydrorivers" target="_blank" rel="noreferrer">HydroRIVERS v1, HydroSHEDS, Lehner e Grill (2013)</a>. Costa da Galiza a partir de <a href="https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-coastline/" target="_blank" rel="noreferrer">Natural Earth</a>. Mapa interativo com <a href="https://leafletjs.com/" target="_blank" rel="noreferrer">Leaflet</a>. As ligações ao OpenStreetMap abrem a zona da localidade escolhida.</p>
     </details>
@@ -2342,12 +2343,21 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.*/
   map.on('zoomend',limites);limites();
 }
 
-function agruparLocais(porLocal,pix,largura){
+function ramosNoCirculo(eventos){
+  return [...new Set(eventos.flatMap(e=>e.cores??[]))].sort((a,b)=>a-b);
+}
+
+function agruparLocais(porLocal,pix,largura,comIniciais=false){
   // Juntar sempre os vizinhos mais próximos para evitar cadeias de sobreposições.
   // O centro representa a média das localidades, sem ponderação pelo número de eventos.
   function grupo(keys,ev,xy){
     const n=new Set(ev.map(e=>e.id)).size;
-    const r=Math.round((largura<380?9:largura<460?10:12)+Math.min(9,Math.log2(n+1)*1.25));
+    let r=Math.round((largura<380?9:largura<460?10:12)+Math.min(9,Math.log2(n+1)*1.25));
+    if(comIniciais){
+      // Reservar espaço para a segunda linha antes de calcular as colisões.
+      const minimo=[0,15,16,18,21][ramosNoCirculo(ev).length];
+      r=Math.max(minimo,14+Math.round(Math.min(8,Math.log2(n+1))));
+    }
     return {keys,ev,xy,n,r};
   }
   const regioes=Array.from(porLocal,([k,ev])=>grupo([k],ev,pix(k)));
@@ -2418,9 +2428,10 @@ function marcarLocaisFamilia(map,pontos,lista,rotulo,escolher){
 }
 
 function gradienteRamos(paleta){
-  if(!paleta.length)return 'var(--art)';
+  if(!paleta.length)return '#3b555e';
   if(paleta.length===1)return paleta[0];
-  return 'conic-gradient('+paleta.map((cor,i)=>cor+' '+100*i/paleta.length+'% '+100*(i+1)/paleta.length+'%').join(',')+')';
+  // Começar à esquerda e manter a ordem da legenda.
+  return 'conic-gradient(from '+(-360/paleta.length)+'deg,'+paleta.map((cor,i)=>cor+' '+100*i/paleta.length+'% '+100*(i+1)/paleta.length+'%').join(',')+')';
 }
 
 document.addEventListener('DOMContentLoaded',()=>{
@@ -2467,9 +2478,24 @@ document.addEventListener('DOMContentLoaded',()=>{
   const avos=['I1','I24'].flatMap((pai,i)=>(familias[pessoas[pai].familia]?.pais||[]).map((id,j)=>({
     id,pai,indice:i*2+j,nome:pessoas[id].nome.split(' ').at(-1),geracoes:arvore(id,2)
   })));
-  const cores=lista=>[...new Set(lista.flatMap(e=>e.cores))].sort().map(i=>'var(--avo-'+i+')');
-  function pintar(no,lista){
-    no.style.setProperty('--cores',gradienteRamos(cores(lista)));
+  const corRamo=i=>'var(--avo-'+i+')';
+  const apelidos=new Map(avos.map(a=>[a.indice,a.nome]));
+  const nomesRamos=indices=>indices.map(i=>apelidos.get(i)).join(' · ');
+  function pintar(no,indices){
+    no.style.setProperty('--cores',gradienteRamos(indices.map(corRamo)));
+  }
+  function identificar(no,indices){
+    if(!indices.length)return;
+    const sigla=criar(no,'span',indices.map(i=>apelidos.get(i)[0]).join(''),'geo-sigla');
+    sigla.setAttribute('aria-hidden','true');
+  }
+  function legendaRamos(no,indices){
+    if(!indices.length)return;
+    const lista=criar(no,'span','','geo-apelidos');
+    for(const i of indices){
+      const nome=criar(lista,'span',apelidos.get(i));
+      nome.style.color=corRamo(i);
+    }
   }
   let porAno=false,anoPedido=null;
   const periodo=e=>porAno?e.ano:e.g;
@@ -2514,7 +2540,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     const size=map.getSize(),ocupados=[[0,0,55,126],[size.x-52,0,52,52],[0,size.y-28,size.x,28]];
     const legenda=el('geo-legenda');
     ocupados.push([legenda.offsetLeft-legenda.offsetWidth/2,legenda.offsetTop,legenda.offsetWidth,legenda.offsetHeight]);
-    const regioes=agruparLocais(porLocal,pix,size.x);
+    const regioes=agruparLocais(porLocal,pix,size.x,['ambos','I1','I24'].includes(ramo));
     function texto(x,y,txt,cls,w,alto=15){
       if(x<3||x+w>size.x-3||y<3||y+alto>size.y-3||
          ocupados.some(([a,b,c,d])=>x<a+c+3 && x+w>a-3 && y<b+d+2 && y+alto>b-2))return false;
@@ -2535,19 +2561,23 @@ document.addEventListener('DOMContentLoaded',()=>{
       const duvida=g.ev.some(e=>e.incerto);
       const nomes=keys.map(k=>locais[k][0]);
       const grupo=nomes.slice(0,3).join(' · ')+(keys.length>3?' +'+(keys.length-3):'');
-      const titulo=grupo+' · '+plural(n,'pessoa','pessoas')+(duvida?' · Inclui dados por confirmar':'')+(keys.length>1?' · Ampliar grupo':'');
+      const indices=ramosNoCirculo(g.ev);
+      const titulo=grupo+' · '+plural(n,'pessoa','pessoas')+(indices.length?' · '+nomesRamos(indices):'')+
+        (duvida?' · Inclui dados por confirmar':'')+(keys.length>1?' · Ampliar grupo':'');
       const numero=document.createElement('span');
       numero.textContent=n;
+      identificar(numero,indices);
       const marker=L.marker(map.containerPointToLatLng(g.xy),{riseOnHover:true,
         icon:L.divIcon({className:'geo-marca'+(duvida?' geo-incerta':'')+(ativo?' geo-foco':''),html:numero,iconSize:[s,s]})}).addTo(marcas);
       const node=marker.getElement();
-      pintar(node,g.ev);
+      pintar(node,indices);
       for(const k of keys)marcadores.set(k,node);
       node.setAttribute('aria-label',titulo);node.setAttribute('role','button');
       const dica=document.createElement('div');
       dica.textContent=grupo;
+      legendaRamos(dica,indices);
       criar(dica,'small',plural(n,'pessoa','pessoas')+' · '+(keys.length>1?'Ampliar grupo':'Ver registos'));
-      marker.bindTooltip(dica,{direction:g.xy.y<90?'bottom':'top',className:'geo-dica',offset:[0,g.xy.y<90?r:-r]});
+      marker.bindTooltip(dica,{direction:g.xy.y<145?'bottom':'top',className:'geo-dica',offset:[0,g.xy.y<145?r:-r]});
       marker.on('click',()=>escolher(keys));
       marker.on('keydown',e=>{
         if(e.originalEvent.key===' '||e.originalEvent.key==='Enter'){
@@ -2646,6 +2676,10 @@ document.addEventListener('DOMContentLoaded',()=>{
         legenda.querySelector('[data-avo="'+a.indice+'"]')?.focus({preventScroll:true});
       });
       b.dataset.avo=a.indice;
+      b.style.setProperty('--acento',corRamo(a.indice));
+      const inicial=criar(b,'span',a.nome[0],'geo-inicial');
+      inicial.setAttribute('aria-hidden','true');
+      b.prepend(inicial);
       b.title='Ramo de '+pessoas[a.id].nome;
       b.setAttribute('aria-pressed',String(avo===a));
     }
@@ -2717,7 +2751,8 @@ document.addEventListener('DOMContentLoaded',()=>{
   function item(k){
     const reg=porLocal.get(k);
     const b=acao(regiao,'','geo-item',()=>escolher([k]));
-    pintar(criar(b,'span',String(contar(reg)),'geo-badge'),reg);
+    const indices=ramosNoCirculo(reg);
+    pintar(criar(b,'span',String(contar(reg)),'geo-badge'),indices);
     b.onmouseenter=b.onfocus=()=>marcadores.get(k)?.classList.add('geo-realce');
     b.onmouseleave=b.onblur=()=>marcadores.get(k)?.classList.remove('geo-realce');
     const s=criar(b,'span');
@@ -2725,11 +2760,13 @@ document.addEventListener('DOMContentLoaded',()=>{
     const anos=reg.map(e=>e.ano).filter(a=>/^\d{4}$/.test(a)).sort();
     const tempo=anos.length?' · '+anos[0]+(anos[0]===anos.at(-1)?'':'–'+anos.at(-1)):'';
     criar(s,'em',locais[k][1]+tempo);
+    legendaRamos(s,indices);
   }
   function detalhe(k){
     const reg=porLocal.get(k);
     criar(regiao,'h3',locais[k][0]);
     criar(regiao,'div',locais[k][1]+' · '+plural(contar(reg),'pessoa','pessoas'),'geo-mut');
+    legendaRamos(regiao,ramosNoCirculo(reg));
     const link=criar(regiao,'a','Ver no OpenStreetMap ↗','geo-mut');
     link.href='https://www.openstreetmap.org/#map=14/'+pontos[k].join('/');
     link.target='_blank';link.rel='noopener noreferrer';
@@ -2738,8 +2775,9 @@ document.addEventListener('DOMContentLoaded',()=>{
       const linhas=reg.filter(e=>e.id===id);
       const box=criar(regiao,'div','','geo-registo');
       const nome=criar(box,'strong');
-      pintar(criar(nome,'i','','geo-pt'),linhas);nome.append(pessoas[id].nome);
-      criar(box,'div',grau(linhas[0].g),'geo-mut');
+      const indices=ramosNoCirculo(linhas);
+      pintar(criar(nome,'i','','geo-pt'),indices);nome.append(pessoas[id].nome);
+      criar(box,'div',[grau(linhas[0].g),nomesRamos(indices)].filter(Boolean).join(' · '),'geo-mut');
       for(const e of linhas){
         const outro=e.ids.find(ref=>ref!==id);
         criar(box,'div',categorias[e.t][0]+(outro?' com '+pessoas[outro].nome:'')+
@@ -2782,7 +2820,9 @@ document.addEventListener('DOMContentLoaded',()=>{
       criar(s,'em',a===b?'Freguesia comum':'≈ '+km.toFixed(1).replace('.',',')+' km');
       if(melhor)for(const e of [melhor.x,melhor.y]){
         const t=criar(s,'em');
-        criar(t,'i','','geo-pt '+e.ramo);t.append(' '+pessoas[e.id].nome+' · '+e.ano+(e.incerto?' (?)':''));
+        pintar(criar(t,'i','','geo-pt'),e.cores);
+        t.append(' '+pessoas[e.id].nome+' · '+e.ano+(e.incerto?' (?)':''));
+        legendaRamos(t,e.cores);
       }
     }
   }
