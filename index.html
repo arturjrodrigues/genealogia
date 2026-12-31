@@ -375,6 +375,11 @@ main>.center{margin-bottom:0}
   .asc-vias li::marker{font-weight:700;color:#69488f}
   .vias-fim{font-weight:650;color:#513975}
   #asc-lista .vias-nota{margin:12px 0 0}
+  #asc-lista .asc-anterior{display:block;color:#604185;font-weight:600}
+  #asc-lista .asc-remissao{color:#573d7e;background:#f2ecfa;border:1px solid #c8b8dc;
+    padding:7px 12px;border-radius:8px;font:600 13px/1.4 system-ui;text-align:left}
+  #asc-lista .asc-remissao:is(:hover,:focus-visible){color:white;background:#604185}
+  #ascendencia[data-vista=asc] #asc-filtros{max-height:28dvh;overflow-y:auto;padding:2px}
   #asc-lista h3{flex-wrap:wrap}
   #explorar .evento{flex-wrap:wrap}
   #explorar .enlace>a{color:inherit;text-decoration:none}
@@ -4325,6 +4330,12 @@ document.addEventListener('DOMContentLoaded',()=>{
     const repetidos=new Map([...caminhos].filter(([,vias])=>vias.length>1));
     // O ramo mais longo pode terminar numa pessoa já contada numa geração anterior.
     resumo.profundidade=lugares.length;
+    // A ficha permite consultar cada geração. Em «Todos» cada pessoa mantém
+    // uma única ficha, na geração mais próxima, com remissões nas restantes.
+    resumo.niveis=lugares.map((n,i)=>({
+      lugares:n,grupos:resumo.geracoes[i]?.grupos||[],
+      total:resumo.geracoes[i]?.total||0,anteriores:new Map()
+    }));
     resumo.repetidos=repetidos;
     resumo.porId=new Map();
     for(const [i,geracao] of resumo.geracoes.entries()){
@@ -4342,6 +4353,17 @@ document.addEventListener('DOMContentLoaded',()=>{
           if(pai.vias)pai.origens=vias.map(v=>origens.get(v));
           pai.incerteza=tipoIncerteza(pai,filho);
           resumo.porId.set(pai.id,pai);
+          for(const via of pai.vias||[]){
+            const nivel=via.length-2;
+            if(nivel===i)continue;
+            const {anteriores}=resumo.niveis[nivel];
+            if(!anteriores.has(pai.id)){
+              anteriores.set(pai.id,{pais:[pai],filhos:[],primeira:i});
+              resumo.niveis[nivel].total++;
+            }
+            const {filhos}=anteriores.get(pai.id);
+            if(!filhos.includes(via.at(-2)))filhos.push(via.at(-2));
+          }
           const ramo=descendencias.get(pai.id);
           const nivel=ramo.geracoes[i]??={grupos:[],total:0};
           const via=i===0?null:casal.filhos.join(',');
@@ -4441,7 +4463,8 @@ document.addEventListener('DOMContentLoaded',()=>{
   }
   function mostrarParentesco(){
     const {id,filtro,vista}=atual, desc=vista==='desc';
-    const {geracoes,total}=(desc?descendencias:resumos).get(id);
+    const ramo=(desc?descendencias:resumos).get(id);
+    const geracoes=desc?ramo.geracoes:ramo.niveis, total=ramo.total;
     lista.setAttribute('aria-label',desc?'Descendentes por geração':'Ascendentes por geração');
     const resumo=get('asc-total');
     filtros.replaceChildren();
@@ -4489,7 +4512,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   }
   function mostrarLista(){
     const {id,filtro,vista}=atual, desc=vista==='desc';
-    const {geracoes}=(desc?descendencias:resumos).get(id);
+    const geracoes=desc?descendencias.get(id).geracoes:resumos.get(id).niveis;
     lista.replaceChildren();
     if(!geracoes.length)criar('p',lista,desc?'Não há filhos registados para '+pessoas[id].nome+'.':
       'Os nomes dos pais de '+pessoas[id].nome+' ainda não constam dos dados reunidos.');
@@ -4499,15 +4522,18 @@ document.addEventListener('DOMContentLoaded',()=>{
     const parcial=apenasVias||tipo;
     if(tipo)criar('p',lista,incertezas[tipo].corpo,'vias-nota');
     if(apenasVias)criar('p',lista,'O número junto ao nome indica quantas vias levam à pessoa. Cada antepassado aparece uma vez, na geração mais próxima.','vias-nota');
+    if(!desc && filtro===-1 && geracoes.some(g=>g.anteriores.size))
+      criar('p',lista,'Cada pessoa conta uma só vez no total. Seleciona uma geração para ver também quem aparece noutras gerações.','vias-nota');
     for(const [i,geracao] of geracoes.entries()){
       if(!parcial && filtro!==-1 && filtro!==i)continue;
       const n=parcial?geracao.grupos.flatMap(g=>g.pais).filter(selecionar).length:0;
       if(parcial&&!n)continue;
       const titulo=criar('h3',lista,tituloGeracao(i));
-      const prefixo=geracao.lugares>geracao.total?geracao.total+' pessoas · ':'';
+      const prefixo=geracao.lugares>geracao.total?geracao.total+(geracao.total===1?' pessoa · ':' pessoas · '):'';
       const contagem=desc?String(geracao.total):prefixo+geracao.lugares+' de '+2**(i+1)+(prefixo?' lugares':'');
       criar('span',titulo,parcial?n+(n===1?' pessoa':' pessoas'):contagem);
-      for(const grupo of geracao.grupos){
+      const grupos=!desc && filtro===i?[...geracao.grupos,...geracao.anteriores.values()]:geracao.grupos;
+      for(const grupo of grupos){
         const membros=desc?grupo.membros:parcial?grupo.pais.filter(selecionar):grupo.pais;
         if(!membros.length)continue;
         const bloco=criar('div',lista,'','asc-casal');
@@ -4529,6 +4555,7 @@ document.addEventListener('DOMContentLoaded',()=>{
             selo.setAttribute('aria-label',selo.title);
           }
           const detalhes=criar('span',linha,'','asc-dados');
+          if(grupo.primeira!==undefined)criar('span',detalhes,'Primeira ocorrência · '+tituloGeracao(grupo.primeira),'asc-anterior');
           if(!desc)detalheIncerteza(detalhes,pessoa);
           dados(pessoa.id,detalhes);
           if(pessoa.incerto && !/ligação/i.test(avisos[pessoa.id]||''))
@@ -4540,6 +4567,18 @@ document.addEventListener('DOMContentLoaded',()=>{
         if(['I96','I24','I70','I77'].includes(grupo.filho))criar('div',bloco,'Filiação confirmada por Artur.','asc-casamento');
         if(grupo.filho==='I36')criar('div',bloco,'O pai de Gertrudes continua por identificar.','asc-casamento');
         if(['I188','I189'].includes(grupo.filho)&&grupo.pais.length===1)criar('div',bloco,'O batismo não identifica o pai.','asc-casamento');
+      }
+      if(!desc && filtro===-1 && geracao.anteriores.size){
+        const anteriores=geracao.anteriores;
+        const texto=anteriores.size===1
+          ?'Ver '+pessoas[anteriores.keys().next().value].nome+' nesta geração'
+          :'Ver '+anteriores.size+' pessoas já incluídas no total';
+        const ver=criar('button',lista,texto,'asc-remissao');
+        ver.onclick=()=>{
+          const alvo=filtros.querySelector('[data-filtro="'+i+'"]');
+          alvo.click();
+          alvo.focus();
+        };
       }
     }
     lista.scrollTop=0;
