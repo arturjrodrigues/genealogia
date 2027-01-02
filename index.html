@@ -1016,7 +1016,7 @@ main>.center{margin-bottom:0}
   <div class="ci-barra">
     <div id="ci-raizes" role="group" aria-label="Ponto de partida"></div>
     <button id="ci-voltar" type="button" hidden>← Voltar</button>
-    <button id="ci-ligar" type="button" aria-expanded="false" aria-controls="ci-comuns" hidden>Ver ligações</button>
+    <button id="ci-ligar" type="button" aria-expanded="false" aria-controls="ci-painel" hidden>Ver ligações</button>
     <div class="ci-limite">
       <label for="ci-niveis">Gerações</label>
       <select id="ci-niveis"></select>
@@ -1034,6 +1034,7 @@ main>.center{margin-bottom:0}
     </div>
     <aside id="ci-painel" aria-label="Explorar a ascendência">
       <div id="ci-comuns" hidden>
+        <button id="ci-regressar" type="button">← Todas as ligações</button>
         <label id="ci-contagem" for="ci-partilhado"></label>
         <div>
           <button type="button" id="ci-anterior" aria-label="Ascendente comum anterior">‹</button>
@@ -3416,6 +3417,13 @@ document.addEventListener('DOMContentLoaded',()=>{
   #ci-desenho g path.ci-ligado{fill:var(--forte)}
   #ci-desenho g path.ci-comum{fill:#ffdc8d;stroke:#915709;stroke-width:1.6px;vector-effect:non-scaling-stroke}
   #ci-desenho.ci-ligacoes g path.ci-via{stroke:var(--texto);stroke-width:1.2px;vector-effect:non-scaling-stroke}
+  #ci-desenho.ci-geral:not(.ci-ligacoes) path[data-i]{opacity:.64}
+  #ci-rede{pointer-events:none;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  #ci-rede g{stroke:var(--acento,#9b6111)}
+  #ci-rede path{stroke-width:min(1.7px,var(--max-traco));stroke-opacity:var(--opacidade)}
+  #ci-rede .ci-pontas{stroke-width:min(var(--ponta),calc(2 * var(--max-traco)));stroke-opacity:.84}
+  @media(hover:hover) and (pointer:fine){#ci-rede path{pointer-events:stroke;cursor:pointer}}
+  #ci-desenho.ci-ligacoes #ci-rede{opacity:.13}
   #ci-fios{pointer-events:none;fill:none;stroke:#95590d;stroke-linecap:round;stroke-linejoin:round;stroke-width:4}
   #ci-fios path{stroke-width:min(4px,calc(2 * var(--max-traco)))}
   #ci-fios .ci-halo{stroke:white;stroke-width:min(8px,calc(4 * var(--max-traco)))}
@@ -3426,6 +3434,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   #ci-nomes{pointer-events:none}
   #ci-nomes text{text-anchor:middle;dominant-baseline:central;font-family:Georgia,serif;fill:var(--texto)}
   #ci-nomes text.ci-centro{fill:white}
+  #ci-desenho.ci-geral #ci-nomes text:not(.ci-centro){paint-order:stroke;stroke:color-mix(in srgb,var(--cor) 62%,white);stroke-width:.2em;stroke-linejoin:round}
   #ci-balao{position:fixed;pointer-events:none;z-index:1101;max-width:min(320px,86vw);padding:9px 14px;
     box-shadow:0 3px 15px #1d373621;color:white;background:var(--ink);border-radius:11px}
   #ci-painel{position:relative;display:flex;flex-direction:column;min-height:0;max-height:100%;background:white;
@@ -3448,6 +3457,14 @@ document.addEventListener('DOMContentLoaded',()=>{
   #ci-comuns>div{display:flex;align-items:center;gap:4px}
   #ci-comuns select{min-width:0;flex:1;padding:7px;border-color:#e7d8bd;border-radius:9px;font-size:12px;text-overflow:ellipsis}
   #ci-comuns button{padding:0;width:28px;height:32px;border-color:#e7d8bd;font-size:20px;line-height:1;color:#78480a}
+  #ci-comuns #ci-regressar{width:auto;height:auto;font-size:12px;background:none;border:0;margin:0 2px 10px}
+  #ci-cabecalho input[type=search]{box-sizing:border-box;width:100%;margin-top:12px;padding:8px 12px;
+    background:white;border:1px solid #d5ded9;border-radius:20px;font:13px system-ui;color:var(--ink)}
+  #ci-lista .ci-repetido[hidden]{display:none}
+  #ci-lista .ci-repetido.ci-cruzamento{--acento:#9b6111;--texto:#704417;--cor:#f7ecda}
+  #ci-lista .ci-repetido:before{content:'';flex:none;width:9px;height:9px;border-radius:50%;background:var(--acento,#9b6111)}
+  #ci-lista .ci-repetido strong{margin-left:auto;white-space:nowrap;font-size:11px;color:var(--texto)}
+  #ci-lista .ci-repetido:hover,#ci-lista .ci-repetido:focus-visible{background:var(--cor)}
   #ci-painel .ci-ver{margin-top:9px}
   #ci-painel .ci-ver button{font-size:12px;padding:5px 11px}
   #ci-painel p.ci-chave,#ci-painel p.ci-aviso{font-size:12px;margin-top:8px}
@@ -6041,6 +6058,15 @@ document.addEventListener('DOMContentLoaded',()=>{
       return [inicio,fim];
     }
 
+    // Unir lugares vizinhos pela ordem do círculo, a partir da maior lacuna.
+    // Assim n lugares ficam todos ligados com n-1 curvas, mesmo em anéis distintos.
+    function ordenarLugares(vias){
+      const angulo=l=>(l.a+l.b)/2;
+      const [inicio]=arcoComum(vias.map(angulo));
+      const ordem=l=>angulo(l)+(angulo(l)<inicio?2*Math.PI:0);
+      return [...vias].sort((a,b)=>ordem(a)-ordem(b));
+    }
+
     (()=>{
       const janela=get('ci-janela'),svg=get('ci-desenho'),balao=get('ci-balao');
       const cabecalho=get('ci-cabecalho'),lista=get('ci-lista'),niveis=get('ci-niveis');
@@ -6058,6 +6084,9 @@ document.addEventListener('DOMContentLoaded',()=>{
       const xy=(r,a)=>[r*Math.cos(a),r*Math.sin(a)];
       let limite=10,aneis,centro,raios,zoom=0,selecao,acesos=[],arrasto,quadro,emResumo;
       let raizDesenhada,repetidos,visiveis,comum,fios,viasAtivas;
+      const TODAS='todas';
+      let rede,limiteRede=Infinity,filtroRede='',posicaoRede=0;
+      const corRede=vias=>vias.every(l=>l.ramo===vias[0].ramo)?classe(vias[0]):'ci-cruzamento';
       const ligados=new Set();
       function elemento(pai,tag,attrs,txt){
         const el=document.createElementNS(svg.namespaceURI,tag);
@@ -6090,6 +6119,7 @@ document.addEventListener('DOMContentLoaded',()=>{
             [l.x,l.y]=g?xy((s+r)/2,(a+b)/2):[0,0];
           }
         }
+        rede=elemento(svg,'g',{id:'ci-rede','aria-hidden':'true'});
         fios=elemento(svg,'g',{id:'ci-fios','aria-hidden':'true'});
         elemento(svg,'g',{id:'ci-nomes'});
         ampliar(0);
@@ -6179,6 +6209,43 @@ document.addEventListener('DOMContentLoaded',()=>{
       }
       new ResizeObserver(atualizarRotulos).observe(janela);
       janela.onscroll=()=>{sair();atualizarRotulos()};
+      function desenharRede(){
+        const geral=comum===TODAS;
+        svg.classList.toggle('ci-geral',geral);
+        rede.replaceChildren();
+        if(!geral)return;
+        const densidade=Math.min(1,Math.sqrt(70/Math.max(1,visiveis.size)));
+        rede.style.setProperty('--opacidade',.54*densidade);
+        rede.style.setProperty('--ponta',(2+2.5*densidade)+'px');
+        // Manter as pontas dentro de cada setor. As curvas longas acompanham
+        // a roda para deixar o centro e os nomes dos primeiros anéis livres.
+        const raio=l=>raios[l.g]-.15*(raios[l.g]-raios[l.g-1]);
+        const angulo=l=>(l.a+l.b)/2;
+        for(const [id,vias] of visiveis){
+          const ordem=ordenarLugares(vias);
+          const pontos=ordem.map(l=>xy(raio(l),angulo(l)));
+          let d='M'+pontos[0];
+          for(let i=1;i<ordem.length;i++){
+            const a=ordem[i-1],b=ordem[i],t=angulo(a);
+            const delta=(angulo(b)-t+2*Math.PI)%(2*Math.PI);
+            const partes=Math.ceil(delta/(Math.PI/2))||1;
+            const r=Math.min(raio(a),raio(b));
+            // Limitar a curvatura junto aos quatro anéis centrais, incluindo
+            // a passagem de um lado do círculo para o outro.
+            const livre=Math.min(r,raios[4]||0);
+            const recuo=Math.min(r*Math.min(.23,delta*.44),r-livre/Math.cos(delta/(2*partes)));
+            for(let k=0;k<partes;k++){
+              const s=k/partes,f=(k+1)/partes;
+              const ponto=(u,v)=>xy(raio(a)*(1-u)+raio(b)*u-v,t+delta*u);
+              d+='C'+ponto(s+.12/partes,recuo)+' '+ponto(f-.12/partes,recuo)+' '+
+                (k===partes-1?pontos[i]:ponto(f,recuo));
+            }
+          }
+          const grupo=elemento(rede,'g',{class:corRede(vias),'data-comum':id});
+          elemento(grupo,'path',{d});
+          elemento(grupo,'path',{class:'ci-pontas',d:pontos.map(p=>'M'+p+'h0').join('')});
+        }
+      }
       function unir(vias){
         if(vias===viasAtivas)return;
         for(const p of ligados)p.forma.classList.remove('ci-ligado','ci-comum');
@@ -6209,10 +6276,11 @@ document.addEventListener('DOMContentLoaded',()=>{
       }
       function descrever(vias){
         const titulo='Ascendência de '+nome(centro)+' em '+(aneis.length-1)+' gerações';
-        svg.setAttribute('aria-label',titulo+(vias?' · '+vias.length+' percursos até '+nome(vias[0]):''));
+        const geral=comum===TODAS?' · '+visiveis.size+' ascendentes comuns':'';
+        svg.setAttribute('aria-label',titulo+(vias?' · '+vias.length+' percursos até '+nome(vias[0]):geral));
       }
       function realcar(l){
-        if(visiveis&&!comum)unir(visiveis.get(l?.id));
+        if(visiveis&&(!comum||comum===TODAS))unir(visiveis.get(l?.id));
         for(const item of acesos)item.forma.classList.remove('ci-via','ci-alvo');
         acesos=[];
         for(let p=l;p?.g;p=p.filho){
@@ -6286,10 +6354,11 @@ document.addEventListener('DOMContentLoaded',()=>{
         lista.scrollTop=posicao;
       }
       function detalhe(l,posicao){
-        if(!l.g){if(comum)comparar();else resumo();return}
+        if(!l.g){if(comum===TODAS)panorama();else if(comum)comparar();else resumo();return}
         limpar(l);
         if(zoom)ampliar(zoom,l);
-        if(comum)topo('Ligações',comparar,nome(l));
+        if(comum===TODAS)topo('Todas as ligações',panorama,nome(l));
+        else if(comum)topo('Ligações',comparar,nome(l));
         else if(posicao!=null)topo(grau(l.g),()=>geracao(l.g,posicao),nome(l));
         else topo('Resumo',resumo,nome(l));
         criar('p',cabecalho,[grau(l.g),anos(l),pessoas[l.id].local].filter(Boolean).join(' · '));
@@ -6305,6 +6374,47 @@ document.addEventListener('DOMContentLoaded',()=>{
         for(let p=l;p.g;p=p.filho)percurso.unshift(p);
         for(const p of percurso)linha(p,lista,()=>detalhe(p)).setAttribute('aria-current',p===l?'true':'false');
         lista.scrollTop=lista.scrollHeight;
+      }
+      function panorama(){
+        limpar();
+        const n=aneis.length-1;
+        criar('div',cabecalho,'Todas as ligações · '+curto(centro),'ci-etiqueta');
+        criar('h2',cabecalho,visiveis.size+(visiveis.size===1?' ascendente comum':' ascendentes comuns'));
+        const lugares=[...visiveis.values()].reduce((s,v)=>s+v.length,0);
+        criar('p',cabecalho,lugares+' lugares em '+n+(n===1?' geração':' gerações'));
+        if(!visiveis.size){
+          criar('p',cabecalho,'Ainda não há ligações entre os anéis visíveis.');
+          botao(lista,'Mostrar todas as gerações',()=>mudarLimite(Infinity));
+          return;
+        }
+        criar('p',cabecalho,'As curvas unem os lugares da mesma pessoa. Escolhe um nome para ver os percursos.','ci-chave');
+        const filtro=criar('input',cabecalho);
+        filtro.type='search';
+        filtro.placeholder='Filtrar a lista por nome';
+        filtro.setAttribute('aria-label',filtro.placeholder);
+        const linhas=[];
+        for(const [id,vias] of visiveis){
+          const l=vias[0],fim=vias.at(-1).g;
+          const b=botao(lista,'',()=>abrirComum(id),'ci-repetido '+corRede(vias));
+          const texto=criar('span',b,nome(l));
+          const faixa=l.g===fim?l.g+'.ª geração':l.g+'.ª a '+fim+'.ª geração';
+          criar('small',texto,[anos(l),faixa].filter(Boolean).join(' · '));
+          criar('strong',b,vias.length+' percursos');
+          b.onmouseenter=b.onfocus=()=>realcar(l);
+          b.onmouseleave=b.onblur=()=>realcar();
+          linhas.push([b,limparNome(nome(l))]);
+        }
+        const vazio=criar('p',lista,'Nenhum nome encontrado.','ci-ajuda');
+        filtro.value=filtroRede;
+        filtro.oninput=()=>{
+          filtroRede=filtro.value;
+          const termos=limparNome(filtro.value).split(/\s+/);
+          for(const [b,s] of linhas)b.hidden=!termos.every(t=>s.includes(t));
+          vazio.hidden=linhas.some(([b])=>!b.hidden);
+          lista.scrollTop=0;
+        };
+        filtro.oninput();
+        lista.scrollTop=posicaoRede;
       }
       function comparar(){
         limpar();
@@ -6334,6 +6444,8 @@ document.addEventListener('DOMContentLoaded',()=>{
       }
       function lugar(e){
         if(e.target.hasAttribute('data-via'))return viasAtivas[e.target.dataset.via];
+        const id=e.target.parentNode.dataset.comum;
+        if(id)return visiveis.get(id)[0];
         const forma=e.target.closest('[data-i]');
         return forma&&aneis[forma.parentNode.dataset.g][forma.dataset.i];
       }
@@ -6374,7 +6486,8 @@ document.addEventListener('DOMContentLoaded',()=>{
           if(emResumo&&innerWidth>760)prever();
         }
         const n=repetidos.get(l.id)?.length;
-        balao.textContent=[nome(l),grau(l.g),anos(l),reserva(l),n?n+' percursos':''].filter(Boolean).join(' · ');
+        const dados=e.target.parentNode.dataset.comum?[nome(l),anos(l)]:[nome(l),grau(l.g),anos(l),reserva(l)];
+        balao.textContent=[...dados,n?n+' percursos':''].filter(Boolean).join(' · ');
         balao.hidden=false;
         balao.style.left=Math.min(e.clientX+14,innerWidth-balao.offsetWidth-12)+'px';
         const acima=e.clientY-balao.offsetHeight-12;
@@ -6391,6 +6504,7 @@ document.addEventListener('DOMContentLoaded',()=>{
       };
       function montar(alvo){
         const inicio=historico.at(-1);
+        if(comum===TODAS&&cabecalho.querySelector('input'))posicaoRede=lista.scrollTop;
         const id=inicio.conjunto?'ambos':inicio.id;
         const dados=resumos.get(inicio.id);
         const max=dados.profundidade;
@@ -6398,12 +6512,18 @@ document.addEventListener('DOMContentLoaded',()=>{
           repetidos=dados.repetidos;
           escolher.replaceChildren();
         }
-        comum=repetidos.has(alvo)?alvo:null;
+        comum=repetidos.has(alvo)||(alvo===TODAS&&repetidos.size)?alvo:null;
+        const geral=comum===TODAS;
+        if(!comum||raizDesenhada!==inicio){
+          filtroRede='';
+          posicaoRede=0;
+          if(!comum)limiteRede=Infinity;
+        }
         ligar.hidden=!repetidos.size;
         ligar.textContent=comum?'Ocultar ligações':'Ver ligações';
         ligar.setAttribute('aria-expanded',String(!!comum));
-        get('ci-comuns').hidden=!comum;
-        if(comum){
+        get('ci-comuns').hidden=!comum||geral;
+        if(comum&&!geral){
           escolher.value=comum;
           get('ci-contagem').textContent=repetidos.size+(repetidos.size===1?' ascendente em vários ramos':' ascendentes em vários ramos');
           get('ci-anterior').disabled=!escolher.selectedIndex;
@@ -6411,8 +6531,8 @@ document.addEventListener('DOMContentLoaded',()=>{
         }
         // Alargar temporariamente o círculo, sem mudar o centro ou o
         // limite escolhido pelo utilizador ao fechar as ligações.
-        const minimo=comum?Math.max(...repetidos.get(comum).map(v=>v.length-1)):1;
-        const n=Math.max(minimo,Math.min(limite,max));
+        const minimo=comum&&!geral?Math.max(...repetidos.get(comum).map(v=>v.length-1)):1;
+        const n=Math.max(minimo,Math.min(geral?limiteRede:limite,max));
         niveis.replaceChildren();
         for(let i=1;i<=max;i++){
           const opcao=new Option(String(i),String(i),false,i===n);
@@ -6429,9 +6549,11 @@ document.addEventListener('DOMContentLoaded',()=>{
           visiveis=repeticoesCirculo(aneis);
           centro=aneis[0][0];
           desenhar();
-          descrever();
         }else if(zoom)ampliar(0);
-        if(comum)comparar();
+        desenharRede();
+        descrever();
+        if(geral)panorama();
+        else if(comum)comparar();
         else resumo();
       }
       function centrar({id,origem,tipo,viaJosefa}){
@@ -6443,18 +6565,24 @@ document.addEventListener('DOMContentLoaded',()=>{
       for(const id of ['ambos',...irmaos,...progenitores]){
         const b=botao(get('ci-raizes'),id==='ambos'?conjunto:pessoas[id].nome.split(' ')[0],()=>{
           historico.splice(0,historico.length,partida(id));
-          montar();
+          montar(comum===TODAS?TODAS:null);
         });
         b.dataset.raiz=id;
       }
       get('ci-voltar').onclick=()=>{historico.pop();montar()};
-      niveis.onchange=()=>{limite=Number(niveis.value);montar(comum)};
-      get('ci-todas').onclick=()=>{limite=Infinity;montar(comum)};
+      function mudarLimite(n){
+        if(comum===TODAS)limiteRede=n;
+        else limite=n;
+        montar(comum);
+      }
+      niveis.onchange=()=>mudarLimite(Number(niveis.value));
+      get('ci-todas').onclick=()=>mudarLimite(Infinity);
       function abrirComum(id){
         if(!escolher.length)preencherComuns(escolher,repetidos);
         montar(repetidos.has(id)?id:escolher.value);
       }
-      ligar.onclick=()=>comum?montar():abrirComum(selecao?.id);
+      ligar.onclick=()=>montar(comum?null:TODAS);
+      get('ci-regressar').onclick=()=>montar(TODAS);
       escolher.onchange=()=>montar(escolher.value);
       get('ci-anterior').onclick=()=>montar(escolher.options[escolher.selectedIndex-1].value);
       get('ci-seguinte').onclick=()=>montar(escolher.options[escolher.selectedIndex+1].value);
