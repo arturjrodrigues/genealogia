@@ -432,6 +432,63 @@ main>.center{margin-bottom:0}
   @media(max-height:540px){#ascendencia[open]{display:block}#ascendencia #perfil,#ascendencia #asc-lista{overflow:visible}}
   .fm-folha .fm-grupo{outline:2px solid #264d4599;outline-offset:1px}
   #explorar .uniao .atalhos-ficha{display:flex;width:fit-content;margin:4px auto;justify-content:center}
+  /* Parentesco entre os membros de cada casal */
+  .pc-barra{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:15px 0}
+  .pc-barra input,#inicio #parentesco .pc-barra select{box-sizing:border-box;min-width:0;max-width:100%;
+    padding:10px 15px;border:1px solid #d5ded9;border-radius:22px;background:white;color:var(--ink);font:14px system-ui}
+  .pc-barra input{flex:1 1 270px}
+  .pc-barra span{font-size:13px;color:var(--muted);margin:0 6px}
+  .pc-lista:not(:empty){border-radius:16px;border:1px solid #dae2dd;background:white;overflow:hidden}
+  #parentesco button.pc-par{display:grid;grid-template-columns:1.55fr 1fr 10px;align-items:center;text-align:left;
+    border:0;border-radius:0;padding:14px 19px;gap:14px;width:100%;background:white;overflow-wrap:anywhere}
+  #parentesco .pc-par+.pc-par{border-top:1px solid #e4e9e5}
+  #parentesco .pc-par:after,.pc-setor:after{content:'';border:solid #487368;border-width:1.5px 1.5px 0 0;
+    width:7px;height:7px;transform:rotate(45deg);justify-self:end}
+  #parentesco button.pc-par:is(:hover,:focus-visible){background:#f0f6f3;outline-offset:-3px}
+  .pc-nomes{font:18px/1.26 Georgia,serif}
+  .pc-nomes span{display:block;color:var(--muted);font:12px/1.4 system-ui;margin-top:3px}
+  .pc-grau{color:var(--muted);font-size:13px}
+  .pc-grau strong{font-weight:600;color:#205d54;margin-right:8px}
+  .pc-reserva{display:inline-block;vertical-align:1px;font:600 11px/1.4 system-ui;border-radius:12px;color:#884311;background:#fff0dd;padding:2px 8px}
+  #parentesco button.pc-mais:not([hidden]){display:block;background:white;margin:14px auto}
+  .pc-sem,.pc-vias{margin:0 0 16px;line-height:1.5;border-radius:14px}
+  .pc-sem{background:#f3f5f2;padding:11px 16px;color:#50635c;font-size:12px}
+  .pc-sem strong{color:var(--ink);font-size:14px}
+  .pc-vias{border:1px solid #cfe0d9;background:#f1f7f4}
+  .pc-vias summary{display:flex;align-items:center;justify-content:space-between;gap:6px 15px;padding:13px 15px;cursor:pointer;flex-wrap:wrap}
+  .pc-vias summary::-webkit-details-marker{display:none}
+  .pc-vias summary strong{font:20px/1.2 Georgia,serif;color:#16483f;margin-right:10px}
+  .pc-vias summary>span:first-child{flex:1 1 min(320px,100%)}
+  .pc-comuns{display:block;margin-top:3px;color:#3c5a51}
+  .pc-ver{font-size:12px;font-weight:600;color:#186252}
+  .pc-ver:after{content:'＋';margin-left:6px}
+  .pc-vias[open] .pc-ver:after{content:'−'}
+  .pc-ligacao{padding:10px 15px 14px;border-top:1px solid #d3e2dc}
+  .pc-ramos{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+  .pc-ramos>div{border-left:2px solid #429484;padding-left:10px}
+  .pc-ramos>div+div{border-color:#c69158}
+  .pc-ramos :is(button,span){display:block;font:13px/1.45 system-ui;color:var(--ink);background:none;border:none;padding:2px 0;text-align:left}
+  .pc-ramos :is(button,span):before{content:'↳ ';color:#60746c}
+  .pc-ramos :is(button,span):last-of-type{font-weight:650}
+  .pc-ramos button:hover{text-decoration:underline}
+  .pc-duvida{color:#854511;font-size:12px;margin:6px 0 0}
+  #asc-lista .fm-casal{background:#edf5f2;color:#1b6257;font:600 12px/1.4 system-ui;border:0;text-align:left;padding:9px 12px;width:100%}
+  #asc-lista .fm-casal:hover{background:#e2eeea}
+  #aa-detalhe button.pc-setor,#ci-painel button.pc-setor{display:grid;grid-template-columns:1fr 10px;
+    text-align:left;gap:3px 8px;width:100%;background:#eef5f1;color:#1c544a;border-radius:12px;
+    border:1px solid #d6e4dc;font:13px/1.4 system-ui;padding:10px 12px;margin:14px 0;white-space:normal}
+  #ci-painel button.pc-setor{margin-top:-10px}
+  #aa-detalhe button.pc-setor:hover,#ci-painel button.pc-setor:hover{background:#e3efea}
+  .pc-setor:after{grid-column:2;grid-row:1/3;align-self:center}
+  .pc-setor span{color:#475f59;font-size:12px}
+  @media(max-width:640px){
+    #parentesco button.pc-par{grid-template-columns:1fr 10px;gap:6px 10px;padding:13px 15px}
+    #parentesco .pc-par:after{grid-column:2;grid-row:1/3;align-self:center}
+    .pc-barra select{flex:1 1 180px}
+    .pc-nomes{font-size:17px}
+    .pc-ramos{grid-template-columns:1fr;gap:10px}
+    .pc-vias summary strong{font-size:18px}
+  }
   #explorar .extras b{display:inline;font:inherit}
   #explorar .extras ul{padding-left:12px}
   #explorar .extras li{margin:4px 0}
@@ -1153,6 +1210,7 @@ b[data-pessoa]:hover{text-decoration:underline;text-underline-offset:3px}
   <div class="pr-actions" id="pr-modos">
    <button data-mode="primos">Primos dos pais</button>
    <button data-mode="comparar">Como somos parentes?</button>
+   <button data-mode="casais">Casais</button>
    <button data-mode="casal">Descendência</button>
    <button data-mode="mapa">Mapa dos primos</button>
   </div>
@@ -1197,7 +1255,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  const el=id=>document.getElementById(id), read=id=>JSON.parse(el(id).textContent);
  const {pessoas:P,familias:F}=read('genealogia'), extra=read('pr-publico');
  const raiz=el('pr-painel'), pessoa=id=>P[id].nome;
- const filhos={}, ficheiros={}, parentes=new Map();
+ const filhos={}, ficheiros={};
  // Só assentos históricos revistos. As fichas suplementares de vivos não entram no grafo.
  for(const d of extra.assentos){
    P[d.id]={nome:d.nome,familia:d.familia};
@@ -1205,7 +1263,9 @@ document.addEventListener('DOMContentLoaded',()=>{
  }
  for(const [id,p] of Object.entries(P))if(p.familia)(filhos[p.familia]??=[]).push(id);
  // A ficha conjunta usa o mesmo conjunto de pessoas desta versão.
- document.dispatchEvent(new CustomEvent('grafo-familias',{detail:{P,F,filhos,assentos:extra.assentos}}));
+ const grafo={P,F,filhos,assentos:extra.assentos};
+ document.dispatchEvent(new CustomEvent('grafo-familias',{detail:grafo}));
+ const {caminhos,relacao,grau,titulo}=grafo.parentesco;
  const todos=Object.keys(P),pais=id=>F[P[id].familia]?.pais||[];
  const label=id=>pessoa(id)+(ficheiros[id]?' · '+ficheiros[id].data.slice(-4):'');
  const nomes=ids=>ids.map(label).join(' e ');
@@ -1215,31 +1275,6 @@ document.addEventListener('DOMContentLoaded',()=>{
  const repetidos=menus.map(e=>e[1]);
  for(const par of menus)if(repetidos.indexOf(par[1])!==repetidos.lastIndexOf(par[1]))
    par[1]+=' · '+(pais(par[0]).length?nomes(pais(par[0]))+' · ':'')+par[0];
- function caminhos(id){
-   if(parentes.has(id))return parentes.get(id);
-   const lista=new Map([[id,[id]]]);
-   for(const [i,via] of lista)for(const p of pais(i))if(!lista.has(p))lista.set(p,[...via,p]);
-   parentes.set(id,lista);return lista;
- }
- function relacao(a,b){
-   const x=caminhos(a),y=caminhos(b);
-   const comuns=[...x.keys()].filter(k=>y.has(k));
-   const proximos=comuns.filter(k=>!comuns.some(j=>j!==k&&caminhos(j).has(k)));
-   const grupos=new Map();
-   for(const k of proximos){
-     const u=x.get(k).slice(0,-1), v=y.get(k).slice(0,-1), key=u.join(',')+'|'+v.join(',');
-     if(!grupos.has(key))grupos.set(key,{u,v,origem:[]});
-     grupos.get(key).origem.push(k);
-   }
-   return [...grupos.values()].sort((a,b)=>a.u.length+a.v.length-b.u.length-b.v.length);
- }
- function grau({u,v}){
-   const a=u.length,b=v.length,n=Math.min(a,b),d=Math.abs(a-b);
-   if(!a&&!b)return 'A mesma pessoa';
-   if(!n)return 'Linha direta · '+d+(d===1?' geração':' gerações');
-   if(n===1)return d?d===1?'Tio ou tia e sobrinho ou sobrinha':'Linha de tios e sobrinhos · '+d+' gerações de diferença':'Irmãos ou meios-irmãos';
-   return (n===2?'Primos direitos':'Primos em '+(n-1)+'.º grau')+(d?' · '+d+(d===1?' geração de diferença':' gerações de diferença'):'');
- }
  const listaPrimos=id=>todos.flatMap(k=>relacao(id,k).filter(r=>r.u.length>=2&&r.u.length===r.v.length).slice(0,1).map(r=>({id:k,...r})));
  function add(parent,tag,txt='',cls=''){
    const n=document.createElement(tag);n.textContent=txt;if(cls)n.className=cls;parent.append(n);return n;
@@ -1313,19 +1348,20 @@ document.addEventListener('DOMContentLoaded',()=>{
    const topo=add(raiz,'div','','pr-banner');
    add(topo,'small','Parentesco pela ascendência registada');
    const irmaos=a!==b && P[a].familia && P[a].familia===P[b].familia && pais(a).length===2;
-   add(topo,'h3',irmaos?'Irmãos':rs.length?grau(rs[0]):'Sem antepassado comum identificado');
+   add(topo,'h3',irmaos?'Irmãos'+(rs[0]?.incerta?' · Por confirmar':''):titulo(rs[0]));
    const par=Object.values(F).find(f=>a!==b&&f.pais.includes(a)&&f.pais.includes(b));
    if(par)add(topo,'div','Os dois figuram como progenitores na mesma família.');
    if(!rs.length)add(topo,'div','A informação disponível é incompleta. A ausência de uma ligação na árvore não exclui parentesco.');
    for(const [i,r] of rs.entries()){
-     const box=quadro(raiz,rs.length>1?'Ligação '+(i+1)+' · '+grau(r):r.origem.length===2?'Casal comum':'Pessoa comum',nomes(r.origem),i>0);
-     for(const via of [r.u,r.v])if(via.length){
+     const box=quadro(raiz,rs.length>1?'Ligação '+(i+1)+' · '+titulo(r):r.origem.length===2?'Casal comum':'Pessoa comum',nomes(r.origem),i>0);
+     for(const [j,via] of [r.u,r.v].entries())if(via.length){
        const linha=add(box,'div','','pr-chain');
        for(const id of via.slice().reverse()){
          linha.append(' → ');
          if(pessoa(id)==='Privado')linha.append('Privado');
          else btn(linha,label(id),()=>ficha(id),'pr-nome');
        }
+       if(r.reservas[j])add(linha,'div','Filiação de '+pessoa(r.reservas[j])+' por confirmar.','pc-duvida');
      }
      const links=add(box,'div','','pr-actions');
      for(const id of new Set([...r.origem,...r.u,...r.v].filter(i=>ficheiros[i])))link(links,ficheiros[id].ref,ficheiros[id].link);
@@ -1342,7 +1378,10 @@ document.addEventListener('DOMContentLoaded',()=>{
    add(raiz,'p','Os totais incluem apenas as pessoas da árvore pública e os três batismos históricos. A contagem agregada dos primos não acrescenta fichas individuais.','pr-nota');
    const op=Object.keys(filhos).map(k=>[k,fam(k)]).sort((a,b)=>ordem(a[1],b[1]));
    select(raiz,'Família de origem',op,familia,k=>{familia=k;desenhar()});
-   if(F[familia].pais.length===2)btn(raiz,'Ficha do casal',()=>document.dispatchEvent(new CustomEvent('ficha-casal',{detail:{familia}})));
+   if(F[familia].pais.length===2){
+     const casal=grafo.parentesco.casal(familia);
+     btn(raiz,'Ficha do casal'+(casal?' · '+casal.titulo:''),()=>document.dispatchEvent(new CustomEvent('ficha-casal',{detail:{familia}})));
+   }
    const vistos=new Set(), niveis=[];
    let fila=filhos[familia].map(id=>[id,null]);
    while(fila.length){
@@ -1410,10 +1449,22 @@ document.addEventListener('DOMContentLoaded',()=>{
    if(mapa){mapa.remove();mapa=null}
    raiz.replaceChildren();
    for(const btn of el('pr-modos').children)btn.setAttribute('aria-pressed',String(btn.dataset.mode===modo));
-   ({primos,comparar:compararVista,casal:descendencia,mapa:mapaPrimos})[modo]();
+   ({primos,comparar:compararVista,casais:()=>grafo.mostrarCasais(raiz),casal:descendencia,mapa:mapaPrimos})[modo]();
  }
- el('pr-modos').onclick=e=>{if(e.target.dataset.mode){modo=e.target.dataset.mode;desenhar()}};
- function abrir(){if(location.hash==='#parentesco')desenhar()}
+ el('pr-modos').onclick=e=>{
+   const novo=e.target.dataset.mode;
+   if(!novo||novo===modo)return;
+   modo=novo;
+   if(modo==='casais')location.hash='#casais';
+   else if(location.hash==='#casais')location.hash='#parentesco';
+   else desenhar();
+ };
+ function abrir(){
+   if(location.hash==='#casais')modo='casais';
+   else if(location.hash!=='#parentesco')return;
+   else if(modo==='casais')modo='comparar';
+   desenhar();
+ }
  window.addEventListener('hashchange',abrir);abrir();
 });
 </script>
@@ -4128,7 +4179,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     html.classList.toggle('vista-linha-regia',linhaRegia);
     const ascendente=hash==='#ascendente';
     html.classList.toggle('vista-ascendente',ascendente);
-    const parentesco=hash==='#parentesco';
+    const parentesco=hash==='#parentesco'||hash==='#casais';
     html.classList.toggle('vista-primos',parentesco);
     const mapa=hash==='#mapa';
     html.classList.toggle('vista-mapa',mapa);
@@ -4847,6 +4898,10 @@ document.addEventListener('DOMContentLoaded',()=>{
         mostrarVias(bloco,membros,desc);
         if(desc)continue;
         if(grupo.casamento)criar('div',bloco,'Casamento · '+grupo.casamento,'asc-casamento');
+        if(membros.length===2){
+          const k=pessoas[grupo.filho].familia;
+          if(grafoFicha?.parentesco.casal(k)?.primeira)acessoCasal(bloco,k);
+        }
         if(['I96','I24','I70','I77'].includes(grupo.filho))criar('div',bloco,'Filiação confirmada por Artur.','asc-casamento');
         if(grupo.filho==='I36')criar('div',bloco,'O pai de Gertrudes continua por identificar.','asc-casamento');
         if(['I188','I189'].includes(grupo.filho)&&grupo.pais.length===1)criar('div',bloco,'O batismo não identifica o pai.','asc-casamento');
@@ -4927,6 +4982,206 @@ document.addEventListener('DOMContentLoaded',()=>{
     else nome.append(par);
     return par.querySelector('.ver-asc');
   }
+  // A comparação e as fichas usam só as filiações da edição em consulta.
+  function parentescoPorFiliacao(P,F,incerta){
+    const porPessoa=new Map(),porCasal=new Map();
+    const pais=id=>F[P[id]?.familia]?.pais||[];
+    function reserva(via){
+      for(let i=1;i<via.length;i++){
+        const filho={id:via[i-1],viaJosefa:via[i-2]==='I17'};
+        if(incerta(filho,via[i]))return filho.id;
+      }
+      return null;
+    }
+    function caminhos(id){
+      if(porPessoa.has(id))return porPessoa.get(id);
+      // A procura por geração prefere, em caso de empate, a via sem reservas.
+      const lista=new Map([[id,[id]]]);
+      for(const [i,via] of lista)for(const p of pais(i)){
+        const anterior=lista.get(p);
+        if(!anterior)lista.set(p,[...via,p]);
+        else if(anterior.length===via.length+1&&reserva(anterior)&&!reserva([...via,p]))
+          lista.set(p,[...via,p]);
+      }
+      porPessoa.set(id,lista);
+      return lista;
+    }
+    function relacao(a,b){
+      const x=caminhos(a),y=caminhos(b);
+      const comuns=[...x.keys()].filter(k=>y.has(k));
+      // Os pais de um ascendente comum também são comuns. Manter apenas
+      // os primeiros pontos de encontro, sem repetir toda a sua ascendência.
+      const acima=new Set(comuns.flatMap(pais));
+      const grupos=new Map();
+      for(const k of comuns){
+        if(acima.has(k))continue;
+        const u=x.get(k).slice(0,-1),v=y.get(k).slice(0,-1);
+        const reservas=[reserva(x.get(k)),reserva(y.get(k))];
+        const chave=JSON.stringify([u,v,reservas]);
+        if(!grupos.has(chave))grupos.set(chave,{u,v,reservas,origem:[],incerta:reservas.some(Boolean)});
+        grupos.get(chave).origem.push(k);
+      }
+      return [...grupos.values()].sort((a,b)=>a.u.length+a.v.length-b.u.length-b.v.length||a.incerta-b.incerta);
+    }
+    function grau({u,v}){
+      const a=u.length,b=v.length,n=Math.min(a,b),d=Math.abs(a-b);
+      if(!a&&!b)return 'A mesma pessoa';
+      if(!n)return 'Linha direta · '+d+(d===1?' geração':' gerações');
+      if(n===1){
+        if(!d)return 'Irmãos ou meios-irmãos';
+        // Nas uniões do GEDCOM, o gerador conserva a ordem HUSB, WIFE.
+        const tio=a===1?u[0]:v[0],sobrinho=a===1?v[0]:u[0];
+        const par=Object.entries(F).find(([k,f])=>/^F\d+$/.test(k)&&f.pais.includes(tio)&&f.pais.includes(sobrinho));
+        if(par){
+          const masculino=par[1].pais[0]===tio;
+          if(d===1)return masculino?'Tio e sobrinha':'Tia e sobrinho';
+          if(d===2)return masculino?'Tio-avô e sobrinha-neta':'Tia-avó e sobrinho-neto';
+        }
+        return d===1?'Tio ou tia e sobrinho ou sobrinha':'Linha de tios e sobrinhos · '+d+' gerações de diferença';
+      }
+      return (n===2?'Primos direitos':'Primos em '+(n-1)+'.º grau')+(d?' · '+d+(d===1?' geração de diferença':' gerações de diferença'):'');
+    }
+    const titulo=r=>r?grau(r)+(r.incerta?' · Por confirmar':''):'Sem antepassado comum identificado';
+    function casal(k){
+      if(porCasal.has(k))return porCasal.get(k);
+      const par=F[k]?.pais;
+      if(par?.length!==2||par[0]===par[1]||par.some(id=>!P[id]||P[id].nome==='Privado'))return;
+      const ligacoes=relacao(...par),primeira=ligacoes[0];
+      const dados={k,par,ligacoes,primeira,titulo:titulo(primeira),
+        primos:!!primeira&&Math.min(primeira.u.length,primeira.v.length)>=2,
+        distancia:primeira?primeira.u.length+primeira.v.length:Infinity};
+      porCasal.set(k,dados);
+      return dados;
+    }
+    return {caminhos,relacao,grau,titulo,casal};
+  }
+
+  function mostrarCasais(raiz){
+    const {P,F,parentesco}=grafoFicha;
+    const pares=Object.keys(F).map(parentesco.casal).filter(Boolean).map(c=>{
+      const nome=c.par.map(id=>P[id].nome).join(' e ');
+      return {...c,nome,busca:limparNome(nome)};
+    }).sort((a,b)=>a.distancia-b.distancia||a.nome.localeCompare(b.nome,'pt'));
+    const ligados=pares.filter(c=>c.primeira);
+    const topo=criar('div',raiz,'','pr-banner');
+    const contar=n=>n===1?'1 casal':n.toLocaleString('pt-PT')+' casais';
+    const reservas=ligados.filter(c=>c.primeira.incerta).length;
+    criar('small',topo,contar(pares.length)+' na árvore');
+    criar('h3',topo,contar(ligados.length)+' com antepassados comuns');
+    if(reservas)criar('div',topo,'Em '+reservas+(reservas===1?' caso':' casos')+', a ligação mais próxima depende de filiação por confirmar.');
+    const barra=criar('div',raiz,'','pc-barra');
+    const procurar=criar('input',barra);
+    procurar.type='search';
+    procurar.placeholder='Procurar por um ou pelos dois nomes';
+    procurar.setAttribute('aria-label','Procurar casal por nome');
+    const filtro=criar('select',barra);
+    filtro.setAttribute('aria-label','Filtrar casais por parentesco');
+    const opcoes=[
+      ['Todos os casais',()=>true],
+      ['Com antepassados comuns',c=>!!c.primeira],
+      ['Primos',c=>c.primos],
+      ['Outros graus de parentesco',c=>c.primeira&&!c.primos],
+      ['Sem antepassado comum identificado',c=>!c.primeira]
+    ];
+    for(const [nome] of opcoes)filtro.add(new Option(nome));
+    const total=criar('span',barra);
+    total.setAttribute('role','status');
+    const lista=criar('div',raiz,'','pc-lista');
+    const mais=criar('button',raiz,'Mostrar mais casais','pc-mais');
+    criar('p',raiz,'A falta de um antepassado comum nos registos disponíveis não exclui parentesco. Os graus apresentados são genealógicos.','pr-nota');
+    let resultados;
+    function acrescentar(){
+      const inicio=lista.childElementCount;
+      for(const c of resultados.slice(inicio,inicio+40)){
+        const b=criar('button',lista,'','pc-par');
+        b.setAttribute('aria-haspopup','dialog');
+        b.onclick=()=>abrirCasal(c.k);
+        const nomes=criar('span',b,c.nome,'pc-nomes');
+        if(F[c.k].casamento)criar('span',nomes,F[c.k].casamento);
+        const dados=criar('span',b,'','pc-grau');
+        if(c.primeira){
+          criar('strong',dados,parentesco.grau(c.primeira));
+          if(c.primeira.incerta)criar('span',dados,'Por confirmar','pc-reserva');
+        }else dados.textContent=c.titulo;
+      }
+      mais.hidden=lista.childElementCount===resultados.length;
+    }
+    function filtrar(){
+      const termos=limparNome(procurar.value).split(/\s+/);
+      resultados=pares.filter(opcoes[filtro.selectedIndex][1]).filter(c=>termos.every(t=>c.busca.includes(t)));
+      total.textContent=resultados.length?contar(resultados.length):'Nenhum casal encontrado';
+      lista.replaceChildren();
+      acrescentar();
+    }
+    procurar.oninput=filtro.onchange=filtrar;
+    mais.onclick=acrescentar;
+    filtrar();
+  }
+
+  function mostrarParentescoCasal(pai,k){
+    const {P,parentesco}=grafoFicha;
+    const c=parentesco.casal(k);
+    if(!c)return;
+    if(!c.primeira){
+      const nota=criar('div',pai,'','pc-sem');
+      criar('strong',nota,c.titulo);
+      criar('div',nota,'Os registos disponíveis não permitem excluir uma ligação.');
+      return;
+    }
+    const nomes=r=>r.origem.map(id=>P[id].nome).join(' e ');
+    const painel=criar('details',pai,'','pc-vias');
+    painel.open=!!atual.verParentesco;
+    const topo=criar('summary',painel);
+    const rotulo=criar('span',topo);
+    criar('strong',rotulo,parentesco.grau(c.primeira));
+    if(c.primeira.incerta)criar('span',rotulo,'Por confirmar','pc-reserva');
+    const n=c.ligacoes.length;
+    const quem=c.primeira.origem.length===1?'Antepassado comum':'Antepassados comuns';
+    criar('span',rotulo,quem+' · '+nomes(c.primeira),'pc-comuns');
+    const acao=criar('span',topo,'','pc-ver');
+    function atualizar(){
+      acao.textContent=(painel.open?'Ocultar ':'Ver ')+(n===1?'percursos':n+' ligações');
+      if(atual.casal===k)atual.verParentesco=painel.open;
+    }
+    atualizar();
+    painel.ontoggle=atualizar;
+    for(const [i,r] of c.ligacoes.entries()){
+      const grupo=criar('div',painel,'','pc-ligacao');
+      if(n>1){
+        criar('strong',grupo,'Ligação '+(i+1)+' · '+parentesco.titulo(r));
+        criar('div',grupo,nomes(r));
+      }
+      const colunas=criar('div',grupo,'','pc-ramos');
+      for(const [j,via] of [r.u,r.v].entries()){
+        if(!via.length)continue;
+        const ramo=criar('div',colunas);
+        for(const id of [...via].reverse()){
+          if(pessoas[id]&&P[id].nome!=='Privado')criar('button',ramo,P[id].nome).dataset.destino=id;
+          else criar('span',ramo,P[id].nome);
+        }
+        const ref=r.reservas[j];
+        if(ref)criar('div',ramo,'Filiação de '+P[ref].nome+' por confirmar.','pc-duvida');
+      }
+    }
+  }
+
+  // Identificar o outro progenitor pelo filho deste setor. Uma pessoa pode
+  // ter filhos com vários parceiros, com graus de parentesco diferentes.
+  function casalDoSetor(pai,l){
+    const k=pessoas[l.filho?.id]?.familia;
+    const c=grafoFicha?.parentesco.casal(k);
+    if(!c||!c.par.includes(l.id))return;
+    const outro=c.par.find(id=>id!==l.id);
+    const b=criar('button',pai,'','pc-setor');
+    b.setAttribute('aria-haspopup','dialog');
+    criar('strong',b,'Casal com '+grafoFicha.P[outro].nome);
+    criar('span',b,c.titulo);
+    b.onclick=()=>{
+      const anterior=b.closest('dialog');
+      if(anterior)anterior.close();
+      abrirCasal(k);
+    };
+  }
   // O mapa da ficha só conhece os acontecimentos já revistos para os mapas.
   const pinFicha='<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M9 17C7 15 3 10 3 7a6 6 0 1 1 12 0c0 3-4 8-6 10Z"/><circle cx="9" cy="7" r="2"/></svg>';
   const contarLocais=n=>n+(n===1?' localidade':' localidades');
@@ -4936,7 +5191,10 @@ document.addEventListener('DOMContentLoaded',()=>{
   let grafoFicha,baseFicha,mapaFicha,observadorFicha;
   document.addEventListener('grafo-familias',e=>{
     grafoFicha=e.detail;
-    const {F,filhos,assentos}=grafoFicha;
+    const {P,F,filhos,assentos}=grafoFicha;
+    grafoFicha.parentesco=parentescoPorFiliacao(P,F,ligacaoIncerta);
+    grafoFicha.mostrarCasais=mostrarCasais;
+    for(const b of document.querySelectorAll('.fm-casal'))indicarParentesco(b);
     const porPessoa=new Map();
     for(const [k,f] of Object.entries(F)){
       for(const id of f.pais){
@@ -5001,10 +5259,17 @@ document.addEventListener('DOMContentLoaded',()=>{
     if(!dialog.open)dialog.showModal();
     get('asc-nome').focus({preventScroll:true});
   }
+  function indicarParentesco(b){
+    const c=grafoFicha.parentesco.casal(b.dataset.casal);
+    if(!c)return;
+    if(c.primeira)b.append(' · '+c.titulo);
+    b.title=c.titulo;
+  }
   function acessoCasal(pai,k,texto='Ficha do casal'){
     const b=criar('button',pai,texto,'fm-casal');
     b.type='button';
     b.dataset.casal=k;
+    if(grafoFicha)indicarParentesco(b);
     b.setAttribute('aria-haspopup','dialog');
     b.onclick=()=>abrirCasal(k);
   }
@@ -5069,6 +5334,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     const locais=geoFicha.locais;
     const todos=eventos.filter(([k,t,,ids])=>locais[k]&&ids.some(id=>ramos.some(r=>r.ids.has(id)))&&
       !(casal&&t==='c'&&ids.some(i=>proprios.includes(i))&&!proprios.every(i=>ids.includes(i))));
+    if(casal)mostrarParentescoCasal(perfil,casal);
     const resumo=criar('div',perfil,'','fm-resumo');
     function indicador(txt,n){
       const caixa=criar('div',resumo);
@@ -5134,7 +5400,7 @@ document.addEventListener('DOMContentLoaded',()=>{
         }
       }
       limparMapaFicha();
-      perfil.setAttribute('aria-label','Mapa e localidades');
+      perfil.setAttribute('aria-label',casal?'Parentesco, mapa e localidades':'Mapa e localidades');
       conteudo.replaceChildren();
       if(!grupos.size){
         criar('p',conteudo,'Não há localidades com registos divulgáveis para esta seleção.','fm-vazio');
@@ -5572,6 +5838,7 @@ document.addEventListener('DOMContentLoaded',()=>{
         criar('p',info,total?quantidade(total):'Ainda não há progenitores registados.');
         if(grau && total)botao(acoes,leque()?'Centrar o leque aqui':'Abrir subárvore',()=>focar(no),'aa-primario');
         if(leque())perfilLeque(l.id,info,acoes);
+        casalDoSetor(info,l);
       }else{
         let falta=l;
         while(!falta.filho.id)falta=falta.filho;
@@ -6369,6 +6636,7 @@ document.addEventListener('DOMContentLoaded',()=>{
         if(resumos.get(l.id).total)botao(acoes,'Centrar aqui',()=>centrar(l),'ci-centro');
         botao(acoes,'Ver ficha',()=>document.dispatchEvent(new CustomEvent('ficha-mapa',{detail:{id:l.id,vista:'vida'}})));
         botao(acoes,'Ampliar',()=>ampliarPessoa(l));
+        casalDoSetor(cabecalho,l);
         criar('div',cabecalho,'Percurso desde '+curto(centro),'ci-etiqueta');
         const percurso=[];
         for(let p=l;p.g;p=p.filho)percurso.unshift(p);
@@ -7061,7 +7329,7 @@ document.addEventListener('DOMContentLoaded',()=>{
       get('familia-busca').placeholder='Procurar';
       get('familia-resultados').hidden=true;
       for(const link of document.querySelectorAll('#arquivo-nav a,.ar-mais a')){
-        if(link.hash===location.hash)link.setAttribute('aria-current','page');
+        if(link.hash===location.hash||(pagina==='casais'&&link.hash==='#parentesco'))link.setAttribute('aria-current','page');
         else link.removeAttribute('aria-current');
       }
       mais.open=false;
