@@ -925,6 +925,14 @@ main>.center{margin-bottom:0}
   #ascendente .aa-herdada{background:#326b99}
   #ascendente .aa-biografica{background:#70617c}
   #ascendente .aa-vazio{background:var(--aa-papel);border:1.6px dashed #93a098}
+  #ascendente .aa-incognita{background:#904329;color:white}
+  .aa-riscas,.aa-limite strong:before,.aa-etiqueta:before{
+    content:"";display:inline-block;width:15px;height:12px;border-radius:3px;box-shadow:inset 0 0 0 1px #b77055;
+    background:repeating-linear-gradient(125deg,#f7e4dc 0 3px,#bc7357 3px 5px);vertical-align:-1px}
+  .aa-limite{margin:10px 0;padding:10px 12px;border-radius:11px;background:#fcf1eb;color:#663c2a;
+    font:13px/1.45 system-ui;text-align:left}
+  .aa-limite strong{display:block;color:#833e25;margin-bottom:3px}
+  .aa-limite strong:before,.aa-etiqueta:before{margin-right:6px}
   #aa-janela{overflow-x:auto;border-radius:6px;outline-offset:-3px}
   #aa-arvore{display:flex;flex-direction:column-reverse;padding:44px 14px 5px 0;--passo:clamp(72px,9.5vh,94px);--rotulo:100px}
   #aa-arvore[data-niveis="5"]{min-width:1050px}
@@ -1054,6 +1062,7 @@ main>.center{margin-bottom:0}
     <div id="aa-sinais">
       <span><b>?</b> Filiação incerta</span><span><b>↗</b> Incerteza herdada</span>
       <span><b>≈</b> Dado biográfico incerto</span><span><i></i> Por identificar</span>
+      <span title="Os registos consultados não permitem seguir este ramo."><i class="aa-riscas"></i> Filiação desconhecida</span>
     </div>
     <div id="aa-lista" aria-label="Pessoas por geração"></div>
     <div class="aa-rodape">
@@ -3262,6 +3271,11 @@ document.addEventListener('DOMContentLoaded',()=>{
   .lq-sector.lq-destaque>path{fill:var(--forte)}
   .lq-ativo .lq-sector:not(.lq-destaque){opacity:.55}
   .lq-ativo .lq-destaque>path{stroke:#fff;stroke-width:3}
+  .lq-desenho .lq-sector.lq-incognita>path{fill:url(#lq-riscas)}
+  .lq-desenho .lq-sector.lq-interrompido{cursor:pointer;opacity:.57}
+  .lq-desenho .lq-sector.lq-interrompido:hover{opacity:1}
+  .lq-desenho .lq-incognita circle{fill:#8a4228;stroke:#fff;stroke-width:1.5;stroke-dasharray:none}
+  .lq-desenho .lq-sector>path.lq-limite{fill:none;stroke:url(#lq-riscas);stroke-width:10px}
   .lq-ativo .lq-rotulo path{opacity:.23}
   .lq-fios{pointer-events:none;fill:none;stroke:#9b6111;stroke-width:3.5;stroke-linecap:round}
   .lq-fios circle{fill:#9b6111;stroke:#fff;stroke-width:1.75}
@@ -3281,6 +3295,9 @@ document.addEventListener('DOMContentLoaded',()=>{
   #aa-sinais span{gap:6px}
   #aa-sinais b,#aa-sinais i{display:block;margin:0;color:var(--ink);font:650 15px/1.4 system-ui}
   #aa-sinais i{width:12px;height:12px;border:1px dashed #7e8f8b;border-radius:50%}
+  #aa-sinais .aa-riscas{width:16px;border:0;border-radius:3px}
+  #ascendente .lq-nomes button.lq-incognita{background:#fcf1eb;color:#803d24}
+  .lq-nomes .aa-etiqueta{font-size:11px}
   .vista-leque #ascendente .aa-rodape{border-color:#e1e5df;padding:11px 0}
   .vista-leque #aa-detalhe{position:fixed;inset:12px 12px 12px auto;margin:0;max-height:calc(100dvh - 24px);width:min(425px,94vw);
     padding:26px 23px;background:#fff;color:var(--ink);box-shadow:0 8px 35px #0e31222b}
@@ -3412,6 +3429,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     .vista-leque #aa-acoes{bottom:-20px}
     .vista-leque #aa-sinais{display:grid;grid-template-columns:auto auto;gap:3px 15px}
     .vista-leque #aa-sinais span{justify-content:start}
+    .vista-leque #aa-sinais span:last-child{grid-column:1/-1;justify-self:center}
     .interativa #inicio>header #modos a,.interativa #inicio .ar-mais summary{padding:8px 1.15vw}
     #inicio .ar-mais:has(a[aria-current]) summary{max-width:18vw;overflow:hidden;text-overflow:ellipsis}
     .interativa #inicio>header>div:first-child{max-width:100%}
@@ -3469,6 +3487,15 @@ document.addEventListener('DOMContentLoaded',()=>{
   #ci-desenho g path.ci-comum{fill:#ffdc8d;stroke:#915709;stroke-width:1.6px;vector-effect:non-scaling-stroke}
   #ci-desenho.ci-ligacoes g path.ci-via{stroke:var(--texto);stroke-width:1.2px;vector-effect:non-scaling-stroke}
   #ci-desenho.ci-geral:not(.ci-ligacoes) path[data-i]{opacity:.64}
+  #ci-interrupcoes{cursor:pointer}
+  #ci-interrupcoes path{fill:url(#ci-riscas);stroke:white;stroke-width:min(1px,var(--max-traco))}
+  #ci-interrupcoes .ci-sinal{transform:scale(min(var(--escala-marca),var(--espaco)));stroke:white}
+  #ci-interrupcoes circle{fill:#8a4228;stroke-width:1.6}
+  #ci-interrupcoes line{stroke-width:2.6;stroke-linecap:round}
+  #ci-interrupcoes .ci-marcada path{stroke:#8a4228;stroke-width:var(--max-traco)}
+  #ci-interrupcoes .ci-marcada .ci-sinal{transform:scale(calc(1.45 * var(--escala-marca)))}
+  #ci-interrupcoes .ci-marcada circle{fill:#672c19;stroke-width:2}
+  #ci-desenho.ci-ligacoes #ci-interrupcoes{opacity:.42}
   #ci-rede{pointer-events:none;fill:none;stroke-linecap:round;stroke-linejoin:round}
   #ci-rede g{stroke:var(--acento,#9b6111)}
   #ci-rede path{stroke-width:min(1.7px,var(--max-traco));stroke-opacity:var(--opacidade)}
@@ -3501,6 +3528,12 @@ document.addEventListener('DOMContentLoaded',()=>{
   #ci-painel .ci-legenda button{background:var(--cor);color:var(--texto);font-size:12px;line-height:1.3;
     padding:8px 4px;border:0;border-radius:8px;overflow-wrap:anywhere}
   #ci-painel .ci-legenda button:hover{background:var(--forte)}
+  #ci-painel button.ci-faltas{display:flex;align-items:center;gap:7px;width:100%;margin:-5px 0 12px;
+    background:#fcf1eb;border:0;border-radius:10px;color:#823e25;font-size:12px;padding:8px 10px}
+  #ci-painel button.ci-faltas:hover{background:#f8e3d8}
+  #ci-painel .ci-faltas:before{content:"−";color:white;background:#8a4228;box-shadow:none;
+    width:14px;height:14px;border-radius:50%;font:700 13px/13px system-ui;text-align:center}
+  #ci-painel .ci-faltas strong{margin-left:auto}
   .ci-acoes{gap:5px;margin:14px 0 22px}
   #ci-painel .ci-acoes button{padding:7px 10px;font-size:12px}
   #ci-comuns{margin:-6px -6px 10px;border-radius:12px;background:#f8f2e6;padding:10px}
@@ -3519,6 +3552,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   #ci-painel .ci-ver{margin-top:9px}
   #ci-painel .ci-ver button{font-size:12px;padding:5px 11px}
   #ci-painel p.ci-chave,#ci-painel p.ci-aviso{font-size:12px;margin-top:8px}
+  #ci-painel .aa-limite{font-size:12px}
   #ci-painel p.ci-aviso{color:#855514}
   #ci-painel .ci-comparar{border-color:#e7d8bd;background:#f8f2e6;color:#734a19}
   #ci-lista{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;margin:4px -6px -5px}
@@ -5676,6 +5710,12 @@ document.addEventListener('DOMContentLoaded',()=>{
   })();
 /* familia:fim */
   /* ascendente:inicio */
+  // Só os casos revistos têm uma marca. Um lugar em branco, por si só,
+  // não significa que o progenitor seja desconhecido nos assentos.
+  const filiacoesDesconhecidas={"I73": {"pai": true, "mae": true, "motivo": "O casamento refere que foi exposto na Roda de Barcelos. O batismo do filho António dá os avós paternos como incógnitos."}, "I353": {"pai": true, "mae": false, "motivo": "O batismo de 1893 em Amorim identifica a mãe e omite o pai. A pista familiar de A-Ver-o-Mar continua por confirmar."}, "I188": {"pai": true, "mae": false, "motivo": "O batismo de 1846 não nomeia o pai. Os assentos dos filhos dão indicações divergentes sobre os avós paternos."}, "I189": {"pai": true, "mae": false, "motivo": "O batismo da filha Beatriz, em 1898, declara incógnito o avô materno."}, "I22": {"pai": true, "mae": true, "motivo": "O casamento identifica-o como exposto da Roda de Barcelos. Conhecem-se os pais de criação, mas os avós paternos da filha Ana constam como incógnitos."}, "I36": {"pai": true, "mae": false, "motivo": "O casamento de 1847 identifica só a mãe. A possível referência ao pai no batismo de um filho em 1859 continua por confirmar."}, "I109": {"pai": true, "mae": false, "motivo": "O casamento identifica-o como filho natural de Benta de Oliveira. A mãe também não identificou o pai no testamento de 1824."}, "I110": {"pai": true, "mae": false, "motivo": "O batismo de 1781 atribuído a Joana identifica a mãe, Luísa Gonçalves, e não nomeia o pai."}, "I853": {"pai": true, "mae": false, "motivo": "No casamento de 1837 em Faria, o noivo consta como filho natural de Esperança Maria. Só se conhece a filiação materna."}, "I1435": {"pai": true, "mae": true, "motivo": "O casamento de 1854 identifica-o como exposto. O batismo da filha Emília dá os pais dele como incógnitos."}, "I106": {"pai": true, "mae": false, "motivo": "O casamento de 1821 e os batismos dos filhos identificam a mãe, Joana da Silva, solteira. O pai não é nomeado."}, "I119": {"pai": true, "mae": false, "motivo": "O casamento identifica-o como filho natural de Josefa, solteira, de Macieira. Os batismos dos filhos confirmam a linha materna."}, "I311": {"pai": true, "mae": false, "motivo": "O casamento de 1820 e os batismos dos filhos identificam a mãe, Ana Maria, solteira, mas não o pai."}, "I314": {"pai": true, "mae": false, "motivo": "O casamento, os batismos das filhas e o óbito apontam para a mãe, Maria Joaquina, solteira. Não foi identificado o pai."}, "I138": {"pai": true, "mae": false, "motivo": "No casamento do filho, a avó paterna parece ser Maria, solteira. O assento não identifica o avô paterno."}, "I1058": {"pai": true, "mae": false, "motivo": "O batismo do filho Manuel em 1791 identifica a avó materna, Maria Martins, solteira. O pai de Mariana continua por identificar."}, "I1444": {"pai": true, "mae": true, "motivo": "O casamento de 1791 indica que foi exposta na vila de Viana. Desconhece-se a filiação biológica."}, "I936": {"pai": true, "mae": true, "motivo": "O casamento de 1736 e o batismo da neta Maria Josefa em 1763 referem que foi enjeitado e criado em Vila Cova."}, "I1048": {"pai": true, "mae": false, "motivo": "O batismo da filha Ana em 1763 indica como avó materna Maria Antónia, solteira, do lugar de Criaz. Só se conhece a linha materna."}, "I1476": {"pai": true, "mae": false, "motivo": "O batismo de 1725 e o da filha Benta identificam a mãe, Jerónima, solteira. O pai permanece desconhecido."}, "I2452": {"pai": true, "mae": false, "motivo": "Os batismos de três filhos entre 1784 e 1790 identificam apenas a avó paterna, solteira, de Silveiros."}, "I2864": {"pai": true, "mae": false, "motivo": "O casamento de 1776 em Navais identifica-o como filho natural de Antónia, solteira, da Burgada. O assento não identifica o pai."}, "I2849": {"pai": true, "mae": true, "motivo": "O batismo da filha Maria Teresa em Chorente, em 1759, refere que foi batizado como exposto, filho de pais incógnitos."}, "I914": {"pai": true, "mae": true, "motivo": "O casamento de 1693 declara expressamente que era filho de pais incógnitos."}, "I1273": {"pai": false, "mae": true, "motivo": "O casamento e a justificação identificam o padre João Pereira como pai. Nenhum dos dois documentos indica a mãe."}, "I2017": {"pai": false, "mae": true, "motivo": "As genealogias consultadas divergem sobre o pai. O nome da mãe continua desconhecido."}, "I2058": {"pai": false, "mae": true, "motivo": "O Caderno de Barcelos identifica o pai desta filha natural de Tomás da Vitória, mas não dá o nome da mãe."}};
+  function nomeLacuna({pai,mae}){
+    return pai&&mae?'Pais desconhecidos':pai?'Pai desconhecido':'Mãe desconhecida';
+  }
   // Aqui cada lugar pertence a um percurso, mesmo quando o antepassado se repete.
   function lugaresAscendentes(raiz, limite, soMae){
     const linhas=[[raiz]];
@@ -5691,6 +5731,10 @@ document.addEventListener('DOMContentLoaded',()=>{
             lugar.viaJosefa=filho.id==='I17';
             lugar.origem=filho.origem||(ligacaoIncerta(filho,id)?filho.id:null);
             lugar.tipo=tipoIncerteza(lugar,filho.id);
+          }else{
+            const falta=filiacoesDesconhecidas[filho.id];
+            if(filho.bloqueio)lugar.bloqueio=filho.bloqueio;
+            else if(falta?.[lado?'mae':'pai'])lugar.bloqueio={filho,lado,motivo:falta.motivo};
           }
           linha.push(lugar);
         }
@@ -5742,6 +5786,7 @@ document.addEventListener('DOMContentLoaded',()=>{
       direta:['Incerteza direta',incertezas.direta.desenho],
       herdada:['Incerteza herdada',incertezas.herdada.desenho],
       biografica:['Incerteza biográfica',incertezas.biografica.desenho],
+      incognita:['Filiação desconhecida','<path d="M3 8h10"/>'],
       vazio:['Por preencher','']
     };
     const icone=(pai,tipo)=>{
@@ -5755,7 +5800,7 @@ document.addEventListener('DOMContentLoaded',()=>{
       b.onclick=fn;
       return b;
     };
-    const estado=l=>l.id?l.tipo||'registado':'vazio';
+    const estado=l=>l.id?l.tipo||'registado':l.bloqueio?'incognita':'vazio';
     const conjunto=irmaos.map(id=>pessoas[id].nome.split(' ')[0]).join(' e ');
     const nome=l=>l.conjunto?conjunto:pessoas[l.id].nome;
     const curto=l=>{
@@ -5763,7 +5808,22 @@ document.addEventListener('DOMContentLoaded',()=>{
       const partes=nome(l).split(' ');
       return partes.length>2?partes[0]+' '+partes.at(-1):nome(l);
     };
-    const titulo=l=>l.id?nome(l):(l.lado?'Mãe':'Pai')+' por identificar';
+    const titulo=l=>l.id?nome(l):l.bloqueio?
+      (l.bloqueio.lado?'Mãe desconhecida de ':'Pai desconhecido de ')+nome(l.bloqueio.filho):
+      (l.lado?'Mãe':'Pai')+' por identificar';
+    function explicarLacuna(pai,l){
+      const falta=filiacoesDesconhecidas[l.id];
+      if(!falta)return;
+      const nota=criar('div',pai,'','aa-limite');
+      criar('strong',nota,nomeLacuna(falta));
+      criar('div',nota,falta.motivo);
+    }
+    // Riscas e um traço central distinguem a marca mesmo sem cor.
+    function padraoLacuna(defs,el,id){
+      const p=el(defs,'pattern',{id,patternUnits:'userSpaceOnUse',width:10,height:10,patternTransform:'rotate(35)'});
+      el(p,'rect',{width:10,height:10,fill:'#f7e4dc'});
+      el(p,'rect',{width:2.6,height:10,fill:'#bc7357'});
+    }
     const percurso=l=>{
       const via=[];
       for(let p=l;p;p=p.filho)via.unshift(titulo(p));
@@ -5804,7 +5864,8 @@ document.addEventListener('DOMContentLoaded',()=>{
       const item=criar('span',get('aa-legenda'));
       icone(item,tipo);
       item.append(texto);
-      item.title=incertezas[tipo]?.corpo|| (tipo==='vazio'?'Sem pessoa registada neste lugar.':'Sem marca de incerteza neste percurso.');
+      item.title=incertezas[tipo]?.corpo|| (tipo==='vazio'?'Sem pessoa registada neste lugar.':
+        tipo==='incognita'?'Os registos consultados não permitem seguir este ramo.':'Sem marca de incerteza neste percurso.');
     }
     function focar(no){
       if(detalhe.open)detalhe.close();
@@ -5830,15 +5891,19 @@ document.addEventListener('DOMContentLoaded',()=>{
           if(vias.length===1)criar('p',info,incertezas[via.tipo].corpo);
           if(via.origem)criar('p',info,'Está por confirmar a filiação de '+pessoas[via.origem].nome+'.');
         }
-        if(via.filho)criar('p',info,percurso(via),'aa-percurso');
+        if(via.filho)criar('p',info,percurso(via.bloqueio?.filho||via),'aa-percurso');
       }
       if(l.id){
         if(!leque())dados(l.id,criar('div',info,'','aa-dados'));
         const total=resumos.get(l.id).total;
         criar('p',info,total?quantidade(total):'Ainda não há progenitores registados.');
+        explicarLacuna(info,l);
         if(grau && total)botao(acoes,leque()?'Centrar o leque aqui':'Abrir subárvore',()=>focar(no),'aa-primario');
         if(leque())perfilLeque(l.id,info,acoes);
         casalDoSetor(info,l);
+      }else if(l.bloqueio){
+        criar('p',info,l.bloqueio.motivo);
+        criar('p',info,'Sem identificar este progenitor, não é possível seguir a ascendência por este ramo.');
       }else{
         let falta=l;
         while(!falta.filho.id)falta=falta.filho;
@@ -6039,6 +6104,8 @@ document.addEventListener('DOMContentLoaded',()=>{
           const ramo=g===1?'pais':Math.floor(4*i/arvore[g].length);
           const b=botao(nomesVisiveis,'',()=>selecionar(l,g),'lq-ramo-'+ramo);
           criar('span',b,titulo(l)+(l.tipo?' '+sinais[l.tipo]:''));
+          if(l.bloqueio)b.classList.add('lq-incognita');
+          if(filiacoesDesconhecidas[l.id])criar('span',b,nomeLacuna(filiacoesDesconhecidas[l.id]),'aa-etiqueta');
           if(l.id)criar('span',b,anoLeque(pessoas[l.id].nascimento));
         }
       }
@@ -6077,6 +6144,7 @@ document.addEventListener('DOMContentLoaded',()=>{
       const svg=el(folha,'svg',{viewBox:[-margem,-margem,margem*2,margem+4].join(' '),
         role:'group','aria-label':'Leque de '+nome(raiz()),class:'lq-desenho'});
       const defs=el(svg,'defs');
+      padraoLacuna(defs,el,'lq-riscas');
       const circulos=new Map(), sectores=new Map();
       const ctx=document.createElement('canvas').getContext('2d');
       function linha(grupo,txt,x,y,tamanho,maximo,classe=''){
@@ -6131,13 +6199,15 @@ document.addEventListener('DOMContentLoaded',()=>{
       }
       detalhe.onclose=()=>destacar(selecao);
       function interativo(grupo,lugar,g){
-        const descricao=titulo(lugar)+(g?' · '+nomes[g-1]+' · '+estados[estado(lugar)][0]:'');
+        const falta=filiacoesDesconhecidas[lugar.id];
+        const descricao=titulo(lugar)+(g?' · '+nomes[g-1]+' · '+estados[estado(lugar)][0]:'')+
+          (falta?' · '+nomeLacuna(falta):'');
         grupo.setAttribute('role','button');
         grupo.setAttribute('tabindex','0');
         grupo.setAttribute('aria-haspopup','dialog');
         grupo.setAttribute('aria-label',descricao);
         if(lugar.id)grupo.dataset.aaId=lugar.id;
-        el(grupo,'title',{},descricao+(lugar.filho?' · '+percurso(lugar.filho):''));
+        el(grupo,'title',{},descricao+(lugar.bloqueio?' · '+lugar.bloqueio.motivo:lugar.filho?' · '+percurso(lugar.filho):''));
         grupo.onmouseenter=grupo.onfocus=()=>{if(!detalhe.open&&!ligacao)destacar(viasVisiveis(lugar))};
         grupo.onmouseleave=grupo.onblur=()=>{if(!detalhe.open&&!ligacao)destacar([])};
         grupo.onclick=()=>selecionar(lugar,g);
@@ -6190,8 +6260,28 @@ document.addEventListener('DOMContentLoaded',()=>{
           sectores.set(l,{grupo,g,angulo:(a+b)/2});
           if(l.id){
             rotular(grupo,l,g,i,a,b,(interior+exterior)/2);
+            // Se o progenitor ficar fora da vista, marcar a orla do filho.
+            const falta=filiacoesDesconhecidas[l.id];
+            if(falta&&g===limite){
+              const meio=(a+b)/2;
+              el(grupo,'path',{d:arco(exterior-6,falta.pai?a:meio,falta.mae?b:meio),class:'lq-limite'});
+            }
             if(!circulos.has(l.id))circulos.set(l.id,[]);
             circulos.get(l.id).push(l);
+          }else if(l.bloqueio){
+            grupo.classList.add('lq-incognita');
+            if(l.filho.id){
+              const [x,y]=ponto((interior+exterior)/2,(a+b)/2);
+              el(grupo,'circle',{cx:x,cy:y,r:10});
+              el(grupo,'line',{x1:x-5,x2:x+5,y1:y,y2:y,stroke:'white','stroke-width':3,'stroke-linecap':'round'});
+            }else{
+              grupo.classList.add('lq-interrompido');
+              // O setor exterior remete para a primeira lacuna desta via.
+              let primeiro=l,geracao=g;
+              while(!primeiro.filho.id){primeiro=primeiro.filho;geracao--}
+              grupo.onclick=()=>selecionar(primeiro,geracao);
+              el(grupo,'title',{},titulo(primeiro)+' · '+primeiro.bloqueio.motivo);
+            }
           }else if(l.filho.id){
             const [x,y]=ponto((interior+exterior)/2,(a+b)/2);
             el(grupo,'circle',{cx:x,cy:y,r:6});
@@ -6263,19 +6353,28 @@ document.addEventListener('DOMContentLoaded',()=>{
         l.g=g;
         l.ramo=g<2?'pais':g===2?l.filho.lado*2+l.lado:l.filho.ramo;
         via.add(l.id);
-        l.pais=g<limite?lugaresAscendentes(l,1,soMae)[1].filter(p=>p.id&&!via.has(p.id)):[];
+        const acima=g<limite?lugaresAscendentes(l,1,soMae)[1]:[];
+        l.pais=acima.filter(p=>p.id&&!via.has(p.id));
+        // A marca ocupa o espaço de um setor terminal, sem criar uma
+        // pessoa, uma via de parentesco ou um anel de ascendentes fictícios.
+        l.faltas=acima.filter(p=>p.bloqueio);
         l.peso=1;
-        for(const p of l.pais)l.peso+=subir(p,g+1);
+        l.area=1+l.faltas.length;
+        for(const p of l.pais){
+          l.peso+=subir(p,g+1);
+          l.area+=p.area;
+        }
         via.delete(l.id);
         return l.peso;
       }
-      // Cada casal reparte o arco do filho segundo os lugares visíveis
-      // em cada ramo. Com um só progenitor conhecido o arco fica inteiro.
+      // Deixar a marca do lado correto, mesmo quando só se conhece a mãe.
       function dividir(l,a,b){
         l.a=a;l.b=b;
-        for(const p of l.pais){
-          const fim=p===l.pais.at(-1)?b:a+(b-a)*p.peso/(l.peso-1);
-          dividir(p,a,fim);
+        const setores=l.faltas.length?[...l.pais,...l.faltas].sort((x,y)=>x.lado-y.lado):l.pais;
+        for(const p of setores){
+          const fim=p===setores.at(-1)?b:a+(b-a)*(p.area||1)/(l.area-1);
+          if(p.id)dividir(p,a,fim);
+          else{p.a=a;p.b=fim}
           a=fim;
         }
       }
@@ -6352,10 +6451,10 @@ document.addEventListener('DOMContentLoaded',()=>{
       let limite=10,aneis,centro,raios,zoom=0,selecao,acesos=[],arrasto,quadro,emResumo;
       let raizDesenhada,repetidos,visiveis,comum,fios,viasAtivas;
       const TODAS='todas';
-      let rede,limiteRede=Infinity,filtroRede='',posicaoRede=0;
+      let rede,limiteRede=Infinity,filtroRede='',posicaoRede=0,interrupcoes=[],marcada;
       const corRede=vias=>vias.every(l=>l.ramo===vias[0].ramo)?classe(vias[0]):'ci-cruzamento';
       const ligados=new Set();
-      function elemento(pai,tag,attrs,txt){
+      function elemento(pai,tag,attrs={},txt){
         const el=document.createElementNS(svg.namespaceURI,tag);
         for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);
         if(txt)el.textContent=txt;
@@ -6366,6 +6465,36 @@ document.addEventListener('DOMContentLoaded',()=>{
       function arco(r,a,b){
         const trecho=t=>'A'+r+' '+r+' 0 0 '+(a<b?1:0)+' '+xy(r,t);
         return trecho((a+b)/2)+trecho(b);
+      }
+      const setor=(s,r,a,b)=>'M'+xy(s,a)+'L'+xy(r,a)+arco(r,a,b)+'L'+xy(s,b)+arco(s,b,a)+'Z';
+      function marcarInterrupcoes(){
+        const defs=elemento(svg,'defs');
+        padraoLacuna(defs,elemento,'ci-riscas');
+        const marcas=elemento(svg,'g',{id:'ci-interrupcoes'});
+        const pontos=[];
+        interrupcoes=aneis.flat().filter(l=>filiacoesDesconhecidas[l.id]);
+        for(const [i,l] of interrupcoes.entries()){
+          const falta=filiacoesDesconhecidas[l.id];
+          const grupo=elemento(marcas,'g',{'data-falta':i});
+          l.marca=grupo;
+          const s=raios[l.g],r=raios[l.g+1]||s+12,meio=(l.a+l.b)/2;
+          // Junto ao limite de gerações basta uma orla na metade afetada.
+          const a=l.faltas[0]?.a??(falta.pai?l.a:meio);
+          const b=l.faltas.at(-1)?.b??(falta.mae?l.b:meio);
+          elemento(grupo,'path',{d:setor(s,r,a,b)});
+          const [x,y]=xy((s+r)/2,(a+b)/2);
+          pontos.push({x,y,grupo});
+          const ponto=elemento(grupo,'g',{transform:'translate('+[x,y]+')'});
+          const sinal=elemento(ponto,'g',{class:'ci-sinal'});
+          elemento(sinal,'circle',{r:9});
+          elemento(sinal,'line',{x1:-4,x2:4,y1:0,y2:0});
+        }
+        // Encolher apenas os sinais próximos, mantendo o tamanho ao selecionar.
+        for(const p of pontos){
+          let distancia=20;
+          for(const q of pontos)if(p!==q)distancia=Math.min(distancia,Math.hypot(p.x-q.x,p.y-q.y));
+          p.grupo.style.setProperty('--espaco',Math.max(.5,distancia/20));
+        }
       }
       function desenhar(){
         svg.replaceChildren();
@@ -6380,12 +6509,13 @@ document.addEventListener('DOMContentLoaded',()=>{
           const r=raios[g],s=raios[g-1];
           for(const [i,l] of anel.entries()){
             const {a,b}=l;
-            const attrs=g?{d:'M'+xy(s,a)+'L'+xy(r,a)+arco(r,a,b)+'L'+xy(s,b)+arco(s,b,a)+'Z'}:{r};
+            const attrs=g?{d:setor(s,r,a,b)}:{r};
             l.forma=elemento(grupo,g?'path':'circle',{...attrs,class:classe(l),'data-i':i});
             l.forma.style.setProperty('--traco',(g?Math.min(2.5,(b-a)*s*.24,(r-s)*.12):3)+'px');
             [l.x,l.y]=g?xy((s+r)/2,(a+b)/2):[0,0];
           }
         }
+        marcarInterrupcoes();
         rede=elemento(svg,'g',{id:'ci-rede','aria-hidden':'true'});
         fios=elemento(svg,'g',{id:'ci-fios','aria-hidden':'true'});
         elemento(svg,'g',{id:'ci-nomes'});
@@ -6451,6 +6581,7 @@ document.addEventListener('DOMContentLoaded',()=>{
         janela.classList.toggle('ci-ampliado',!!zoom);
         svg.style.width=valor;
         svg.style.setProperty('--max-traco',3/escalas[zoom]+'px');
+        svg.style.setProperty('--escala-marca',Math.min(1,1.8/escalas[zoom]));
         janela.scrollLeft=cx*svg.clientWidth-janela.clientWidth/2;
         janela.scrollTop=cy*svg.clientWidth-janela.clientHeight/2;
         get('ci-ajustar').textContent=valor;
@@ -6548,6 +6679,9 @@ document.addEventListener('DOMContentLoaded',()=>{
       }
       function realcar(l){
         if(visiveis&&(!comum||comum===TODAS))unir(visiveis.get(l?.id));
+        marcada?.classList.remove('ci-marcada');
+        marcada=l?.marca;
+        marcada?.classList.add('ci-marcada');
         for(const item of acesos)item.forma.classList.remove('ci-via','ci-alvo');
         acesos=[];
         for(let p=l;p?.g;p=p.filho){
@@ -6583,6 +6717,10 @@ document.addEventListener('DOMContentLoaded',()=>{
           const b=botao(legenda,curto(l),()=>detalhe(l),classe(l));
           b.title=nome(l);
         }
+        if(interrupcoes.length){
+          const b=botao(cabecalho,'Filiação desconhecida',()=>verInterrupcoes(),'ci-faltas');
+          criar('strong',b,String(interrupcoes.length)+' ›');
+        }
         criar('div',cabecalho,'Lugares por geração','ci-etiqueta');
         const max=Math.max(...aneis.map(anel=>anel.length));
         for(const [g,anel] of aneis.entries()){
@@ -6606,11 +6744,19 @@ document.addEventListener('DOMContentLoaded',()=>{
         criar('span',b,l.g?l.g+'ª':'•','ci-ordem');
         const texto=criar('span',b,nome(l));
         const n=repetidos.get(l.id)?.length;
-        const extra=[anos(l),reserva(l),n?n+' percursos':''].filter(Boolean);
+        const falta=filiacoesDesconhecidas[l.id];
+        const extra=[anos(l),reserva(l),falta&&nomeLacuna(falta),n?n+' percursos':''].filter(Boolean);
         if(extra.length)criar('small',texto,extra.join(' · '));
-        b.onmouseenter=()=>realcar(l);
-        b.onmouseleave=()=>realcar(selecao);
+        b.onmouseenter=b.onfocus=()=>realcar(l);
+        b.onmouseleave=b.onblur=()=>realcar(selecao);
         return b;
+      }
+      function verInterrupcoes(posicao=0){
+        limpar();
+        topo('Resumo',resumo,'Filiação desconhecida');
+        criar('p',cabecalho,'As riscas e o sinal − indicam o lado em que os registos consultados não permitem seguir o ramo. Escolhe uma pessoa para ver o motivo.');
+        for(const l of interrupcoes)linha(l,lista,()=>detalhe(l,lista.scrollTop,true));
+        lista.scrollTop=posicao;
       }
       function geracao(g,posicao=0){
         limpar();
@@ -6620,21 +6766,24 @@ document.addEventListener('DOMContentLoaded',()=>{
         for(const l of anel)linha(l,lista,()=>detalhe(l,lista.scrollTop));
         lista.scrollTop=posicao;
       }
-      function detalhe(l,posicao){
-        if(!l.g){if(comum===TODAS)panorama();else if(comum)comparar();else resumo();return}
+      function detalhe(l,posicao,interrompido=false){
+        if(!l.g&&!interrompido){if(comum===TODAS)panorama();else if(comum)comparar();else resumo();return}
         limpar(l);
         if(zoom)ampliar(zoom,l);
         if(comum===TODAS)topo('Todas as ligações',panorama,nome(l));
         else if(comum)topo('Ligações',comparar,nome(l));
+        else if(interrompido)topo('Filiação desconhecida',()=>verInterrupcoes(posicao),nome(l));
         else if(posicao!=null)topo(grau(l.g),()=>geracao(l.g,posicao),nome(l));
         else topo('Resumo',resumo,nome(l));
-        criar('p',cabecalho,[grau(l.g),anos(l),pessoas[l.id].local].filter(Boolean).join(' · '));
+        criar('p',cabecalho,[l.g?grau(l.g):'Ponto de partida',anos(l),pessoas[l.id].local].filter(Boolean).join(' · '));
         if(reserva(l))criar('p',cabecalho,reserva(l),'ci-reserva');
+        explicarLacuna(cabecalho,l);
         const acoes=criar('div',cabecalho,'','ci-acoes');
         const n=repetidos.get(l.id)?.length;
         if(n&&comum!==l.id)botao(acoes,'Ver '+n+' percursos',()=>abrirComum(l.id),'ci-comparar');
-        if(resumos.get(l.id).total)botao(acoes,'Centrar aqui',()=>centrar(l),'ci-centro');
+        if(l.g&&resumos.get(l.id).total)botao(acoes,'Centrar aqui',()=>centrar(l),'ci-centro');
         botao(acoes,'Ver ficha',()=>document.dispatchEvent(new CustomEvent('ficha-mapa',{detail:{id:l.id,vista:'vida'}})));
+        if(!l.g)return;
         botao(acoes,'Ampliar',()=>ampliarPessoa(l));
         casalDoSetor(cabecalho,l);
         criar('div',cabecalho,'Percurso desde '+curto(centro),'ci-etiqueta');
@@ -6711,6 +6860,8 @@ document.addEventListener('DOMContentLoaded',()=>{
         }
       }
       function lugar(e){
+        const marca=e.target.closest('[data-falta]');
+        if(marca)return interrupcoes[marca.dataset.falta];
         if(e.target.hasAttribute('data-via'))return viasAtivas[e.target.dataset.via];
         const id=e.target.parentNode.dataset.comum;
         if(id)return visiveis.get(id)[0];
@@ -6748,14 +6899,16 @@ document.addEventListener('DOMContentLoaded',()=>{
           return;
         }
         const l=lugar(e);
-        if(!l?.g||e.pointerType==='touch'){sair();return}
+        if(!l||(!l.g&&!e.target.closest('[data-falta]'))||e.pointerType==='touch'){sair();return}
         if(acesos[0]!==l){
           realcar(l);
-          if(emResumo&&innerWidth>760)prever();
+          if(!l.g)previa.hidden=true;
+          else if(emResumo&&innerWidth>760)prever();
         }
         const n=repetidos.get(l.id)?.length;
-        const dados=e.target.parentNode.dataset.comum?[nome(l),anos(l)]:[nome(l),grau(l.g),anos(l),reserva(l)];
-        balao.textContent=[...dados,n?n+' percursos':''].filter(Boolean).join(' · ');
+        const dados=!l.g||e.target.parentNode.dataset.comum?[nome(l),anos(l)]:[nome(l),grau(l.g),anos(l),reserva(l)];
+        const falta=filiacoesDesconhecidas[l.id];
+        balao.textContent=[...dados,falta&&nomeLacuna(falta),n?n+' percursos':''].filter(Boolean).join(' · ');
         balao.hidden=false;
         balao.style.left=Math.min(e.clientX+14,innerWidth-balao.offsetWidth-12)+'px';
         const acima=e.clientY-balao.offsetHeight-12;
@@ -6767,7 +6920,8 @@ document.addEventListener('DOMContentLoaded',()=>{
       janela.onclick=e=>{
         const l=lugar(e);
         if(!l||arrasto?.moveu)return;
-        if(comum&&comum!==l.id&&repetidos.has(l.id))abrirComum(l.id);
+        if(e.target.closest('[data-falta]'))detalhe(l,0,true);
+        else if(comum&&comum!==l.id&&repetidos.has(l.id))abrirComum(l.id);
         else detalhe(l);
       };
       function montar(alvo){
