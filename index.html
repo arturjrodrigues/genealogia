@@ -623,7 +623,7 @@ main>.center{margin-bottom:0}
 :is(#silva1735,#silva1704,#silva1672,#silva1607) .person{min-height:60px;padding:4px}
 :is(#silva1735,#silva1704,#silva1672,#silva1607) .evidence{margin:4px auto;font-size:12px;line-height:1.2}
 :is(#silva1735,#silva1704,#silva1672,#silva1607) .note{margin-bottom:10px}
-}</style><header><div><h1>Árvore genealógica</h1><small id="familia-total">Sofia e Pedro Machado Rodrigues</small></div><div aria-label="Vista da árvore" id="modos" role="navigation"><a href="#leque">Leque</a><a href="#compacta">Compacta</a><a href="#bermudo-ii">Linhas régias</a><a href="#inicio">Completa</a><a href="#datas">Datas</a><a href="#mapa">Mapa</a><a href="#parentesco">Parentesco</a></div>
+}</style><header><div><h1>Árvore genealógica</h1><small id="familia-total">Sofia e Pedro Machado Rodrigues</small></div><div aria-label="Vista da árvore" id="modos" role="navigation"><a href="#leque">Leque</a><a href="#circulo">Círculo</a><a href="#compacta">Compacta</a><a href="#bermudo-ii">Linhas régias</a><a href="#inicio">Completa</a><a href="#datas">Datas</a><a href="#mapa">Mapa</a><a href="#parentesco">Parentesco</a></div>
 <button onclick="window.print()" title="Imprimir a árvore completa"><svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-width="1.6" viewBox="0 0 20 20" width="16"><path d="M5 6V2h10v4M5 15H2V6h16v9h-3M5 11h10v7H5zM14 8.5h2"></path></svg>Imprimir</button></header>
 <!-- linha-regia:inicio -->
 <style>
@@ -1011,6 +1011,33 @@ main>.center{margin-bottom:0}
     <div id="aa-info"></div>
     <div id="aa-acoes"></div>
   </dialog>
+</section>
+<section id="circulo" aria-label="Círculo de ascendência">
+  <div class="ci-barra">
+    <div id="ci-raizes" role="group" aria-label="Ponto de partida"></div>
+    <button id="ci-voltar" type="button" hidden>← Voltar</button>
+    <div class="ci-limite">
+      <label for="ci-niveis">Gerações</label>
+      <select id="ci-niveis"></select>
+      <button type="button" id="ci-todas">Todas</button>
+    </div>
+    <div id="ci-zoom" role="group" aria-label="Ampliação do círculo">
+      <button type="button" id="ci-menos" aria-label="Reduzir o círculo">−</button>
+      <button type="button" id="ci-ajustar" aria-label="Ajustar o círculo à janela">100%</button>
+      <button type="button" id="ci-mais" aria-label="Ampliar o círculo">+</button>
+    </div>
+  </div>
+  <div class="ci-corpo">
+    <div id="ci-janela" tabindex="0" aria-label="Círculo de ascendência. A lista por geração permite escolher qualquer pessoa.">
+      <svg id="ci-desenho" xmlns="http://www.w3.org/2000/svg" viewBox="-500 -500 1000 1000" role="img"></svg>
+    </div>
+    <aside id="ci-painel" aria-label="Explorar a ascendência">
+      <div id="ci-cabecalho"></div>
+      <div id="ci-lista"></div>
+      <div id="ci-previa" aria-hidden="true" hidden></div>
+    </aside>
+  </div>
+  <div id="ci-balao" hidden></div>
 </section>
 <div id="arquivo-nav" role="navigation" aria-label="Arquivo da família">
   <a href="#historias"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Histórias</a>
@@ -3344,6 +3371,109 @@ document.addEventListener('DOMContentLoaded',()=>{
     #arquivo-nav a{font-size:10px}
   }
 }
+#circulo{display:none;scroll-margin-top:240px}
+@media screen{
+  .vista-circulo #inicio #ascendente{display:none}
+  .vista-circulo #inicio #circulo{display:block;font:13px/1.45 system-ui,sans-serif;color:var(--ink);padding:13px 0}
+  #circulo button,#circulo select{font:500 13px/1.4 system-ui;color:inherit;background:white;cursor:pointer;
+    padding:7px 12px;border:1px solid #dce1dc;border-radius:22px}
+  #circulo button:disabled{opacity:.35;cursor:default}
+  #circulo button:hover:not(:disabled){background:#ecf2ef}
+  #circulo button:is([aria-pressed=true],.ci-centro){background:var(--ink);color:white;border-color:var(--ink)}
+  #circulo button:is([aria-pressed=true],.ci-centro):hover{background:#28544e}
+  .ci-barra,.ci-limite,#ci-raizes,#ci-zoom,.ci-acoes{display:flex;align-items:center;gap:8px}
+  .ci-barra,.ci-acoes{flex-wrap:wrap}
+  #ci-raizes,#ci-zoom{padding:3px;background:white;border-radius:22px;border:1px solid #dce1dc;gap:0}
+  #ci-raizes button,#ci-zoom button{border:0}
+  .ci-limite{margin-left:auto;font-weight:550}
+  #ci-zoom button{font-size:19px;line-height:1;height:32px;min-width:32px;padding:0 6px}
+  #ci-zoom #ci-ajustar{font-size:12px;font-variant-numeric:tabular-nums}
+  .ci-corpo{display:grid;grid-template-columns:minmax(0,1fr) clamp(315px,29vw,380px);gap:20px;margin-top:12px;
+    height:clamp(535px,calc(100dvh - 173px),910px);align-items:center}
+  #ci-janela{width:min(100%,clamp(535px,calc(100dvh - 173px),910px));aspect-ratio:1;justify-self:center;overflow:auto;
+    scrollbar-width:none;user-select:none;-webkit-user-select:none;border-radius:14px}
+  #ci-janela::-webkit-scrollbar{display:none}
+  #ci-janela.ci-ampliado{cursor:grab;overscroll-behavior:contain;background:white;box-shadow:0 0 0 1px #e4e9e5}
+  #ci-desenho{display:block;width:100%;height:auto;max-width:none;overflow:visible}
+  #ci-desenho [data-i]{fill:var(--cor);stroke:var(--paper);stroke-width:min(var(--traco),var(--max-traco));cursor:pointer}
+  #ci-desenho g:nth-child(odd) path[data-i]{fill:color-mix(in srgb,var(--cor) 60%,var(--forte))}
+  #ci-desenho circle[data-i]{fill:var(--ink)}
+  #ci-desenho .ci-anel [data-i],#ci-desenho g path.ci-via{fill:var(--forte)}
+  #ci-desenho g path.ci-alvo{fill:var(--forte);stroke:var(--texto);stroke-width:2px;vector-effect:non-scaling-stroke}
+  #ci-nomes{pointer-events:none}
+  #ci-nomes text{text-anchor:middle;dominant-baseline:central;font-family:Georgia,serif;fill:var(--texto)}
+  #ci-nomes text.ci-centro{fill:white}
+  #ci-balao{position:fixed;pointer-events:none;z-index:1101;max-width:min(320px,86vw);padding:9px 14px;
+    box-shadow:0 3px 15px #1d373621;color:white;background:var(--ink);border-radius:11px}
+  #ci-painel{position:relative;display:flex;flex-direction:column;min-height:0;max-height:100%;background:white;
+    border-radius:20px;border:1px solid #dde4de;padding:20px;box-shadow:0 5px 25px #314e4307}
+  #ci-cabecalho{padding-bottom:10px;border-bottom:1px solid #e4e9e5}
+  #ci-cabecalho h2{font:normal clamp(23px,2vw,29px)/1.15 Georgia,serif;letter-spacing:-.02em;color:inherit;margin:5px 0;
+    text-transform:none;outline:none}
+  #ci-painel p{font:13px/1.45 system-ui;color:var(--muted);margin:5px 0 0}
+  #ci-painel .ci-etiqueta{font:650 10px/1.4 system-ui;letter-spacing:.11em;text-transform:uppercase;color:#5e726c}
+  #ci-painel p.ci-reserva{color:#8f4b1f}
+  #ci-painel .ci-atras{padding:0 0 6px;border:0;border-radius:0;color:#236457}
+  .ci-legenda{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:17px 0 21px}
+  #ci-painel .ci-legenda button{background:var(--cor);color:var(--texto);font-size:12px;line-height:1.3;
+    padding:8px 4px;border:0;border-radius:8px;overflow-wrap:anywhere}
+  #ci-painel .ci-legenda button:hover{background:var(--forte)}
+  .ci-acoes{gap:5px;margin:14px 0 22px}
+  #ci-painel .ci-acoes button{padding:7px 10px;font-size:12px}
+  #ci-lista{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;margin:4px -6px -5px}
+  #ci-lista button{display:flex;gap:8px;align-items:center;padding:8px 6px;border:0;width:100%;border-radius:7px;
+    font-variant-numeric:tabular-nums;text-align:left}
+  #ci-lista button:focus-visible{outline-offset:-2px}
+  #ci-lista .ci-ordem{color:#657771;min-width:24px;font-size:11px;text-align:center}
+  #ci-lista strong{min-width:28px;text-align:right;font-weight:600}
+  #ci-lista .ci-barra-anel{display:flex;flex:1;background:#f4f6f4;border-radius:4px;overflow:hidden;height:7px;margin-left:4px}
+  .ci-barra-anel span{background:var(--forte)}
+  #ci-lista .ci-geracao>span:nth-child(2){min-width:84px}
+  #ci-lista .ci-pessoa .ci-ordem{background:var(--cor);color:var(--texto);line-height:24px;border-radius:50%}
+  #ci-lista .ci-pessoa[aria-current=true]{background:var(--cor);color:var(--texto)}
+  #ci-lista small{display:block;font:400 11px/1.45 system-ui;color:var(--muted);letter-spacing:0;text-transform:none}
+  #ci-lista p.ci-ajuda{font-size:12px;margin:12px 6px 6px}
+  #ci-previa:not([hidden]){position:absolute;inset:0;background:white;pointer-events:none;border-radius:20px;display:flex;
+    flex-direction:column;gap:12px;padding:20px}
+  #ci-previa>div:nth-child(2){overflow:hidden}
+  #ci-previa>div>div{display:flex;align-items:center;gap:10px;padding:8px;
+    border-bottom:1px solid #ecf0ed;font-size:14px}
+  #ci-previa>div>div:last-child{background:var(--cor);color:var(--texto);border-radius:8px;font-weight:600}
+  #ci-previa .ci-ordem{border-left:4px solid var(--forte);padding-left:6px;min-width:32px;font-size:12px}
+  #ci-previa span:last-child{margin-left:auto;font-size:11px;white-space:nowrap}
+  @media(max-height:800px),(max-width:1030px){
+    #ci-painel{padding:15px}
+    #ci-lista button{padding:5px 6px}
+    .ci-legenda{margin:12px 0 15px}
+    #ci-previa>div>div{padding:6px}
+  }
+  @media(max-width:1030px){
+    #circulo .ci-corpo{gap:10px;height:clamp(520px,calc(95vw - 325px),640px)}
+    #ci-lista .ci-geracao{padding:3px 6px}
+    .ci-legenda{margin:9px 0 12px}
+    #ci-lista p.ci-ajuda{margin:6px;font-size:11px}
+    #ci-raizes button{padding:7px 9px}
+  }
+  @media(max-width:760px){
+    #circulo .ci-corpo{height:auto;grid-template-columns:100%;margin-top:8px}
+    #ci-painel{width:100%;max-height:min(610px,78dvh)}
+    #ci-janela{width:min(100%,620px)}
+    #ci-raizes{width:100%;justify-content:space-between}
+    #ci-raizes button{flex:auto;font-size:12px;padding:7px 4px}
+    #circulo .ci-barra{gap:8px 4px}
+    #circulo .ci-limite{margin-left:0;gap:5px;font-size:12px}
+    #circulo .ci-limite :is(select,button),#circulo #ci-voltar{font-size:12px;padding:7px}
+    #ci-zoom{margin-left:auto}
+    #ci-zoom button{min-width:27px;padding:0 4px}
+    #ci-zoom #ci-ajustar{font-size:11px}
+  }
+  @media(max-width:400px){
+    #ci-raizes button{font-size:11px}
+    #circulo .ci-limite button,#circulo .ci-limite select{font-size:11px;padding:7px 5px}
+    .interativa.compacta #inicio>header #modos{flex-wrap:nowrap}
+    .interativa #inicio>header #modos>a,.interativa #inicio #modos .ar-mais summary{padding:8px .8vw;font-size:clamp(9px,2.7vw,10.8px)}
+  }
+}
 /* A mesma escala de leitura, títulos e superfícies nas vistas da árvore. */
 @media screen{
   .interativa:not(.compacta) #inicio>header h1{font-size:clamp(23px,2.1vw,30px)}
@@ -3932,7 +4062,9 @@ document.addEventListener('DOMContentLoaded',()=>{
     const arquivo=['#datas','#historias','#documentos','#duvidas','#resumo'].includes(pagina);
     html.classList.toggle('vista-leque',leque);
     html.classList.toggle('vista-arquivo',arquivo);
-    const hash=leque||arquivo?'#ascendente':pagina;
+    const circulo=pagina==='#circulo';
+    html.classList.toggle('vista-circulo',circulo);
+    const hash=leque||arquivo||circulo?'#ascendente':pagina;
     const linhaRegia=hash==='#bermudo-ii';
     html.classList.toggle('vista-linha-regia',linhaRegia);
     const ascendente=hash==='#ascendente';
@@ -3944,7 +4076,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     const compact=!hash||hash==='#compacta'||mapa||parentesco||ascendente||linhaRegia;
     html.classList.toggle('compacta',compact);
     for(const a of all('#modos a')){
-      if(a.hash===(linhaRegia?'#bermudo-ii':ascendente?(arquivo?pagina:'#leque'):parentesco?'#parentesco':mapa?'#mapa':compact?'#compacta':'#inicio'))a.setAttribute('aria-current','page');
+      if(a.hash===(linhaRegia?'#bermudo-ii':ascendente?((arquivo||circulo)?pagina:'#leque'):parentesco?'#parentesco':mapa?'#mapa':compact?'#compacta':'#inicio'))a.setAttribute('aria-current','page');
       else a.removeAttribute('aria-current');
     }
     if(mapa||parentesco||ascendente||linhaRegia){window.scrollTo(0,0);return;}
@@ -4852,6 +4984,8 @@ document.addEventListener('DOMContentLoaded',()=>{
     if(resumos.get(id).total){
       const centrar=criar('button',paresFicha,'Ver no leque');
       centrar.onclick=()=>document.dispatchEvent(new CustomEvent('centrar-leque',{detail:{id}}));
+      const circulo=criar('button',paresFicha,'Ver no círculo');
+      circulo.onclick=()=>document.dispatchEvent(new CustomEvent('centrar-circulo',{detail:{id}}));
     }
     return false;
   }
@@ -5791,6 +5925,357 @@ document.addEventListener('DOMContentLoaded',()=>{
       }
       ampliar(0);
     }
+    // Só expandir os lugares conhecidos. A mesma pessoa pode aparecer por
+    // várias vias, com graus e reservas diferentes em cada uma delas.
+    function circuloAscendente(inicio,limite,soMae){
+      const aneis=[],via=new Set();
+      function subir(l,g){
+        (aneis[g]??=[]).push(l);
+        l.g=g;
+        l.ramo=g<2?'pais':g===2?l.filho.lado*2+l.lado:l.filho.ramo;
+        via.add(l.id);
+        l.pais=g<limite?lugaresAscendentes(l,1,soMae)[1].filter(p=>p.id&&!via.has(p.id)):[];
+        l.peso=1;
+        for(const p of l.pais)l.peso+=subir(p,g+1);
+        via.delete(l.id);
+        return l.peso;
+      }
+      // Cada casal reparte o arco do filho segundo os lugares visíveis
+      // em cada ramo. Com um só progenitor conhecido o arco fica inteiro.
+      function dividir(l,a,b){
+        l.a=a;l.b=b;
+        for(const p of l.pais){
+          const fim=p===l.pais.at(-1)?b:a+(b-a)*p.peso/(l.peso-1);
+          dividir(p,a,fim);
+          a=fim;
+        }
+      }
+      const centro={...inicio};
+      subir(centro,0);
+      dividir(centro,Math.PI/2,Math.PI*2.5);
+      return aneis;
+    }
+
+    (()=>{
+      const janela=get('ci-janela'),svg=get('ci-desenho'),balao=get('ci-balao');
+      const cabecalho=get('ci-cabecalho'),lista=get('ci-lista'),niveis=get('ci-niveis');
+      const previa=get('ci-previa'),historico=[partida('ambos')],escalas=[1,1.5,2,3,4,6,8,12,16,24,32];
+      const ctx=document.createElement('canvas').getContext('2d');
+      const ativo=()=>location.hash==='#circulo';
+      const classe=l=>'lq-ramo-'+l.ramo;
+      const grau=g=>nomes[g-1]||g+'.ª geração';
+      function anos(l){
+        const n=anoLeque(pessoas[l.id].nascimento),o=anoLeque(pessoas[l.id].obito);
+        return n&&o?n+'–'+o:n||(o?'† '+o:'');
+      }
+      const reserva=l=>sinais[l.tipo]?sinais[l.tipo]+' '+estados[l.tipo][0]:'';
+      const xy=(r,a)=>[r*Math.cos(a),r*Math.sin(a)];
+      let limite=10,aneis,centro,raios,zoom=0,selecao,acesos=[],arrasto,quadro,emResumo;
+      function elemento(pai,tag,attrs,txt){
+        const el=document.createElementNS(svg.namespaceURI,tag);
+        for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);
+        if(txt)el.textContent=txt;
+        pai.append(el);
+        return el;
+      }
+      // Dois arcos também permitem o caso de um anel completo (só um progenitor).
+      function arco(r,a,b){
+        const trecho=t=>'A'+r+' '+r+' 0 0 '+(a<b?1:0)+' '+xy(r,t);
+        return trecho((a+b)/2)+trecho(b);
+      }
+      function desenhar(){
+        svg.replaceChildren();
+        svg.setAttribute('aria-label','Ascendência de '+nome(centro)+' em '+(aneis.length-1)+' gerações');
+        const n=aneis.length-1;
+        const nucleo=n<=4?108:78;
+        // Reservar altura para ler os anéis centrais mesmo na árvore inteira.
+        const extra=Math.max(.2,n/8-1);
+        const passo=(485-nucleo)/(n+Math.min(n,4)*extra);
+        raios=aneis.map((_,g)=>nucleo+passo*(g+Math.min(g,4)*extra));
+        for(const [g,anel] of aneis.entries()){
+          const grupo=elemento(svg,'g',{'data-g':g});
+          const r=raios[g],s=raios[g-1];
+          for(const [i,l] of anel.entries()){
+            const {a,b}=l;
+            const attrs=g?{d:'M'+xy(s,a)+'L'+xy(r,a)+arco(r,a,b)+'L'+xy(s,b)+arco(s,b,a)+'Z'}:{r};
+            l.forma=elemento(grupo,g?'path':'circle',{...attrs,class:classe(l),'data-i':i});
+            l.forma.style.setProperty('--traco',(g?Math.min(2.5,(b-a)*s*.24,(r-s)*.12):3)+'px');
+            [l.x,l.y]=g?xy((s+r)/2,(a+b)/2):[0,0];
+          }
+        }
+        elemento(svg,'g',{id:'ci-nomes'});
+        ampliar(0);
+      }
+      // Medir os rótulos no tamanho de ecrã atual. Nos anéis densos
+      // o nome completo continua disponível na lista e ao apontar.
+      function rotular(){
+        const rotulos=get('ci-nomes');
+        if(!ativo()||!rotulos||!janela.clientWidth)return;
+        rotulos.replaceChildren();
+        const fator=svg.clientWidth/1000;
+        const margem=janela.clientWidth/fator/2;
+        const x=(janela.scrollLeft+janela.clientWidth/2)/fator-500;
+        const y=(janela.scrollTop+janela.clientHeight/2)/fator-500;
+        function escrever(l,txt,tam,transform,dy=0){
+          return elemento(rotulos,'text',{transform,'font-size':tam,class:classe(l),y:dy},txt);
+        }
+        const linhas=centro.conjunto?conjunto.split(' e '):curto(centro).split(' ');
+        const textos=linhas.length===1?linhas:[linhas[0],(centro.conjunto?'e ':'')+linhas.at(-1)];
+        ctx.font='25px Georgia, serif';
+        const tamanho=Math.min(32,18/fator,...textos.map(t=>25*raios[0]*1.65/ctx.measureText(t).width));
+        textos.forEach((t,i)=>escrever(centro,t,tamanho,'translate(0 0)',(i-(textos.length-1)/2)*tamanho*1.1).classList.add('ci-centro'));
+        ctx.font='100px Georgia, serif';
+        for(const [g,anel] of aneis.entries()){
+          if(!g)continue;
+          const s=raios[g-1],r=raios[g],meio=(r+s)/2;
+          for(const l of anel){
+            const largura=(l.b-l.a)*meio;
+            if(Math.abs(l.x-x)>margem+largura+r-s||Math.abs(l.y-y)>margem+largura+r-s)continue;
+            const radial=largura<r-s;
+            const espaco=radial?r-s:largura;
+            const tam=Math.min(15/fator,32,(radial?(l.b-l.a)*s:r-s)*.77);
+            if(tam*fator<9.5||espaco*fator<16)continue;
+            const primeiro=nome(l).split(' ')[0];
+            const sinal=sinais[l.tipo]?' '+sinais[l.tipo]:'';
+            for(const texto of zoom?[nome(l),curto(l),primeiro]:[curto(l),primeiro]){
+              const txt=texto+sinal;
+              const fonte=Math.min(tam,espaco*88/ctx.measureText(txt).width);
+              if(fonte*fator<9.5)continue;
+              const ang=(l.a+l.b)/2;
+              if(radial){
+                const graus=ang*180/Math.PI+(Math.cos(ang)<0?180:0);
+                escrever(l,txt,fonte,'translate('+[l.x,l.y]+') rotate('+graus+')');
+              }else{
+                const id='ci-arco-'+g+'-'+l.forma.dataset.i;
+                const [a,b]=Math.sin(ang)>0?[l.b,l.a]:[l.a,l.b];
+                elemento(rotulos,'path',{id,d:'M'+xy(meio,a)+arco(meio,a,b),fill:'none'});
+                const t=elemento(rotulos,'text',{'font-size':fonte,class:classe(l)});
+                elemento(t,'textPath',{href:'#'+id,startOffset:'50%'},txt);
+              }
+              break;
+            }
+          }
+        }
+      }
+      function ampliar(indice,alvo){
+        const largura=svg.clientWidth||1;
+        const cx=alvo?alvo.x/1000+.5:(janela.scrollLeft+janela.clientWidth/2)/largura;
+        const cy=alvo?alvo.y/1000+.5:(janela.scrollTop+janela.clientHeight/2)/largura;
+        zoom=indice;
+        const valor=escalas[zoom]*100+'%';
+        svg.style.width=valor;
+        svg.style.setProperty('--max-traco',3/escalas[zoom]+'px');
+        janela.scrollLeft=cx*svg.clientWidth-janela.clientWidth/2;
+        janela.scrollTop=cy*svg.clientWidth-janela.clientHeight/2;
+        get('ci-ajustar').textContent=valor;
+        get('ci-menos').disabled=!zoom;
+        get('ci-mais').disabled=zoom===escalas.length-1;
+        janela.classList.toggle('ci-ampliado',!!zoom);
+        rotular();
+      }
+      function ampliarPessoa(l){
+        const s=raios[l.g-1],r=raios[l.g],largura=(l.b-l.a)*(s+r)/2;
+        const altura=largura<r-s?(l.b-l.a)*s:r-s;
+        ctx.font='13px Georgia, serif';
+        const texto=ctx.measureText(curto(l)+(sinais[l.tipo]?' '+sinais[l.tipo]:'')).width;
+        const fator=Math.max(18/altura,texto/(.88*Math.max(largura,r-s)));
+        const i=escalas.findIndex((e,i)=>i>zoom&&e*janela.clientWidth/1000>=fator);
+        ampliar(i<0?escalas.length-1:i,l);
+      }
+      get('ci-menos').onclick=()=>ampliar(zoom-1);
+      get('ci-mais').onclick=()=>ampliar(zoom+1,selecao);
+      get('ci-ajustar').onclick=()=>ampliar(0);
+      function atualizarRotulos(){
+        cancelAnimationFrame(quadro);
+        quadro=requestAnimationFrame(rotular);
+      }
+      new ResizeObserver(atualizarRotulos).observe(janela);
+      janela.onscroll=()=>{sair();atualizarRotulos()};
+      function realcar(l){
+        for(const item of acesos)item.forma.classList.remove('ci-via','ci-alvo');
+        acesos=[];
+        for(let p=l;p?.g;p=p.filho){
+          acesos.push(p);
+          p.forma.classList.add(p===l?'ci-alvo':'ci-via');
+        }
+      }
+      function limpar(l){
+        emResumo=false;
+        selecao=l;
+        sair();
+        cabecalho.replaceChildren();
+        lista.replaceChildren();
+        lista.scrollTop=0;
+      }
+      function topo(voltar,acao,titulo){
+        botao(cabecalho,'← '+voltar,acao,'ci-atras');
+        const h=criar('h2',cabecalho,titulo);
+        h.tabIndex=-1;
+        h.focus({preventScroll:true});
+        if(matchMedia('(max-width:760px)').matches)cabecalho.scrollIntoView({block:'nearest'});
+      }
+      function resumo(){
+        limpar();
+        emResumo=true;
+        criar('div',cabecalho,'Ascendência de','ci-etiqueta');
+        criar('h2',cabecalho,nome(centro));
+        const total=new Set(aneis.slice(1).flat().map(l=>l.id)).size;
+        criar('p',cabecalho,total+(total===1?' pessoa distinta':' pessoas distintas')+' · '+(centro.peso-1)+(centro.peso===2?' lugar':' lugares'));
+        if(reserva(centro))criar('p',cabecalho,reserva(centro),'ci-reserva');
+        const legenda=criar('div',cabecalho,'','ci-legenda');
+        for(const l of aneis[2]||[]){
+          const b=botao(legenda,curto(l),()=>detalhe(l),classe(l));
+          b.title=nome(l);
+        }
+        criar('div',cabecalho,'Lugares por geração','ci-etiqueta');
+        const max=Math.max(...aneis.map(anel=>anel.length));
+        for(const [g,anel] of aneis.entries()){
+          if(!g)continue;
+          const grupo=anel[0].forma.parentNode;
+          const b=botao(lista,'',()=>{grupo.classList.remove('ci-anel');geracao(g)},'ci-geracao');
+          criar('span',b,g+'ª','ci-ordem');
+          criar('span',b,nomes[g-1]||'geração');
+          const barra=criar('span',b,'','ci-barra-anel');
+          const partes=new Map();
+          for(const l of anel)partes.set(l.ramo,(partes.get(l.ramo)||0)+1);
+          for(const [ramo,q] of partes)criar('span',barra,'','lq-ramo-'+ramo).style.width=q/max*100+'%';
+          criar('strong',b,String(anel.length));
+          b.onmouseenter=()=>grupo.classList.add('ci-anel');
+          b.onmouseleave=()=>grupo.classList.remove('ci-anel');
+        }
+        criar('p',lista,'Cada anel mostra os antepassados conhecidos de uma geração. Escolhe uma geração para ler os nomes.','ci-ajuda');
+      }
+      function linha(l,pai,fn){
+        const b=botao(pai,'',fn,'ci-pessoa '+classe(l));
+        criar('span',b,l.g?l.g+'ª':'•','ci-ordem');
+        const texto=criar('span',b,nome(l));
+        const extra=[anos(l),reserva(l)].filter(Boolean);
+        if(extra.length)criar('small',texto,extra.join(' · '));
+        b.onmouseenter=()=>realcar(l);
+        b.onmouseleave=()=>realcar(selecao);
+        return b;
+      }
+      function geracao(g,posicao=0){
+        limpar();
+        topo('Resumo',resumo,grau(g));
+        const anel=aneis[g];
+        criar('p',cabecalho,anel.length+(anel.length===1?' lugar':' lugares')+' · '+curto(centro));
+        for(const l of anel)linha(l,lista,()=>detalhe(l,lista.scrollTop));
+        lista.scrollTop=posicao;
+      }
+      function detalhe(l,posicao){
+        if(!l.g){resumo();return}
+        limpar(l);
+        if(zoom)ampliar(zoom,l);
+        if(posicao!=null)topo(grau(l.g),()=>geracao(l.g,posicao),nome(l));
+        else topo('Resumo',resumo,nome(l));
+        criar('p',cabecalho,[grau(l.g),anos(l),pessoas[l.id].local].filter(Boolean).join(' · '));
+        if(reserva(l))criar('p',cabecalho,reserva(l),'ci-reserva');
+        const acoes=criar('div',cabecalho,'','ci-acoes');
+        if(resumos.get(l.id).total)botao(acoes,'Centrar aqui',()=>centrar(l),'ci-centro');
+        botao(acoes,'Ver ficha',()=>document.dispatchEvent(new CustomEvent('ficha-mapa',{detail:{id:l.id,vista:'vida'}})));
+        botao(acoes,'Ampliar',()=>ampliarPessoa(l));
+        criar('div',cabecalho,'Percurso desde '+curto(centro),'ci-etiqueta');
+        const percurso=[];
+        for(let p=l;p.g;p=p.filho)percurso.unshift(p);
+        for(const p of percurso)linha(p,lista,()=>detalhe(p)).setAttribute('aria-current',p===l?'true':'false');
+        lista.scrollTop=lista.scrollHeight;
+      }
+      function lugar(e){
+        const forma=e.target.closest('[data-i]');
+        return forma&&aneis[forma.parentNode.dataset.g][forma.dataset.i];
+      }
+      function prever(){
+        previa.replaceChildren();
+        criar('div',previa,'Percurso desde '+curto(centro),'ci-etiqueta');
+        const via=criar('div',previa);
+        for(const p of acesos.slice().reverse()){
+          const linha=criar('div',via,'',classe(p));
+          criar('span',linha,p.g+'ª','ci-ordem');
+          criar('span',linha,curto(p)+(sinais[p.tipo]?' '+sinais[p.tipo]:''));
+          criar('span',linha,anos(p));
+        }
+        criar('p',previa,'Clica no setor para fixar o percurso.');
+        previa.hidden=false;
+        via.scrollTop=via.scrollHeight;
+      }
+      janela.onpointerdown=e=>{
+        arrasto=null;
+        if(!zoom||e.pointerType!=='mouse'||e.button)return;
+        arrasto={x:e.clientX,y:e.clientY,left:janela.scrollLeft,top:janela.scrollTop};
+      };
+      janela.onpointermove=e=>{
+        if(arrasto&&e.buttons===1){
+          const dx=e.clientX-arrasto.x,dy=e.clientY-arrasto.y;
+          if(Math.hypot(dx,dy)>4){
+            arrasto.moveu=true;
+            janela.setPointerCapture(e.pointerId);
+            janela.scrollLeft=arrasto.left-dx;
+            janela.scrollTop=arrasto.top-dy;
+          }
+          return;
+        }
+        const l=lugar(e);
+        if(!l?.g||e.pointerType==='touch'){sair();return}
+        if(acesos[0]!==l){
+          realcar(l);
+          if(emResumo&&innerWidth>760)prever();
+        }
+        balao.textContent=[nome(l),grau(l.g),anos(l),reserva(l)].filter(Boolean).join(' · ');
+        balao.hidden=false;
+        balao.style.left=Math.min(e.clientX+14,innerWidth-balao.offsetWidth-12)+'px';
+        balao.style.top=(e.clientY+18+balao.offsetHeight<innerHeight?e.clientY+16:e.clientY-balao.offsetHeight-10)+'px';
+      };
+      function sair(){balao.hidden=previa.hidden=true;realcar(selecao)}
+      janela.onpointerleave=sair;
+      janela.onclick=e=>{
+        const l=lugar(e);
+        if(l&&!arrasto?.moveu)detalhe(l);
+      };
+      function montar(){
+        const inicio=historico.at(-1);
+        const id=inicio.conjunto?'ambos':inicio.id;
+        const max=resumos.get(inicio.id).profundidade;
+        const n=Math.min(limite,max);
+        niveis.replaceChildren();
+        for(let i=1;i<=max;i++)niveis.add(new Option(String(i),String(i),false,i===n));
+        get('ci-todas').setAttribute('aria-pressed',String(n===max));
+        get('ci-todas').textContent='Todas ('+max+')';
+        get('ci-voltar').hidden=historico.length===1;
+        for(const b of get('ci-raizes').children)b.setAttribute('aria-pressed',String(b.dataset.raiz===id));
+        aneis=circuloAscendente(inicio,n,soMae);
+        centro=aneis[0][0];
+        desenhar();
+        resumo();
+      }
+      function centrar({id,origem,tipo,viaJosefa}){
+        const anterior=historico.at(-1);
+        if(anterior.conjunto||anterior.id!==id)historico.push({id,origem,tipo,viaJosefa});
+        if(ativo())montar();
+        else location.hash='#circulo';
+      }
+      for(const id of ['ambos',...irmaos,...progenitores]){
+        const b=botao(get('ci-raizes'),id==='ambos'?conjunto:pessoas[id].nome.split(' ')[0],()=>{
+          historico.splice(0,historico.length,partida(id));
+          montar();
+        });
+        b.dataset.raiz=id;
+      }
+      get('ci-voltar').onclick=()=>{historico.pop();montar()};
+      niveis.onchange=()=>{limite=Number(niveis.value);montar()};
+      get('ci-todas').onclick=()=>{limite=Infinity;montar()};
+      document.addEventListener('centrar-circulo',e=>{
+        if(dialog.open)dialog.close();
+        centrar(ativo()&&selecao?.id===e.detail.id?selecao:e.detail);
+      });
+      function mostrarCirculo(){
+        const inicio=historico.at(-1);
+        if(ativo()&&(centro?.id!==inicio.id||centro?.conjunto!==inicio.conjunto))montar();
+        if(!ativo())sair();
+      }
+      window.addEventListener('hashchange',mostrarCirculo);
+      mostrarCirculo();
+    })();
 
     // O centro de cada união liga os dois progenitores a todos os filhos.
     // Medir os ícones já colocados permite ajustar o desenho ao ecrã e ao zoom.
